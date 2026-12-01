@@ -1,0 +1,24 @@
+{
+  "regeneracion_datos_y_figuras": true,
+  "regeneracion_desde_zip": false,
+  "paginas": 10,
+  "texto_seleccionable": true,
+  "compiler": "Tectonic 0.17.0",
+  "python": "3.12.10",
+  "CoolProp": "8.0.0",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.1",
+  "revision_visual_paginas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "limitacion": "No se repitió en esta revisión una extracción y compilación limpia desde ZIP."
+}

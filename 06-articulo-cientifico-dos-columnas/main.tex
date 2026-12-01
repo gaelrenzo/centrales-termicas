@@ -1,0 +1,432 @@
+\documentclass[conference,a4paper,11pt]{IEEEtran}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\fi
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\spanishplainpercent
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\graphicspath{{figuras/}}
+\input{datos/valores.tex}
+\newcommand{\V}[1]{\csname val#1\endcsname}
+\newcommand{\kj}{\,\mathrm{kJ\,kg^{-1}}}
+\newcommand{\skj}{\,\mathrm{kJ\,(kg\,K)^{-1}}}
+\newcommand{\mww}{\,\mathrm{MW}}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\renewcommand{\refname}{Referencias}
+\hypersetup{pdftitle={Calderos acuotubulares en centrales termoeléctricas: configuración, operación y balance térmico del ciclo Rankine},
+ pdfauthor={Aquiles Taylor Ramos Yapo; Renzo Gabriel Mamani Galindo; Dilmar Humberto Siguayro Coila; Steven Alex Mayta Lampa},
+ pdfsubject={Estudio documental y modelación termodinámica reproducible}}
+
+\begin{document}
+\title{Calderos acuotubulares en centrales termoeléctricas: configuración, operación y balance térmico del ciclo Rankine}
+\author{\IEEEauthorblockN{Aquiles Taylor Ramos Yapo, Renzo Gabriel Mamani Galindo,\\
+Dilmar Humberto Siguayro Coila y Steven Alex Mayta Lampa}
+\IEEEauthorblockA{Escuela Profesional de Ingeniería Mecánica Eléctrica\\
+Universidad Nacional del Altiplano, Puno, Perú}}
+\maketitle
+
+\begin{abstract}
+El caldero acuotubular es el foco del estudio: se examinan sus circuitos de agua, vapor y gases, sus superficies de transferencia, modos de circulación, controles, tratamiento de agua y límites de operación. El objetivo es relacionar esa configuración con el calor que recibe el ciclo Rankine. Se combina una revisión documental con un caso analítico estacionario de 8 MPa, 480 grados Celsius, 10 kPa y 10 kilogramos por segundo; no se modela una planta medida. Las propiedades se calculan con IAPWS-IF97 mediante CoolProp. Para el ciclo ideal se obtienen 39,12 por ciento de eficiencia y 12,32 megavatios netos; el balance cierra con un residuo inferior a $10^{-9}$ kilojulios por kilogramo. Una variante con eficiencias isentrópicas de 0,85 en la turbina y 0,80 en la bomba alcanza 33,17 por ciento. La partición del deber térmico distingue calentamiento del agua, evaporación y sobrecalentamiento; la evaluación del caldero también diferencia el método directo del indirecto y declara cuándo faltan datos de gases para cuantificar pérdidas. Los resultados muestran que el rendimiento del ciclo depende de los estados de vapor, mientras que la circulación, el combustible, la química del agua y las superficies condicionan la operación segura y la eficiencia del generador. Se concluye que el cálculo Rankine aporta una frontera energética útil, pero no sustituye el diseño ni la evaluación operativa del caldero.
+\end{abstract}
+\begin{IEEEkeywords}
+caldero acuotubular, ciclo Rankine, balance térmico, IAPWS-IF97, eficiencia energética, sensibilidad paramétrica.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un caldero acuotubular es un generador de vapor cuyo límite presurizado está formado por tubos que conducen agua o mezcla agua--vapor, mientras la combustión y los gases calientes ocurren en el hogar y fuera de esos tubos. Domos, colectores y superficies de recuperación articulan la generación y el acondicionamiento del vapor. Esta separación permite configurar grandes áreas calentadas y presiones elevadas, a cambio de requisitos estrictos de circulación, química del agua, instrumentación y mantenimiento. La evolución desde generadores pirotubulares hacia superficies acuotubulares responde a esas demandas de capacidad y presión; la muestra pública de la edición 42 de \emph{Steam: Its Generation and Use} documenta ese desarrollo \cite{babcock}. La comparación entre familias depende del diseño y no fija límites universales \cite{spirax_tubos}.
+
+En una central de vapor el caldero es el foco caliente del ciclo Rankine. Su hogar, economizador, evaporador y sobrecalentador determinan cómo se incorpora calor, mientras la turbina y el condensador delimitan cuánto se convierte en trabajo y cuánto se rechaza. La presión y temperatura del vapor enlazan el diseño del generador con el rendimiento del ciclo; combustible, exceso de aire, purgas y pérdidas afectan la eficiencia del caldero en una frontera distinta. IAPWS-IF97 provee las propiedades para resolver el circuito agua--vapor \cite{iapws}; las notas de Carmichael permiten contrastar las tendencias del ciclo \cite{mit_rankine,mit_parametros}.
+
+La pregunta central es cómo la configuración y operación de un caldero acuotubular determinan la entrega de vapor y cómo esas condiciones se reflejan en el balance de una central termoeléctrica. El objetivo es describir sus circuitos, componentes, clasificación, control y límites, y cuantificar con un caso reproducible la relación entre el calor suministrado por el caldero y el desempeño Rankine. Se integran los trece apartados del temario en una síntesis técnica y un cálculo analítico. No se incorporan mediciones, inspecciones ni datos asignados por el docente; por ello los resultados no representan una instalación específica.
+
+\section{Fundamentos del caldero acuotubular}
+\subsection{Configuración y clasificación}
+En el caldero acuotubular el agua ocupa los tubos y los gases calientes pasan por su exterior; en el pirotubular, los gases fluyen por tubos rodeados por agua. La menor cantidad de agua confinada en los tubos acuotubulares puede reducir la energía almacenada y facilitar respuesta a cambios de carga, aunque la respuesta real depende del domo, volumen de agua, control y superficie. La tabla~\ref{tab:comparacion} contrasta las familias sin proponer límites universales de presión o capacidad.
+
+\begin{table}[t]
+\caption{Diferencias funcionales entre calderos}
+\label{tab:comparacion}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.20\columnwidth}>{\raggedright\arraybackslash}p{.32\columnwidth}>{\raggedright\arraybackslash}p{.32\columnwidth}}
+\toprule
+Aspecto & Acuotubular & Pirotubular\\
+\midrule
+Fluido dentro de tubos & Agua o mezcla agua--vapor & Gases de combustión\\
+Presión y capacidad & Admite diseños para presiones y demandas elevadas & Habitual en demandas moderadas, según diseño\\
+Inventario & Distribuido entre domos, colectores y tubos & Mayor volumen de agua en la envolvente\\
+Exigencia dominante & Circulación, calidad de agua y supervisión de tubos & Nivel, tratamiento y control de la envolvente\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La clasificación acuotubular usa varios criterios que no deben confundirse. Los tubos rectos simplifican ciertas configuraciones, mientras que los curvados permiten acomodar superficies y expansión térmica. Los arreglos A, D y O describen la forma general del hogar y de los bancos vistos en elevación; no indican por sí solos el número de domos. Los equipos de uno, dos o tres domos separan y distribuyen agua y vapor de maneras distintas. La circulación puede ser natural, asistida por bomba o de paso único; este último diseño no recircula mezcla mediante un domo y puede operar a presión supercrítica. Por presión se distinguen categorías industriales de baja, media, alta y supercrítica, cuyos umbrales dependen de la aplicación; para el agua, la presión crítica es aproximadamente 22,064 MPa. La fuente de calor puede provenir de combustibles sólidos, líquidos, gaseosos o biomasa, o de gases residuales en un generador HRSG \cite{babcock,spirax_tubos,epa}. Combustible, presión y tipo de circulación condicionan quemadores, superficies, control y tratamiento.
+
+\subsection{Transferencia de calor, combustión y circulación}
+El hogar transfiere energía principalmente por radiación de la llama y los gases a las paredes de agua. En bancos posteriores predominan intercambios convectivos gas--tubo y conducción a través del metal. Las relaciones simplificadas son
+\begin{align}
+\dot Q_{\rm conv}&=h_c A(T_g-T_w),\label{eq:conv}\\
+\dot Q_{\rm rad}&=\varepsilon_{\rm ef}\sigma A(T_g^4-T_w^4),\label{eq:rad}\\
+\dot Q_{\rm cond}&=kA\frac{T_{w,o}-T_{w,i}}{\delta}.\label{eq:cond}
+\end{align}
+Aquí $h_c$ es el coeficiente convectivo, $A$ el área, $k$ la conductividad, $\delta$ el espesor equivalente y $\varepsilon_{\rm ef}$ la emisividad efectiva; las temperaturas radiativas son absolutas. Se identifican mecanismos, no se dimensiona una superficie porque faltan geometría y coeficientes locales. El quemador mezcla combustible y aire; aire insuficiente promueve CO e inquemados, mientras el exceso eleva el caudal de gases y la pérdida sensible por chimenea. El tiro forzado impulsa aire, el inducido extrae gases y el balanceado combina ambos para controlar el hogar.
+
+En circulación natural, la diferencia de densidad entre los descendentes fríos y los ascendentes calentados produce una cabeza motriz aproximada $\Delta p_{\rm mot}\sim gH(\rho_{\rm d}-\rho_{\rm a})$. Esta debe superar pérdidas por fricción y cambios de dirección. La vaporización reduce la densidad en los tubos ascendentes y sostiene la recirculación; a mayor presión disminuye la diferencia de densidad y puede reducirse el margen de circulación. Diseño del circuito, flujo de calor y carga deben evitar distribución desigual, oscilaciones y zonas de bajo caudal. La circulación asistida agrega una bomba; el paso único controla el flujo de alimentación a través de las superficies sin recirculación por domo. El flujo circulante dentro de los tubos no equivale al caudal de vapor exportado \cite{spirax_tubos}.
+
+\subsection{Componentes y recorridos}
+El hogar es la cámara de combustión; sus paredes de agua protegen la estructura y captan calor radiante. Los tubos ascendentes conducen mezcla bifásica al domo de vapor, donde deflectores y separadores reducen el arrastre de gotas. El domo de lodos o colector inferior distribuye agua y concentra sólidos que se retiran por purga. Los descendentes alimentan los colectores y ascendentes; su diferencia de densidad cierra el circuito natural. Las uniones, soportes y colectores deben permitir expansión térmica sin imponer esfuerzos excesivos.
+
+A continuación del domo, el sobrecalentador eleva la temperatura del vapor seco antes de la turbina; su ubicación respecto del hogar determina exposición radiativa y convectiva. Un recalentador recibe vapor parcialmente expandido, lo devuelve a una superficie caliente y lo retorna a otra etapa de turbina; no está incluido en el ciclo simple de cuatro estados. El economizador precalienta agua de alimentación con gases que ya salieron del hogar y el precalentador de aire recupera calor para la combustión. Su secuencia reduce la temperatura de chimenea, pero debe evitar corrosión por condensación en superficies frías. Quemadores, ventiladores, ductos, compuertas y chimenea establecen suministro de reactivos y evacuación de gases; la figura~\ref{fig:caldero} identifica esos conjuntos y los circuitos sin fijar dimensiones de una unidad real.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{caldero.pdf}
+\caption{Corte técnico representativo de un caldero acuotubular de circulación natural. Se representan domos cilíndricos, paredes tubulares, hogar, bancos de sobrecalentamiento y economizador, precalentador de aire, quemador y tiro. Azul: agua y vapor; rojo: combustible y gases; gris: aire. Geometría ilustrativa, sin escala ni especificación de fabricante. Elaboración propia.}
+\label{fig:caldero}
+\end{figure*}
+
+\subsection{Secuencia de funcionamiento}
+El agua tratada y desaireada se bombea a través del economizador y entra al domo; los descendentes llevan líquido a los colectores y las paredes de agua. Allí absorbe calor del hogar, evapora parcialmente y retorna como mezcla al domo. La separación produce vapor saturado, que pasa por el sobrecalentador hacia la turbina. En paralelo, el combustible y el aire reaccionan en el quemador; los gases recorren hogar, sobrecalentador, bancos convectivos, economizador y precalentador de aire antes de ser conducidos al sistema de extracción y chimenea. La transferencia entre esos recorridos une el balance del caldero con el incremento de entalpía del estado 2 al 3.
+
+El arranque eleva temperatura y presión de forma controlada, verifica nivel, circulación, purgas, ventilación y disponibilidad de protecciones conforme al procedimiento del fabricante. En operación normal, control de combustión sigue la demanda de vapor y el control de alimentación compensa el flujo extraído, manteniendo nivel y presión dentro de límites del equipo. En parada se reduce carga y fuego de manera gradual y se conserva nivel y ventilación según el procedimiento aplicable. El caso estacionario de este artículo no simula esos transitorios.
+
+\section{Metodología}
+\subsection{Diseño del estudio y fronteras}
+Se realiza una revisión técnica dirigida de documentación pública de IAPWS, CoolProp, fabricantes y material docente, seguida de modelación determinista. La muestra de Babcock \& Wilcox se utiliza para el contexto accesible, sin atribuir consulta a sus capítulos completos. Las referencias identifican las fuentes utilizadas.
+
+La frontera primaria comprende el circuito agua--vapor de la figura~\ref{fig:ciclo}. Se mantiene la numeración: estado 1, salida del condensador; 2, salida de la bomba; 3, salida del caldero y entrada de la turbina; 4, salida de la turbina. La frontera ampliada incorpora combustible y pérdidas agregadas del caldero. Una tercera extensión convierte trabajo neto de eje en potencia eléctrica mediante un factor supuesto. Las tres fronteras se informan separadamente.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{ciclo.pdf}
+\caption{Ciclo Rankine simple y convención de transferencias. El agua conserva un caudal externo de 10 kg/s. El calor de entrada cruza desde la fuente hacia el fluido; el calor rechazado sale al sistema de refrigeración. Elaboración propia.}
+\label{fig:ciclo}
+\end{figure}
+
+\subsection{Entradas e hipótesis}
+La tabla~\ref{tab:entradas} registra entradas seleccionadas por los autores para el caso analítico. La base de 10 kg/s convierte magnitudes específicas en potencias sin representar una instalación. El estado de 8 MPa y 480~$^\circ$C es subcrítico y sobrecalentado.
+
+\begin{table}[t]
+\caption{Entradas del modelo y procedencia}
+\label{tab:entradas}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.32\columnwidth}>{\raggedright\arraybackslash}p{.20\columnwidth}>{\raggedright\arraybackslash}p{.33\columnwidth}}
+\toprule
+Magnitud & Valor & Procedencia o condición\\
+\midrule
+$p_2=p_3$ & 8 MPa & Selección analítica\\
+$T_3$ & 480~$^\circ$C & Selección analítica\\
+$p_1=p_4$ & 10 kPa & Selección analítica\\
+$\dot m$ & 10 kg/s & Base de escala\\
+Estado 1 & $x_1=0$ & Líquido saturado supuesto\\
+$\eta_t,\eta_b$ ideales & 1; 1 & Reversibilidad interna\\
+$\eta_t,\eta_b$ no ideales & 0,85; 0,80 & Escenario supuesto\\
+$\eta_{\rm cal}$ & 0,90 & Supuesto sobre PCI\\
+PCI del combustible & 50\,000 kJ/kg & Valor nominal supuesto; metano como referencia\\
+$\eta_e$ & 0,97 & Conversión neta de eje a electricidad, supuesta\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Se asume régimen estacionario, agua pura, equilibrio local y variaciones cinéticas y potenciales despreciables. Bomba y turbina son adiabáticas; caldero y condensador carecen de eje. Se omiten pérdidas de presión, fugas, extracciones, purgas, subenfriamiento y auxiliares externos. Todo el circuito comparte $\dot m$; el sistema externo de refrigeración no se dimensiona.
+
+El caso base utiliza bomba y turbina isentrópicas. La variante conserva las condiciones de entrada y añade las eficiencias isentrópicas indicadas, sin representar todas las irreversibilidades de una central. La eficiencia del caldero se aplica después del balance agua--vapor y no modifica estados ya fijados.
+
+\subsection{Propiedades termodinámicas y trazabilidad}
+Se utiliza Python con CoolProp \CPversion{} y la cadena de fluido \texttt{IF97::Water}. La documentación distingue este backend de \texttt{Water}, que por defecto emplea otra formulación \cite{coolprop_if97}. Se trabaja internamente con Pa, K, J/kg y J/(kg K), convirtiendo a MPa, grados Celsius y kJ para presentar resultados. La formulación industrial y su implementación se documentan en \cite{iapws,coolprop_paper}.
+
+Para cada estado se fijan dos propiedades independientes. En saturación, $p$ y $T$ están ligados; por ello se añade el título, en vez de pretender que presión y temperatura definan la fracción de vapor. En el líquido comprimido y el vapor sobrecalentado, el título no aplica. La secuencia de resolución es la siguiente.
+
+\subsubsection{Estado 1}
+Se fija $p_1=10$ kPa y $x_1=0$. La llamada de saturación devuelve $T_1=\V{IT1}$~$^\circ$C, $h_1=\V{Ih1}\kj$, $s_f$ y $v_f$. El título nulo identifica el extremo líquido saturado.
+
+\subsubsection{Estado 2}
+Se fijan $(p_2,s_2)=(8\ \mathrm{MPa},s_1)$ y se resuelve $s(p_2,T_2)=s_1$ por bisección en región líquida. Así se evalúan $h_2$, $v_2$ y $T_2=\V{IT2}$~$^\circ$C sin la pequeña inconsistencia de correlaciones inversas aproximadas. Como control se emplea
+\begin{equation}
+w_{b,\rm aprox}=v_1(p_2-p_1)=\V{Epump_approx}\kj.
+\label{eq:baprox}
+\end{equation}
+En~\eqref{eq:baprox} se introducen las presiones en kPa. El resultado difiere ligeramente del incremento de entalpía IF97 porque el volumen específico varía con la presión.
+
+\subsubsection{Estado 3}
+El par independiente es $(p_3,T_3)=(8\ \mathrm{MPa},480~^\circ\mathrm C)$. Se evalúan directamente $h_3$, $s_3$ y $v_3$ con IF97. La temperatura de saturación a esa presión es \V{ETsatB}~$^\circ$C; por ello el estado es vapor sobrecalentado. Se obtienen $h_3=\V{Ih3}\kj$ y $s_3=\V{Is3}\skj$.
+
+\subsubsection{Estado 4}
+Se fijan $(p_4,s_4)=(10\ \mathrm{kPa},s_3)$. Como $s_f<s_3<s_g$ a la presión de condensación, la salida es bifásica. Los extremos de saturación se calculan con el mismo backend y se aplican las relaciones de mezcla:
+\begin{align}
+x_4&=\frac{s_3-s_f}{s_g-s_f},\label{eq:x}\\
+h_4&=h_f+x_4(h_g-h_f),\label{eq:h4}\\
+v_4&=v_f+x_4(v_g-v_f).\label{eq:v4}
+\end{align}
+La sustitución en~\eqref{eq:x} es
+\begin{equation}
+x_4=\frac{\V{Is3}-\V{EsfC}}{\V{EsgC}-\V{EsfC}}=\V{Ix4}.
+\label{eq:xnum}
+\end{equation}
+Con $h_f=\V{EhfC}\kj$ y $h_g=\V{EhgC}\kj$ resulta $h_4=\V{Ih4}\kj$. El volumen $v_4$ utiliza los mismos extremos $v_f$ y $v_g$; no se evalúa el vapor húmedo como un gas ideal.
+
+Las propiedades proceden de funciones IF97 y reglas de mezcla, sin interpolación manual de tablas. El programa conserva cifras adicionales a las impresas y registra llamadas y conversiones en \texttt{scripts/modelo.py} y en los CSV.
+
+\subsection{Balances de masa y energía}
+Se toma calor positivo hacia un volumen de control y trabajo de eje positivo cuando sale. La forma estacionaria, sin variaciones cinéticas ni potenciales, es
+\begin{align}
+\sum\dot m_{\rm ent}&=\sum\dot m_{\rm sal},\label{eq:masa}\\
+0&=\dot Q-\dot W+\dot m(h_{\rm ent}-h_{\rm sal}).\label{eq:energia}
+\end{align}
+Las magnitudes $w_b$ y $q_{\rm sal}$ se informan positivas como consumo de bomba y rechazo térmico, respectivamente. Así, el signo del trabajo de la bomba en~\eqref{eq:energia} es $-\dot W_b$, y el calor del condensador es $-\dot Q_{\rm sal}$. Esta convención evita que una diferencia de signos se interprete como generación de energía.
+
+Para la bomba adiabática, el caldero sin eje, la turbina adiabática y el condensador sin eje se obtiene, respectivamente,
+\begin{align}
+w_b&=h_2-h_1, &\dot W_b&=\dot m w_b,\label{eq:bomba}\\
+q_{\rm ent}&=h_3-h_2, &\dot Q_{\rm ent}&=\dot m q_{\rm ent},\label{eq:caldero}\\
+w_t&=h_3-h_4, &\dot W_t&=\dot m w_t,\label{eq:turbina}\\
+q_{\rm sal}&=h_4-h_1, &\dot Q_{\rm sal}&=\dot m q_{\rm sal}.\label{eq:condensador}
+\end{align}
+Por~\eqref{eq:masa}, cada componente conserva 10 kg/s. Los gases y el agua de refrigeración quedan fuera de esa igualdad. Multiplicar kJ/kg por kg/s produce kW.
+
+El trabajo neto y la eficiencia térmica son
+\begin{align}
+w_{\rm neto}&=w_t-w_b,\label{eq:wn}\\
+\eta_{\rm ciclo}&=\frac{w_{\rm neto}}{q_{\rm ent}}
+=1-\frac{q_{\rm sal}}{q_{\rm ent}}.\label{eq:eta}
+\end{align}
+El cierre se comprueba con
+\begin{equation}
+r_E=q_{\rm ent}-q_{\rm sal}-w_{\rm neto}.
+\label{eq:residuo}
+\end{equation}
+El residuo informa consistencia aritmética y de signos. Como los términos se construyen con las mismas entalpías, su cierre no constituye una validación experimental independiente.
+
+\subsection{Variante con irreversibilidades internas}
+El subíndice $s$ identifica una salida isentrópica a la presión de descarga. Para las eficiencias seleccionadas,
+\begin{align}
+\eta_t&=\frac{h_3-h_{4r}}{h_3-h_{4s}},
+&h_{4r}&=h_3-\eta_t(h_3-h_{4s}),\label{eq:etat}\\
+\eta_b&=\frac{h_{2s}-h_1}{h_{2r}-h_1},
+&h_{2r}&=h_1+\frac{h_{2s}-h_1}{\eta_b}.\label{eq:etab}
+\end{align}
+Se determinan los estados no ideales con los pares $(p_2,h_{2r})$ y $(p_4,h_{4r})$. En región monofásica se invierte $h(p,T)$ mediante bisección; en mezcla se emplea el título calculado desde la entalpía. Se comprueba además $s_{2r}>s_1$ y $s_{4r}>s_3$, coherente con generación de entropía en equipos adiabáticos. La numeración 1--4 se conserva en ambas variantes; la letra $r$ solo distingue resultados.
+
+\subsection{Eficiencia del caldero y combustible}
+El método directo relaciona el calor útil transferido al agua con la potencia química suministrada. Para el circuito sin purga,
+\begin{align}
+\eta_{\rm cal}&=\frac{\dot m(h_3-h_2)}{\dot m_f\,PCI},\label{eq:etacal}\\
+\dot m_f&=\frac{\dot Q_{\rm ent}}{\eta_{\rm cal}PCI},\label{eq:fuel}\\
+\eta_{\rm combustible\to eje}&=\eta_{\rm cal}\eta_{\rm ciclo}.\label{eq:global}
+\end{align}
+El PCI nominal de 50\,000 kJ/kg para metano y $\eta_{\rm cal}=0,90$ son supuestos sobre igual base energética. No representan un combustible analizado. El fabricante diferencia bases caloríficas y efectos del aire \cite{spirax_eficiencia}.
+
+En el método indirecto se cuantifican por separado pérdidas de gases, combustión incompleta, superficies y otras corrientes, con una frontera común:
+\begin{equation}
+\eta_{\rm cal}=1-
+\frac{\sum_j\dot Q_{\text{pérdida},j}}{\dot m_f PCI}.
+\label{eq:indirecto}
+\end{equation}
+Sin composición y temperatura de gases, exceso de aire, humedad, inquemados y temperaturas superficiales no es posible resolver esas pérdidas individualmente. El complemento de 0,90 se informa como pérdida agregada implícita del escenario, no como una medición ni una auditoría por método indirecto.
+
+Para una conversión eléctrica ilustrativa se define $\eta_e=0,97$ aplicada al trabajo neto de eje, después de descontar la bomba. De este modo,
+\begin{equation}
+\eta_{\text{eléctrica,PCI}}=\eta_e\eta_{\rm cal}\eta_{\rm ciclo}.
+\label{eq:electrica}
+\end{equation}
+La relación no incluye ventiladores, extracción de condensado, tratamiento ni bombeo del sistema de refrigeración. Su resultado es una conversión bajo esa frontera reducida y no una predicción del rendimiento eléctrico neto de una central completa.
+
+\subsection{Sensibilidad y controles numéricos}
+Se modifican, una por vez, $T_3=400$, 440, 480, 520 y 560~$^\circ$C; $p_c=5$, 7,5, 10, 15 y 20 kPa; y $p_b=4$, 6, 8, 10 y 12 MPa. Las otras entradas conservan el valor base. Se resuelven ambas variantes en cada punto, manteniendo constantes las eficiencias isentrópicas de la variante no ideal. Esta hipótesis aísla el efecto de las condiciones termodinámicas; no modela el mapa de rendimiento de una turbina comercial.
+
+Se comprueba el dominio IF97, $0<x_4<1$ y $|r_E|<10^{-9}$ kJ/kg. Entalpía, entropía y volumen se contrastan con tres puntos líquidos de la tabla 5 de IAPWS \cite{iapws}, exigiendo error relativo inferior a $10^{-7}$ con el redondeo de referencia. Así se complementa el cierre algebraico.
+
+\section{Resultados}
+\subsection{Cuadro completo de estados}
+La tabla~\ref{tab:estados} reúne las propiedades del caso ideal. La bomba produce un aumento pequeño de temperatura y una elevación grande de presión. El estado 3 presenta sobrecalentamiento y la expansión termina dentro de la campana. Se evita asignar un título a los estados 2 y 3, donde la mezcla líquido--vapor no define el estado.
+
+\begin{table*}[t]
+\caption{Propiedades de los cuatro estados del ciclo ideal calculadas con IF97}
+\label{tab:estados}
+\centering\small
+\input{datos/tabla_estados.tex}
+\end{table*}
+
+El contraste entre $v_4=\V{Iv4}$ y $v_1=\V{Iv1}$ m$^3$/kg explica el pequeño trabajo de compresión del líquido. Las igualdades $s_2=s_1$ y $s_4=s_3$ son hipótesis del modelo ideal.
+
+\subsection{Sustituciones y balance por componente}
+La aplicación de~\eqref{eq:bomba}--\eqref{eq:condensador} con las entalpías mostradas conduce a
+\begin{align}
+w_b&=\V{Ih2}-\V{Ih1}=\V{Iwb}\kj,\label{eq:wbnum}\\
+w_t&=\V{Ih3}-\V{Ih4}=\V{Iwt}\kj,\label{eq:wtnum}\\
+q_{\rm ent}&=\V{Ih3}-\V{Ih2}=\V{Iqi}\kj,\label{eq:qinum}\\
+q_{\rm sal}&=\V{Ih4}-\V{Ih1}=\V{Iqo}\kj.\label{eq:qonum}
+\end{align}
+Las operaciones se realizan con las cifras internas sin redondear; las sustituciones impresas pueden diferir en la última centésima. El trabajo neto es
+\begin{equation}
+w_{\rm neto}=\V{Iwt}-\V{Iwb}=\V{Iwn}\kj.
+\label{eq:wnnum}
+\end{equation}
+Con ello,
+\begin{equation}
+\eta_{\rm ciclo}=\frac{\V{Iwn}}{\V{Iqi}}
+\simeq\V{Ietapct}\,\%.
+\label{eq:etanum}
+\end{equation}
+
+\begin{table}[t]
+\caption{Balances del caso ideal y magnitudes de desempeño}
+\label{tab:balance}
+\centering\small
+\begin{tabular}{p{.46\columnwidth}rr}
+\toprule
+Transferencia & \shortstack{Específica\\{[kJ/kg]}} & \shortstack{Flujo\\{[MW]}}\\
+\midrule
+Bomba: consumo & \V{Iwb} & \V{IWb}\\
+Caldero: calor recibido & \V{Iqi} & \V{IQin}\\
+Turbina: trabajo producido & \V{Iwt} & \V{IWt}\\
+Condensador: calor rechazado & \V{Iqo} & \V{IQout}\\
+Trabajo neto & \V{Iwn} & \V{IWn}\\
+\midrule
+\multicolumn{2}{l}{Eficiencia térmica del ciclo [\%]} & \V{Ietapct}\\
+\multicolumn{2}{l}{Consumo específico de vapor [kg/kWh]} & \V{Isteam_rate}\\
+\multicolumn{2}{l}{Trabajo de bomba / turbina [\%]} & \V{Ebwpct}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La tabla~\ref{tab:balance} convierte las transferencias a potencia. Por ejemplo,
+\begin{equation}
+\dot Q_{\rm ent}=
+\frac{(10\,\mathrm{kg/s})(\V{Iqi}\,\mathrm{kJ/kg})}{1000}
+=\V{IQin}\mww.
+\label{eq:potencia}
+\end{equation}
+El divisor convierte kW a MW. Se conserva $\dot m_1=\dot m_2=\dot m_3=\dot m_4=10$ kg/s, equivalentes a 36\,000 kg/h de vapor.
+
+Con cifras internas, $r_E=\V{Iresidual}$ kJ/kg y $|\dot m r_E|<10^{-11}$ kW. Trabajo neto y calor rechazado recuperan el aporte térmico. Las cifras impresas no conservan la precisión de máquina del cierre.
+
+\subsection{Distribución del calor en el generador}
+La separación entre calentamiento sensible, evaporación y sobrecalentamiento se obtiene usando los estados saturados a 8 MPa:
+\begin{align}
+q_{\rm eco}&=h_f(p_b)-h_2=\V{Eeco}\kj,\label{eq:eco}\\
+q_{\rm evap}&=h_g(p_b)-h_f(p_b)=\V{Eevap}\kj,\label{eq:evap}\\
+q_{\rm sobre}&=h_3-h_g(p_b)=\V{Esup}\kj.\label{eq:sup}
+\end{align}
+La suma coincide con $q_{\rm ent}$ y muestra que la evaporación no representa todo el deber térmico. Es una partición termodinámica; asignarla a superficies físicas requiere resolver geometría e intercambio de calor.
+
+La base de 10 kg/s equivale a una producción de vapor de \V{Esteamrate} kg/h y un deber útil de \V{IQin} MW en el caso ideal; son cifras de escala, no capacidad certificada. Una boiler horsepower (BHP) se define aproximadamente como 15,65 kg/h de agua evaporada desde y a 100~$^\circ$C, equivalente a 9,81 kW. Al expresar el deber del caso en esa unidad resulta
+\begin{align}
+\dot m_v&=3600\dot m=\V{Esteamrate}\ \mathrm{kg/h},\\
+\mathrm{BHP}_{\rm eq}&=\frac{\dot Q_{\rm ent}}{9,81\ \mathrm{kW/BHP}}
+=\V{EboilerBHP}.
+\label{eq:bhp}
+\end{align}
+La equivalencia sirve para comparar potencia térmica; no reemplaza la capacidad nominal del fabricante, que depende de las condiciones de alimentación y vapor \cite{spirax_capacidad}.
+
+\subsection{Diagrama temperatura--entropía}
+La figura~\ref{fig:ts} contiene campana y trayectorias IF97. Los procesos 1--2 y 3--4 conservan entropía; 2--3 integra calentamiento, evaporación y sobrecalentamiento a 8 MPa; 4--1 condensa a 10 kPa. Se evalúan estados intermedios de cada proceso y dos isóbaras adicionales.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{ts_ideal.pdf}
+\caption{Diagrama $T$--$s$ del ciclo ideal. Estados, campana e isóbaras se calculan con IF97. Las flechas indican el sentido; la separación 1--2 es muy pequeña a esta escala. Las líneas punteadas corresponden a 0,1 y 1 MPa. Elaboración propia.}
+\label{fig:ts}
+\end{figure}
+
+La expansión termina con $x_4=\V{Ix4}$ y \V{Ehumidity}\,\% de fracción másica líquida. Esa humedad obliga a comprobar la admisibilidad del escape en una turbina específica, aunque el rendimiento resulte favorable.
+
+\subsection{Efecto de las eficiencias isentrópicas}
+La tabla~\ref{tab:real} presenta los cuatro estados de la variante no ideal. Las condiciones 1 y 3 permanecen iguales; cambian las salidas de la bomba y la turbina. La bomba requiere \V{Rwb} kJ/kg y la turbina entrega \V{Rwt} kJ/kg. El trabajo neto cae a \V{Rwn} kJ/kg y la eficiencia a \V{Retapct}\,\%, una disminución de \V{Eeta_drop} puntos porcentuales frente al caso ideal.
+
+\begin{table*}[t]
+\caption{Estados de la variante no ideal con $\eta_t=0,85$ y $\eta_b=0,80$}
+\label{tab:real}
+\centering\small
+\input{datos/tabla_estados_real.tex}
+\end{table*}
+
+La potencia neta es \V{RWn} MW y el calor rechazado, \V{RQout} MW. El aumento de $h_{4r}$ reduce trabajo y eleva el título a \V{Rx4}. El residuo es $\V{Rresidual}$ kJ/kg.
+
+\subsection{Consumo y frontera del combustible}
+El caso ideal requiere \V{Ifuel} kg/s de combustible nominal: \V{IfuelMW} MW químicos y \V{EboilerlossMW} MW de pérdida agregada del caldero. El rendimiento combustible--eje es \V{Ietafuelpct}\,\%. La conversión eléctrica supuesta produce \V{IelectricMW} MW y \V{Ietaelecpct}\,\% sobre PCI.
+
+La variante consume \V{Rfuel} kg/s y alcanza \V{Retafuelpct}\,\% combustible--eje; con conversión eléctrica, \V{Retaelecpct}\,\% y \V{RelectricMW} MW. El consumo ligeramente menor a caudal fijo proviene del mayor aporte de la bomba al agua; no indica una mejora, pues cae la potencia útil.
+
+\subsection{Sensibilidad a las condiciones de operación}
+La figura~\ref{fig:sens} y la tabla~\ref{tab:sens} resumen barridos deterministas de $T_3$, $p_c$ y $p_b$. Se varía una entrada cada vez, se conservan las demás en el caso base y se recalculan los cuatro estados. La tabla informa resultados ideales en los extremos del intervalo; no suma los efectos de barridos separados ni representa datos estadísticos.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{sensibilidad.pdf}
+\caption{Sensibilidad de la eficiencia Rankine a temperatura de turbina y presiones de condensador y caldero. Las eficiencias isentrópicas del modelo no ideal se mantienen constantes. Elaboración propia a partir de IF97.}
+\label{fig:sens}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Resultados ideales en los extremos de cada barrido}
+\label{tab:sens}
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.22\textwidth}p{.19\textwidth}p{.24\textwidth}p{.20\textwidth}}
+\toprule
+Variable y rango & $\eta_{\rm ciclo}$ [\%] & $w_{\rm neto}$ [kJ/kg] & $x_4$\\
+\midrule
+$T_3$: 400 a 560 $^\circ$C & \V{STloeta} a \V{SThieta} & \V{STlown} a \V{SThiwn} & \V{STlox} a \V{SThix}\\
+$p_c$: 5 a 20 kPa & \V{SCloeta} a \V{SChieta} & \V{SClown} a \V{SChiwn} & \V{SClox} a \V{SChix}\\
+$p_b$: 4 a 12 MPa & \V{SBloeta} a \V{SBhieta} & \V{SBlown} a \V{SBhiwn} & \V{SBlox} a \V{SBhix}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+El sobrecalentamiento eleva eficiencia, trabajo y título de escape. Al subir $p_c$, caen trabajo y eficiencia, mientras el título crece; una menor presión de condensación mejora el ciclo, pero produce vapor más húmedo y exige mayor vacío y refrigeración. Al aumentar $p_b$ mejora la eficiencia ideal, aunque disminuye el título de escape. La selección de presión de caldero debe considerar humedad admisible, temperatura de materiales, circulación y límite mecánico del generador. Los cinco puntos de cada barrido y ambas variantes permanecen en los CSV.
+
+\section{Discusión}
+\subsection{Interpretación del rendimiento}
+El ciclo convierte \V{Ietapct}\,\% del calor recibido en trabajo y rechaza \V{Erejected_pct}\,\%. El rechazo ocurre en el condensador y se distingue de las pérdidas del caldero. Aprovecharlo como calor de proceso exige redefinir la frontera mediante cogeneración.
+
+La relación de trabajo de bomba a turbina, \V{Ebwpct}\,\%, define la diferencia entre potencia bruta y neta. La menor caída útil de entalpía en la turbina domina la reducción no ideal. Su eficiencia isentrópica caracteriza al componente y no equivale a $\eta_{\rm ciclo}$.
+
+\subsection{Comparación con documentación técnica}
+Se repite el modelo a las condiciones de Carmichael: 3 MPa, 460~$^\circ$C y 7,384 kPa. IF97 entrega \V{Metapct}\,\% y $x_4=\V{Mx}$, frente a 35,9\,\% y 0,851 de sus tablas \cite{mit_rankine}. El rendimiento coincide al redondeo; el título difiere ligeramente por las propiedades de origen. Sus barridos respaldan las tendencias de presión y sobrecalentamiento \cite{mit_parametros}.
+
+La EPA informa rendimientos eléctricos de hasta 45\,\% sobre PCS y un promedio cercano a 33\,\% para el conjunto de grandes sistemas descrito \cite{epa}. Constituyen una referencia de escala: nuestro \V{Ietapct}\,\% usa calor del agua como denominador y el \V{Retaelecpct}\,\% eléctrico utiliza PCI y omite auxiliares. Las fronteras impiden una comparación porcentual directa con esas centrales.
+
+\subsection{Refrigeración, combustible y escalamiento}
+La potencia rechazada en el condensador es \V{IQout} MW; reducir su presión exige considerar disponibilidad de agua, aproximación térmica y humedad de escape.
+
+Reducir pérdidas del caldero mejora el rendimiento respecto del combustible sin cambiar $\eta_{\rm ciclo}$ a estados fijos. Variar el PCI modifica el consumo másico; mezclarlo con PCS introduciría diferencias de denominador, no mejoras físicas.
+
+\section{Operación, aplicaciones y límites del equipo}
+\subsection{Combustión, instrumentación y control}
+Para metano, $\mathrm{CH_4+2O_2\to CO_2+2H_2O}$ representa la reacción estequiométrica ideal. El factor de aire $\lambda=\dot m_{\rm aire}/\dot m_{\rm aire,esteq}$ distingue aire real del teórico: valores insuficientes favorecen CO e inquemados y el exceso incrementa la masa y entalpía de gases evacuados. El ajuste real requiere medir oxígeno, CO, temperatura de gases y carga; no se estima aquí una pérdida específica por combustión.
+
+La vigilancia combina presión de domo y vapor, temperatura de salida de sobrecalentador, caudales de alimentación, vapor y combustible, y nivel del domo. Visores y transmisores de nivel, manómetros, termopares y caudalímetros permiten cerrar balances y detectar desviaciones. El control de un elemento corrige nivel; el de dos usa además caudal de vapor para anticipar cambios de demanda; el de tres añade caudal de agua de alimentación y compensa variaciones de suministro \cite{spirax_control}. La expansión súbita de burbujas durante un aumento de carga puede elevar momentáneamente el nivel aparente (swell); al caer la presión, su contracción puede reducirlo (shrink), por lo que el nivel no mide por sí solo inventario de agua.
+
+El control de combustión coordina alimentación de combustible y aire con la demanda de vapor y la presión del hogar. El detector de llama habilita combustible solo cuando se confirma combustión; el disparo por bajo nivel protege las paredes de agua frente a pérdida de refrigeración. Las válvulas de seguridad limitan sobrepresión y son dispositivos de protección independientes del lazo de control \cite{spirax_nivel}. El arranque, el cambio de combustible y la parada requieren secuencias y límites propios del fabricante; el presente modelo estacionario no sirve como procedimiento operativo.
+
+\subsection{Tratamiento de agua y purgas}
+La dureza puede formar depósitos con baja conductividad térmica; el metal subyacente se sobrecalienta cuando la incrustación obstaculiza el flujo de calor. Oxígeno y dióxido de carbono disueltos promueven corrosión, mientras sólidos y espuma causan arrastre de gotas y contaminan el vapor o la turbina. El tratamiento externo depende del agua de reposición: ablandamiento retira principalmente iones causantes de dureza, desmineralización reduce sales disueltas y desaireación elimina gases no condensables. El tratamiento interno acondiciona especies residuales según presión, materiales y programa químico; no es posible fijar reactivos o límites sin análisis del agua \cite{spirax_agua}.
+
+La purga continua controla sólidos disueltos y la purga de fondo retira lodos del colector; la conductividad puede regular la primera \cite{spirax_purga}. Una purga extrae agua caliente y requiere reposición, por lo que afecta masa, consumo y energía. Al incluirla, la alimentación cumple
+\begin{align}
+\dot m_{\rm alim}&=\dot m_v+\dot m_{\rm purga},\label{eq:purga_m}\\
+\dot Q_{\rm agua}&=\dot m_v(h_3-h_2)
+ +\dot m_{\rm purga}(h_{\rm purga}-h_2).\label{eq:purga_e}
+\end{align}
+Para líquido saturado a 8 MPa y purga igual al 2\,\% del vapor, el término adicional de~\eqref{eq:purga_e} es \V{Epurge_extra} MW. Es una extensión local con $h_2$ fijo, excluida del ciclo cerrado base; un caldero real también incorpora retorno de condensado y recuperación de purga.
+
+\subsection{Aplicaciones, ventajas y límites}
+Los acuotubulares se usan en centrales de alta presión y caudal, cogeneración azucarera y papelera, minería y procesos petroquímicos. Un HRSG recupera el escape de una turbina de gas mediante economizador, evaporador y sobrecalentador, a veces en varios niveles de presión \cite{epa}. La alta superficie de intercambio y el inventario de agua relativamente menor favorecen diseños compactos y respuesta a carga, según la configuración. A cambio, exigen control y fabricación complejos, agua de buena calidad e inspección de tubos, uniones, domos y protecciones. La selección incluye continuidad, combustible, perfil de vapor, disponibilidad y costo de ciclo de vida.
+
+\subsection{Mantenimiento, fallas y seguridad}
+El mantenimiento inspecciona quemadores, refractario, sopladores, válvulas, instrumentos y superficies; limpiar depósitos reduce sobretemperatura metálica y pérdida de carga. Tendencias de espesores, temperaturas de pared, química y gases ayudan a detectar corrosión, erosión o sobrecalentamiento. Ante una rotura de tubo, se identifica la causa y se revisan los tubos vecinos antes de reparar.
+
+Las inspecciones y pruebas se ajustan al código, jurisdicción y condición del equipo; el balance no determina su procedimiento. ASME BPVC.I-2025 establece reglas de construcción para calderos de potencia, pero no se certifica aquí su cumplimiento \cite{asme}. En Perú, la Ley 29783 integra el marco de seguridad laboral; su aplicación requiere identificar obligaciones vigentes y responsables \cite{ley}.
+
+\section{Conclusiones}
+La configuración del caldero acuotubular gobierna la entrega de vapor y, con ella, el margen del ciclo: presión y sobrecalentamiento fijan los estados de la turbina, y la sensibilidad confirma que elevarlos mejora la eficiencia solo mientras lo consientan la humedad de escape, los materiales y la circulación. El rendimiento Rankine, \V{Retapct}--\V{Ietapct}\,\% según las irreversibilidades, es así un techo termodinámico y no el desempeño real del equipo: la eficiencia sobre el combustible, la química del agua y la combustión actúan en una frontera distinta que el modelo estacionario no representa.
+
+{\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+}
+\end{document}

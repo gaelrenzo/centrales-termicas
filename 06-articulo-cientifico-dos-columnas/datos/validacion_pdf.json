@@ -1,0 +1,198 @@
+{
+  "paginas": 10,
+  "papel": "A4",
+  "bytes": 369359,
+  "texto_seleccionable": true,
+  "caracteres_por_pagina": [
+    3985,
+    4530,
+    4267,
+    2565,
+    3416,
+    3957,
+    3070,
+    4141,
+    3059,
+    5590
+  ],
+  "referencias": 16,
+  "enlaces_externos_distintos": 16,
+  "palabras_resumen": 220,
+  "avisos_latex": 0,
+  "fuentes": [
+    {
+      "nombre": "IHAIZV+TimesNewRomanPSMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "BZIVMZ+TimesNewRomanPS-BoldItalicMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "IXFAWU+TimesNewRomanPS-BoldMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "AKHCZK+CMR10",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "VDVGTR+CMSY7",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "CAFSZL+CMR7",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "TQTHRL+TimesNewRomanPS-ItalicMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "DDIEWW+CMMI10",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "FKPJSN+CMMI8",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "PVTTLK+CMSY10",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "JAGKKY+CMR8",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "NOMARO+CMMI7",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "KPXLOM+CMSY8",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "YEUUOC+LMMono12-Regular-Identity-H",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "DLWLOQ+TimesNewRomanPSMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "BGJPBC+TimesNewRomanPS-BoldMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "EBUPUD+STIXGeneral-Regular",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "CLLQHO+TimesNewRomanPSMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "LDZORD+TimesNewRomanPS-BoldMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "UTACNV+CMEX10",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "FZDNHS+CMMI9",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "DZXRUD+STIXGeneral-Regular",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "ZWIJTD+STIXGeneral-Italic",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "EFTIET+TimesNewRomanPSMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "LDZORD+TimesNewRomanPS-BoldMT",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "DZGKAF+CMMI6",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "GJMHKB+CMR9",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "GFVKDL+STIXGeneral-Regular",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "FAGHWC+STIXGeneral-Italic",
+      "incrustada": true,
+      "unicode": true
+    },
+    {
+      "nombre": "DCPNIP+TimesNewRomanPSMT",
+      "incrustada": true,
+      "unicode": true
+    }
+  ],
+  "fuentes_figuras": {
+    "caldero": [
+      "/DLWLOQ+TimesNewRomanPSMT",
+      "/BGJPBC+TimesNewRomanPS-BoldMT"
+    ],
+    "ciclo": [
+      "/EBUPUD+STIXGeneral-Regular",
+      "/CLLQHO+TimesNewRomanPSMT",
+      "/LDZORD+TimesNewRomanPS-BoldMT"
+    ],
+    "ts_ideal": [
+      "/DZXRUD+STIXGeneral-Regular",
+      "/ZWIJTD+STIXGeneral-Italic",
+      "/EFTIET+TimesNewRomanPSMT",
+      "/LDZORD+TimesNewRomanPS-BoldMT"
+    ],
+    "sensibilidad": [
+      "/GFVKDL+STIXGeneral-Regular",
+      "/FAGHWC+STIXGeneral-Italic",
+      "/DCPNIP+TimesNewRomanPSMT"
+    ]
+  },
+  "sha256_pdf": "3fd76f0b344b42cb7d3ce4344f6dfdc8bd9eb55c8098a093e3b2b1930a189078",
+  "sha256_texto": "a7b9813022b534e1c496ca6f398e314d609bc985730ab05cfa3c238ad99cdffa"
+}

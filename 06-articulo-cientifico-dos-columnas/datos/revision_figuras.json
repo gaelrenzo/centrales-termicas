@@ -1,0 +1,33 @@
+{
+  "backend": "PDF vectorial Matplotlib",
+  "motor": "Matplotlib PDF backend + Tectonic 0.17.0",
+  "familia_texto": "Times New Roman",
+  "figuras": [
+    {
+      "figura": "caldero",
+      "rotulos": 20,
+      "intersecciones_texto": [],
+      "fuente": "Times New Roman; matemática STIX"
+    },
+    {
+      "figura": "ciclo",
+      "rotulos": 17,
+      "intersecciones_texto": [],
+      "fuente": "Times New Roman; matemática STIX"
+    },
+    {
+      "figura": "ts_ideal",
+      "rotulos": 21,
+      "intersecciones_texto": [],
+      "fuente": "Times New Roman; matemática STIX"
+    },
+    {
+      "figura": "sensibilidad",
+      "rotulos": 34,
+      "intersecciones_texto": [],
+      "fuente": "Times New Roman; matemática STIX"
+    }
+  ],
+  "fuente_matematica": "STIX",
+  "fuentes_incrustadas": true
+}
