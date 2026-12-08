@@ -1,32 +1,120 @@
 % =====================================================================
 % Capítulo 04 — Sistemas de combustión y combustibles
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Sistemas de combustión y combustibles}
 \label{cap:04}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Fundamentos de la combustión}
+La combustión es la oxidación rápida de los componentes combustibles
+---principalmente carbono, hidrógeno y, en menor medida, azufre--- con el
+oxígeno del aire:
+\begin{align}
+  \mathrm{C + O_2} &\rightarrow \mathrm{CO_2}, \\
+  \mathrm{2\,H_2 + O_2} &\rightarrow \mathrm{2\,H_2O}, \\
+  \mathrm{S + O_2} &\rightarrow \mathrm{SO_2}.
+\end{align}
+Para el metano, componente principal del gas natural,
+\begin{equation}
+  \mathrm{CH_4 + 2\,(O_2 + 3{,}76\,N_2) \rightarrow CO_2 + 2\,H_2O + 7{,}52\,N_2},
+\end{equation}
+de donde resulta una relación aire--combustible estequiométrica de
+$\varphi_{\text{est}} = 2 \cdot 4{,}76 \cdot 28{,}97 / 16{,}04 \approx
+\qty{17{,}2}{kg/kg}$. En la práctica se opera con un \emph{exceso de aire}
+$\lambda>1$ para asegurar la combustión completa: un exceso insuficiente
+produce inquemados y CO, y uno excesivo aumenta la pérdida de calor con los
+gases de chimenea \citep{spirax2026eficiencia}.
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\subsection{Poder calorífico}
+El \emph{poder calorífico superior} (PCS) incluye el calor de condensación del
+vapor de agua formado; el \emph{inferior} (PCI) lo excluye. Como en una
+caldera los gases salen por encima de su punto de rocío, el rendimiento de
+caldera se expresa en este expediente sobre PCI; al comparar con otras
+fuentes debe verificarse la base, ya que el rendimiento sobre PCS es menor
+\citep{spirax2026eficiencia}.
 
-\section{Alcance previsto}
+\section{Combustibles comparados}
+El plan del trabajo exige comparar cuatro familias de combustibles. Para que
+la comparación sea homogénea se usan los valores por defecto de poder
+calorífico neto y de factor de emisión de \ccomb\ de las Directrices del IPCC
+de 2006 \citep{ipcc2006energia}, expresados en \unit{MJ/kg} y \unit{kg/TJ}
+(tabla~\ref{tab:combustibles_prop}).
+
+\begin{table}[H]
+  \centering\small
+  \caption{Propiedades por defecto de los combustibles comparados}
+  \label{tab:combustibles_prop}
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    \textbf{Combustible} & \textbf{PCI [\unit{MJ/kg}]} & \textbf{FE \ccomb\ [\unit{kg/TJ}]} & \textbf{Tecnología de combustión} \\
+    \midrule
+    Gas natural & 48,0 & 56\,100 & Quemadores de gas \\
+    Carbón bituminoso & 25,8 & 94\,600 & Carbón pulverizado, lecho fluidizado \\
+    Petróleo residual & 40,4 & 77\,400 & Quemadores de atomización \\
+    Biomasa (madera) & 15,6 & 112\,000\textsuperscript{a} & Parrilla, lecho fluidizado \\
+    \bottomrule
+    \multicolumn{4}{@{}p{0.95\textwidth}@{}}{\footnotesize
+    \textsuperscript{a} Emisión de origen biogénico; los inventarios la reportan
+    por separado y no la suman a las emisiones del sector energía si la biomasa
+    es de origen sostenible \citep{ipcc2006energia}.
+    Los valores son por defecto y deben sustituirse por el análisis del
+    combustible real; su cotejo en línea con la fuente queda pendiente.}
+  \end{tabular}
+\end{table}
+
+\subsection{Carbón mineral}
+Combustible sólido con contenido variable de humedad, cenizas y azufre. Exige
+patio de almacenamiento, trituración y pulverización (molinos), transporte
+neumático a los quemadores, extracción de cenizas de fondo y volantes, y, por
+lo general, desulfuración de gases y filtros de partículas. Su ventaja
+histórica es el bajo costo por unidad de energía en países productores; su
+principal desventaja es la mayor emisión de \ccomb\ por unidad de energía.
+
+\subsection{Gas natural}
+Mezcla gaseosa con predominio de metano, prácticamente libre de azufre y
+cenizas. Se recibe por gasoducto, se regula y mide, y se quema en quemadores
+de bajo NO$_x$; no requiere almacenamiento in situ ni manejo de cenizas. Tiene
+el menor factor de emisión de \ccomb\ de los combustibles fósiles comparados
+y permite arranques y cambios de carga rápidos. En sistemas con gas
+disponible, su uso más eficiente es en ciclo combinado; en este expediente se
+estudia en una caldera convencional por ser el objeto del trabajo.
+
+\subsection{Biomasa}
+Comprende madera, residuos forestales y agrícolas (bagazo, cascarilla de
+arroz). Su PCI es bajo y su humedad alta, lo que exige grandes volúmenes de
+manejo y almacenamiento, hogares de parrilla o lecho fluidizado y control de
+depósitos por álcalis. Su atractivo es la posibilidad de un balance de
+carbono cercano a neutro y el aprovechamiento de residuos en industrias como
+la azucarera.
+
+\subsection{Combustibles líquidos}
+Diésel y petróleos residuales. Requieren tanques, calentamiento (en el caso
+de los residuales), bombeo y atomización con vapor o aire. El residual puede
+contener azufre y vanadio, que provocan corrosión y depósitos. Su uso actual
+se limita a respaldo o a sistemas aislados.
+
+\section{Equipos del sistema de combustión}
 \begin{itemize}
-  \item Caracterización de carbón mineral, gas natural, biomasa y combustibles líquidos.
-  \item Estequiometría de la combustión, exceso de aire y formación de contaminantes.
-  \item Tecnologías de combustión: parrilla, pulverizado, lecho fluidizado y quemadores.
-  \item Manejo, almacenamiento y seguridad de combustibles.
+  \item \textbf{Quemadores} (EQ-03): mezclan combustible y aire, estabilizan la
+        llama y controlan su forma; los de bajo NO$_x$ escalonan el aire o el
+        combustible para reducir la temperatura máxima de llama.
+  \item \textbf{Ventiladores de tiro forzado e inducido}: impulsan el aire y
+        extraen los gases, manteniendo el hogar en ligera depresión (tiro
+        equilibrado).
+  \item \textbf{Precalentador de aire}: recupera calor de los gases de salida
+        para calentar el aire de combustión.
+  \item \textbf{Sistema de encendido y supervisión de llama}: pilotos,
+        detectores de llama y lógica de purga previa al encendido
+        (capítulo~\ref{cap:10}).
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Completar la matriz de comparación de los cuatro combustibles.
-  \item Desarrollar las fichas CB-01 a CB-04 con fuente y base de cálculo.
-  \item Elaborar FIG-11 (sistema de combustible).
-\end{itemize}
+La figura~\ref{fig:combustible} muestra el sistema de suministro de gas
+natural adoptado para el caso de estudio.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figuras/FIG-11_combustible.tex}}
+  \caption{FIG-11 — Sistema de suministro de gas natural y aire de
+  combustión del caso de estudio. Fuente: elaboración propia.}
+  \label{fig:combustible}
+\end{figure}

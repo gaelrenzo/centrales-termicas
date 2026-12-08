@@ -1,32 +1,91 @@
 % =====================================================================
 % Capítulo 10 — Sistemas auxiliares, control e instrumentación
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Sistemas auxiliares, control e instrumentación}
 \label{cap:10}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Sistemas auxiliares}
+\begin{table}[H]
+  \centering\small
+  \caption{Principales sistemas auxiliares de una central a vapor}
+  \label{tab:auxiliares}
+  \begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
+    \toprule
+    \textbf{Sistema} & \textbf{Función} \\
+    \midrule
+    Aire de combustión y gases & Ventiladores de tiro forzado e inducido,
+      precalentador de aire, conductos, chimenea \\
+    Combustible & Recepción, regulación, medición y distribución a quemadores \\
+    Agua de reposición & Planta de tratamiento y tanque de agua desmineralizada \\
+    Refrigeración auxiliar & Circuito cerrado para aceite, generador y
+      equipos menores \\
+    Aceite de lubricación y control & Cojinetes de turbina y generador,
+      actuadores hidráulicos de válvulas \\
+    Vapor de sellos y vacío & Sellos de turbina, eyectores o bombas de vacío \\
+    Aire comprimido & Instrumentos y servicios \\
+    Servicios auxiliares eléctricos & Transformador auxiliar, celdas de media
+      tensión, baterías y corriente continua de emergencia, grupo diésel \\
+    Contra incendios & Red de hidrantes, rociadores, detección y sistemas para
+      transformadores y aceite \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
-
-\section{Alcance previsto}
+\section{Arquitectura de control}
+El control de la central se implementa en un sistema de control distribuido
+(DCS) con controladores redundantes, estaciones de operador y un sistema
+instrumentado de seguridad independiente para las funciones de disparo. Los
+lazos principales son:
 \begin{itemize}
-  \item Instrumentación de presión, temperatura, nivel y caudal.
-  \item Lazos de control de caldera, turbina y generador.
-  \item Sistemas de control distribuido y supervisión.
-  \item Interlocks, enclavamientos y seguridad funcional.
+  \item \textbf{Control coordinado caldera--turbina}: reparte la demanda de
+        carga entre la combustión (energía) y las válvulas de turbina
+        (respuesta rápida), manteniendo la presión de vapor.
+  \item \textbf{Control de combustión}: ajusta el caudal de combustible a la
+        demanda de presión y el caudal de aire con límites cruzados
+        (aire primero al subir carga, combustible primero al bajarla) y
+        corrección por O$_2$ en gases.
+  \item \textbf{Control de temperatura de vapor}: atemperación por inyección
+        de agua en el sobrecalentador y, en el recalentador, inclinación de
+        quemadores o recirculación de gases.
+  \item \textbf{Control de nivel del domo} (figura~\ref{fig:control}): de un
+        elemento (solo nivel), de dos (nivel y caudal de vapor) o de tres
+        elementos (nivel, caudal de vapor y caudal de agua). El de tres
+        elementos compensa el fenómeno de hinchamiento y contracción del nivel
+        ante cambios bruscos de carga \citep{spirax2026control}.
+  \item \textbf{Control de tiro}: presión del hogar mediante el ventilador de
+        tiro inducido.
+  \item \textbf{Regulador de velocidad--carga de la turbina} y regulador de
+        tensión del generador.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
+\begin{figure}[H]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\input{figuras/FIG-12_control.tex}}
+  \caption{FIG-12 — Lazo simplificado de control de nivel de tres elementos.
+  LT: transmisor de nivel; FT: transmisor de caudal; LIC/FIC: controladores
+  de nivel y de caudal. Fuente: elaboración propia.}
+  \label{fig:control}
+\end{figure}
+
+\section{Instrumentación}
+Se miden presión y temperatura del vapor vivo y recalentado, caudales de
+vapor, agua y combustible, nivel del domo (con transmisores redundantes e
+indicadores directos), O$_2$ y CO en gases, temperatura de metal de
+sobrecalentadores, vibración y desplazamiento axial de la turbina, vacío del
+condensador, conductividad y pH del agua, y variables eléctricas del
+generador \citep{spirax2026nivel}.
+
+\section{Protecciones y enclavamientos}
 \begin{itemize}
-  \item Desarrollar las fichas EQ-18 y EQ-19.
-  \item Registrar las normas de seguridad funcional aplicables.
-  \item Elaborar FIG-12 (P\&ID simplificado).
+  \item \textbf{Caldera}: disparo por muy bajo nivel de agua, falla de llama,
+        presión alta o baja en el hogar, pérdida de ventiladores y baja
+        presión de combustible; purga obligatoria del hogar antes de cada
+        encendido; válvulas de seguridad en domo, sobrecalentador y
+        recalentador \citep{asme2025bpvc}.
+  \item \textbf{Turbina}: disparo por sobrevelocidad, baja presión de aceite,
+        desplazamiento axial excesivo, alta vibración, bajo vacío y disparo
+        del generador.
+  \item \textbf{Generador y transformador}: protecciones eléctricas del
+        capítulo~\ref{cap:09}.
 \end{itemize}

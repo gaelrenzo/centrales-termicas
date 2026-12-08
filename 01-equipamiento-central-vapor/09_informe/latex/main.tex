@@ -6,7 +6,7 @@
 %  Compilación: pdflatex → bibtex → pdflatex → pdflatex
 %  (ver compilar.sh o el README de esta carpeta)
 %
-%  Estado: esqueleto de infraestructura. Los capítulos están en PENDIENTE.
+%  Estado: versión desarrollada 1.0.0 (capítulos I-XV en EN REVISIÓN).
 % =====================================================================
 \documentclass[12pt,a4paper,oneside]{book}
 
@@ -61,11 +61,11 @@
 % Se activa cuando bibliografia.bib contenga al menos una fuente VERIFICADA:
 % descomentar el bloque siguiente y compilar con BibTeX (ver compilar.sh).
 %
-% \backmatter
-% \cleardoublepage
-% \phantomsection
-% \addcontentsline{toc}{chapter}{Bibliografía}
-% \markboth{Bibliografía}{Bibliografía}
-% \bibliography{bibliografia}
+\backmatter
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografía}
+\markboth{Bibliografía}{Bibliografía}
+\bibliography{bibliografia}
 
 \end{document}

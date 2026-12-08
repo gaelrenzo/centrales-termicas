@@ -1,32 +1,83 @@
 % =====================================================================
 % Capítulo 09 — Generación y transformación eléctrica
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Generación y transformación eléctrica}
 \label{cap:09}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Generador síncrono}
+El generador síncrono (EQ-16) convierte la potencia mecánica del eje en
+potencia eléctrica alterna. Su rotor, alimentado con corriente continua por
+el sistema de excitación, crea un campo magnético que gira a la velocidad de
+sincronismo
+\begin{equation}
+  n_s = \frac{120\,f}{p_{\text{polos}}},
+\end{equation}
+que para la frecuencia de la red peruana (\qty{60}{Hz}) y un rotor de dos
+polos (turbogenerador) es de \qty{3600}{rpm}. El estator, con devanado
+trifásico, entrega la tensión generada, típicamente entre
+\qty{10}{kV} y \qty{20}{kV} en máquinas de este tamaño.
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
-
-\section{Alcance previsto}
+\subsection{Componentes}
 \begin{itemize}
-  \item Generador síncrono: principio, excitación y regulación.
-  \item Transformador de potencia y conexión al sistema.
-  \item Protecciones eléctricas y servicios auxiliares.
-  \item Calidad de energía y coordinación de protecciones.
+  \item Rotor cilíndrico de polos lisos, de acero forjado, con devanado de
+        campo alojado en ranuras.
+  \item Estator laminado con devanado trifásico.
+  \item Sistema de excitación (estática con tiristores o sin escobillas) y
+        regulador automático de tensión (AVR), que controla la tensión y la
+        potencia reactiva.
+  \item Refrigeración por aire en circuito cerrado (máquinas pequeñas y
+        medianas) o por hidrógeno y agua (máquinas grandes).
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Desarrollar las fichas EQ-16 a EQ-18.
-  \item Registrar las normas IEC aplicables.
-  \item Vincular la potencia eléctrica con los cálculos CALC-08 y CALC-15.
-\end{itemize}
+\subsection{Potencia activa y reactiva}
+La potencia activa la fija la turbina a través del regulador de
+velocidad--carga; la reactiva, la excitación. La curva de capacidad del
+generador limita la operación por calentamiento del estator, del rotor y por
+estabilidad. Para el caso se supone \hipotesis{un rendimiento conjunto
+mecánico--eléctrico de \Vetagen}, lo que da una potencia bruta en bornes de
+\qty{\VPbruta}{MW} y unas pérdidas de \qty{\VPgenperd}{MW}.
+
+\section{Transformador elevador}
+El transformador de potencia (EQ-17) eleva la tensión del generador a la de
+transmisión, reduciendo la corriente y las pérdidas en las líneas. Suele ser
+trifásico, sumergido en aceite, con refrigeración ONAN/ONAF u OFAF y conexión
+en estrella aterrizada en el lado de alta tensión y triángulo en el lado del
+generador. La central dispone además de un transformador de servicios
+auxiliares que alimenta bombas, ventiladores y demás cargas propias. Con
+\hipotesis{rendimiento de \Vetatrafo} se pierden \qty{\VPtrafo}{MW}.
+
+\section{Balance eléctrico del caso de estudio}
+\begin{table}[H]
+  \centering\small
+  \caption{Balance eléctrico del caso de estudio}
+  \label{tab:balance_electrico}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Concepto} & \textbf{Potencia [\unit{MW}]} \\
+    \midrule
+    Potencia interna de la turbina & \VWtmec \\
+    Pérdidas mecánicas y del generador & $-$\VPgenperd \\
+    \textbf{Potencia bruta en bornes} & \textbf{\VPbruta} \\
+    Bombas de condensado y alimentación & $-$\VPbombas \\
+    Otros auxiliares (\qty{\Vauxfrac}{\percent} de la bruta) & $-$\VPaux \\
+    Pérdidas del transformador & $-$\VPtrafo \\
+    \textbf{Potencia neta entregada a la red} & \textbf{\VPneta} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Protecciones eléctricas}
+El generador y el transformador se protegen contra fallas internas y
+condiciones anormales de la red (EQ-18): protección diferencial de
+generador, de transformador y de bloque; sobrecorriente; falla a tierra del
+estator y del rotor; pérdida de excitación; potencia inversa
+(motorización); secuencia negativa; sobre y subfrecuencia; sobre y
+subtensión; y sobreexcitación (V/Hz). Ante una falla, la protección abre el
+interruptor de generador y, según el caso, dispara la turbina y la
+excitación (capítulo~\ref{cap:10}).
+
+\section{Sincronización}
+Antes de cerrar el interruptor de generador se igualan tensión, frecuencia,
+secuencia de fases y ángulo con la red mediante un sincronizador automático
+con relé de verificación de sincronismo.

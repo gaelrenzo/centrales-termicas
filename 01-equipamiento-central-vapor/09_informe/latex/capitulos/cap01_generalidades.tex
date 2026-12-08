@@ -1,32 +1,135 @@
 % =====================================================================
 % Capítulo 01 — Generalidades del proyecto
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Generalidades del proyecto}
 \label{cap:01}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Antecedentes}
+Una central termoeléctrica a vapor transforma la energía química de un
+combustible en energía eléctrica mediante tres conversiones encadenadas: la
+combustión libera calor en el hogar de un generador de vapor; ese calor
+evapora y sobrecalienta agua a alta presión; y el vapor se expande en una
+turbina que acciona un generador síncrono. El fluido de trabajo describe un
+ciclo cerrado, el ciclo Rankine, que se completa al condensar el vapor de
+escape y bombear el condensado de vuelta a la caldera
+\citep{carmichael2005rankine,babcock2015steam}.
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+Aunque en muchos sistemas eléctricos la generación a vapor convencional
+convive hoy con turbinas de gas, ciclos combinados y fuentes renovables, el
+conjunto de equipos que integra una central a vapor ---caldera, turbina,
+condensador, tren de agua de alimentación, generador y sistemas auxiliares---
+sigue siendo la base de las centrales de carbón, biomasa, residuos, nucleares,
+geotérmicas, solares de concentración y de la parte de vapor de los ciclos
+combinados. Comprender ese equipamiento es, por tanto, un conocimiento
+transversal de la ingeniería mecánica eléctrica \citep{darrow2014chp}.
 
-\section{Alcance previsto}
+\section{Objetivos}
+\subsection{Objetivo general}
+Describir, fundamentar y comparar el equipamiento de una central
+termoeléctrica a vapor, desde el suministro de combustible hasta la entrega de
+energía a la red, y aplicar ese conocimiento a un caso de estudio académico
+cuantificado mediante balances de masa y energía.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+  \item Exponer los fundamentos termodinámicos del ciclo Rankine y de sus
+        mejoras: sobrecalentamiento, recalentamiento y regeneración
+        (capítulo~\ref{cap:02}).
+  \item Clasificar las centrales a vapor por combustible, presión,
+        configuración y sistema de refrigeración (capítulo~\ref{cap:03}).
+  \item Caracterizar los sistemas de combustión y comparar carbón, gas
+        natural, biomasa y combustibles líquidos (capítulo~\ref{cap:04}).
+  \item Describir función, construcción y criterios de selección de los
+        equipos principales: caldera, turbina, condensador, bombas,
+        calentadores, desaireador, generador y transformador
+        (capítulos~\ref{cap:05} a~\ref{cap:09}).
+  \item Presentar los sistemas auxiliares, de control y de protección
+        (capítulo~\ref{cap:10}).
+  \item Seleccionar, mediante una matriz multicriterio, el combustible y la
+        configuración del caso de estudio (capítulo~\ref{cap:11}).
+  \item Desarrollar la memoria de cálculo CALC-01 a CALC-15 y dimensionar los
+        flujos principales de la central (capítulo~\ref{cap:12}).
+  \item Resumir criterios de operación, mantenimiento, seguridad, impacto
+        ambiental y eficiencia (capítulos~\ref{cap:13} y~\ref{cap:14}).
+\end{enumerate}
+
+\section{Alcance y limitaciones}
+El expediente es un \textbf{estudio académico}. Su alcance incluye la
+descripción de equipos, la comparación de tecnologías y un dimensionamiento
+termodinámico preliminar. No incluye:
 \begin{itemize}
-  \item Objetivo, alcance y delimitación del expediente técnico.
-  \item Definición y justificación del caso de estudio (potencia, ubicación, servicio).
-  \item Criterios de selección que se aplicarán en el capítulo XI.
-  \item Estructura del documento y convenciones de lectura.
+  \item ingeniería de detalle (planos constructivos, cálculo mecánico de
+        recipientes y tuberías, selección comercial de equipos);
+  \item mediciones de una instalación existente: todos los valores del caso
+        de estudio son hipótesis declaradas y se marcan como tales;
+  \item evaluación económica de inversión ni estudio de impacto ambiental
+        reglamentario;
+  \item verificación del cumplimiento de códigos (ASME, IEC, NFPA): las normas
+        se citan como marco de referencia, no como certificación.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Definir el caso de estudio con el docente o la consigna académica.
-  \item Registrar las fuentes del contexto energético que se utilicen.
-  \item Elaborar FIG-01 (diagrama general) y FIG-02 (PFD).
-\end{itemize}
+\section{Caso de estudio}
+\label{sec:caso}
+Para dar contenido cuantitativo al expediente se define una central académica
+cuya configuración se justifica en el capítulo~\ref{cap:11}:
+
+\begin{table}[H]
+  \centering\small
+  \caption{Datos de partida del caso de estudio (hipótesis académicas)}
+  \label{tab:caso}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Parámetro} & \textbf{Valor} \\
+    \midrule
+    Potencia eléctrica neta & \qty{\VPneta}{MW} \\
+    Combustible & Gas natural \\
+    Vapor vivo (salida del sobrecalentador) & \qty{\Vpcal}{MPa}, \qty{\VTcal}{\degreeCelsius} \\
+    Recalentamiento & \qty{\Vprh}{MPa}, \qty{\VTrh}{\degreeCelsius} \\
+    Presión del condensador & \qty{\Vpcond}{kPa} \\
+    Regeneración & 1 calentador cerrado AP + desaireador a \qty{\Vpda}{MPa} \\
+    Refrigeración & Circuito cerrado con torre húmeda \\
+    Rendimiento isoentrópico de turbina / bombas & \Vetat\ / \Vetab \\
+    Rendimiento de caldera (sobre PCI) & \qty{\Vetacal}{\percent} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Los resultados principales del caso, obtenidos en el capítulo~\ref{cap:12},
+son: rendimiento térmico del ciclo de \qty{\VetaC}{\percent}, caudal de vapor
+vivo de \qty{\Vm}{kg/s} (\qty{\Vmth}{t/h}), consumo de gas natural de
+\qty{\Vmfth}{t/h} y rendimiento global neto de \qty{\Vetaglobal}{\percent}.
+
+\section{Metodología}
+\begin{enumerate}
+  \item \textbf{Revisión documental} de fuentes técnicas registradas en la
+        bibliografía, con prioridad a normas, organismos y fabricantes.
+  \item \textbf{Modelación termodinámica reproducible}: las propiedades del
+        agua se calculan con la formulación industrial IAPWS-IF97
+        \citep{iapws2012if97} mediante la biblioteca CoolProp
+        \citep{bell2014coolprop,coolprop2026if97}, versión \Vcoolprop. El
+        programa \nolinkurl{05_calculos/modelo/modelo_central.py} genera todas las
+        cifras, tablas y gráficos del documento, de modo que ningún número se
+        transcribe a mano.
+  \item \textbf{Comparación multicriterio} de combustibles y configuraciones.
+  \item \textbf{Verificación}: cierre de balances de energía, comprobación
+        dimensional y contraste del orden de magnitud con la literatura.
+\end{enumerate}
+
+\section{Descripción general de una central a vapor}
+La figura~\ref{fig:general} muestra los subsistemas y sus flujos. El
+\emph{circuito agua--vapor} es cerrado: el agua de alimentación entra a la
+caldera, sale como vapor sobrecalentado, se expande en la turbina, se condensa
+y regresa a la caldera. El \emph{circuito aire--gases} es abierto: el aire
+ambiente se impulsa al hogar, reacciona con el combustible y los gases salen
+por la chimenea tras ceder calor. El \emph{circuito de refrigeración} retira el
+calor de condensación y lo entrega al ambiente. El \emph{sistema eléctrico}
+lleva la energía del generador a la red a través del transformador elevador.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figuras/FIG-01_diagrama_general.tex}}
+  \caption{FIG-01 — Diagrama general de una central termoeléctrica a vapor.
+  Fuente: elaboración propia.}
+  \label{fig:general}
+\end{figure}

@@ -1,32 +1,82 @@
 % =====================================================================
 % Capítulo 14 — Evaluación ambiental y eficiencia energética
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Evaluación ambiental y eficiencia energética}
 \label{cap:14}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Aspectos ambientales}
+\begin{table}[H]
+  \centering\small
+  \caption{Aspectos ambientales de la central del caso de estudio}
+  \label{tab:ambiental}
+  \begin{tabularx}{\textwidth}{@{}p{3.3cm}Xp{4.2cm}@{}}
+    \toprule
+    \textbf{Aspecto} & \textbf{Origen} & \textbf{Control} \\
+    \midrule
+    \ccomb & Combustión del gas natural & Eficiencia; sustitución futura \\
+    NO$_x$ & Oxidación del nitrógeno a alta temperatura de llama &
+      Quemadores de bajo NO$_x$, recirculación de gases \\
+    SO$_2$, partículas & Prácticamente nulos con gas natural & --- \\
+    Calor residual & Condensador y torre & Torre de enfriamiento \\
+    Agua & Evaporación y purga de la torre, reposición del ciclo &
+      Ciclos de concentración altos, reutilización \\
+    Efluentes & Purgas, regeneración de resinas & Neutralización y tratamiento \\
+    Ruido & Turbina, ventiladores, válvulas de alivio & Cerramientos, silenciadores \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\section{Emisiones de \ccomb}
+Con el factor de emisión por defecto del gas natural
+\citep{ipcc2006energia}, el caso emite \qty{\VCOtph}{t/h} de \ccomb, es decir,
+\qty{\VCOkgMWh}{kg} por MWh neto. La comparación del capítulo~\ref{cap:11}
+(figura~\ref{fig:combustibles}) muestra que el carbón emitiría alrededor de
+\qty{75}{\percent} más por MWh con el mismo ciclo, por su mayor factor de
+emisión y su menor rendimiento de caldera.
 
-\section{Alcance previsto}
-\begin{itemize}
-  \item Emisiones atmosféricas y sistemas de control.
-  \item Gestión de residuos, cenizas y efluentes.
-  \item Consumo de agua y efectos ambientales del sitio.
-  \item Medidas de eficiencia energética y mejores prácticas disponibles.
-\end{itemize}
+\section{Distribución de la energía}
+\begin{table}[H]
+  \centering\small
+  \caption{Destino de la energía del combustible en el caso de estudio}
+  \label{tab:sankey}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Destino} & \textbf{Potencia [\unit{MW}]} \\
+    \midrule
+    Energía del combustible (PCI) & \VQcomb \\
+    Pérdidas de la caldera (gases, radiación, otras) & \VQperdcal \\
+    Calor cedido en el condensador & \VQcond \\
+    Pérdidas mecánicas, del generador y del transformador & \VPgenperd\ + \VPtrafo \\
+    Otros auxiliares eléctricos & \VPaux \\
+    Pérdidas en motores de bombas\textsuperscript{a} & \VPmotperd \\
+    \textbf{Potencia neta a la red} & \textbf{\VPneta} \\
+    \bottomrule
+    \multicolumn{2}{@{}p{0.8\textwidth}@{}}{\footnotesize \textsuperscript{a} El trabajo
+    de eje de las bombas (\VPbombas\ MW eléctricos) vuelve al agua como entalpía y
+    reduce el calor que aporta la caldera; solo las pérdidas de sus motores salen
+    del sistema. Las filas suman la energía del combustible.}
+  \end{tabular}
+\end{table}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Registrar los límites de emisión aplicables y su fuente.
-  \item Calcular emisiones específicas por unidad de energía.
-  \item Vincular la eficiencia global con CALC-15.
-\end{itemize}
+El condensador concentra la mayor parte de la energía no aprovechada; por
+ello las medidas de mayor impacto actúan sobre el ciclo (temperatura media de
+aporte de calor) y no sobre el condensador en sí, cuya presión está limitada
+por el medio de refrigeración.
+
+\section{Medidas de eficiencia energética}
+\begin{enumerate}
+  \item Control del exceso de aire con analizador de O$_2$ y CO: reduce la
+        pérdida por gases secos.
+  \item Limpieza de superficies de transferencia y del condensador: mantienen
+        la temperatura de gases y el vacío de diseño.
+  \item Mantener temperatura de vapor vivo y recalentado en su valor de
+        diseño: según la figura~\ref{fig:sensibilidad}, cada
+        \qty{10}{\degreeCelsius} de vapor vivo modifican el rendimiento del
+        ciclo en unos \VdetaT\ puntos porcentuales.
+  \item Recuperación del calor de purga mediante tanque de revaporizado e
+        intercambiador.
+  \item Variadores de velocidad en bombas y ventiladores para operar a carga
+        parcial.
+  \item A escala de sistema: cogeneración o conversión a ciclo combinado.
+\end{enumerate}

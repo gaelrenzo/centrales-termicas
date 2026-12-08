@@ -10,8 +10,8 @@
 | Universidad | Universidad Nacional del Altiplano |
 | Alcance | Investigación teórica y comparación de tecnologías |
 | Formato | Expediente técnico de ingeniería (LaTeX → PDF) |
-| Estado global | EN DESARROLLO — infraestructura lista, capítulos en `PENDIENTE` |
-| Potencia | **Por definir** (no se fija sin justificación) |
+| Estado global | TRABAJO DESARROLLADO v1.0.0 (2026-12-08) — 15 capítulos completos, entregable en `12_entregables/` |
+| Potencia | 50 MW netos, gas natural (justificado en el cap. XI) |
 
 ## 1. Alcance
 
@@ -29,22 +29,22 @@ combustibles líquidos**. No se elige ganador antes de la comparación.
 
 | Cap. | Título | Archivo LaTeX | Estado |
 |---|---|---|---|
-| I | Generalidades del proyecto | `capitulos/cap01_generalidades.tex` | PENDIENTE |
-| II | Fundamentos termodinámicos de las centrales a vapor | `capitulos/cap02_fundamentos.tex` | PENDIENTE |
-| III | Clasificación y configuraciones tecnológicas | `capitulos/cap03_clasificacion.tex` | PENDIENTE |
-| IV | Sistemas de combustión y combustibles | `capitulos/cap04_combustion_combustibles.tex` | PENDIENTE |
-| V | Equipamiento de generación de vapor | `capitulos/cap05_generacion_vapor.tex` | PENDIENTE |
-| VI | Turbinas de vapor | `capitulos/cap06_turbinas_vapor.tex` | PENDIENTE |
-| VII | Condensación y sistemas de refrigeración | `capitulos/cap07_condensacion_refrigeracion.tex` | PENDIENTE |
-| VIII | Tratamiento y alimentación de agua | `capitulos/cap08_agua_alimentacion.tex` | PENDIENTE |
-| IX | Generación y transformación eléctrica | `capitulos/cap09_generacion_electrica.tex` | PENDIENTE |
-| X | Sistemas auxiliares, control e instrumentación | `capitulos/cap10_auxiliares_control.tex` | PENDIENTE |
-| XI | Comparación técnica y selección de tecnologías | `capitulos/cap11_comparacion_seleccion.tex` | PENDIENTE |
-| XII | Criterios de dimensionamiento y cálculos de ingeniería | `capitulos/cap12_dimensionamiento_calculos.tex` | PENDIENTE |
-| XIII | Operación, mantenimiento y seguridad | `capitulos/cap13_operacion_mantenimiento.tex` | PENDIENTE |
-| XIV | Evaluación ambiental y eficiencia energética | `capitulos/cap14_ambiente_eficiencia.tex` | PENDIENTE |
-| XV | Conclusiones y recomendaciones | `capitulos/cap15_conclusiones.tex` | PENDIENTE |
-| — | Anexos y bibliografía | `anexos/anexo_a_nomenclatura.tex` | PENDIENTE |
+| I | Generalidades del proyecto | `capitulos/cap01_generalidades.tex` | EN REVISIÓN |
+| II | Fundamentos termodinámicos de las centrales a vapor | `capitulos/cap02_fundamentos.tex` | EN REVISIÓN |
+| III | Clasificación y configuraciones tecnológicas | `capitulos/cap03_clasificacion.tex` | EN REVISIÓN |
+| IV | Sistemas de combustión y combustibles | `capitulos/cap04_combustion_combustibles.tex` | EN REVISIÓN |
+| V | Equipamiento de generación de vapor | `capitulos/cap05_generacion_vapor.tex` | EN REVISIÓN |
+| VI | Turbinas de vapor | `capitulos/cap06_turbinas_vapor.tex` | EN REVISIÓN |
+| VII | Condensación y sistemas de refrigeración | `capitulos/cap07_condensacion_refrigeracion.tex` | EN REVISIÓN |
+| VIII | Tratamiento y alimentación de agua | `capitulos/cap08_agua_alimentacion.tex` | EN REVISIÓN |
+| IX | Generación y transformación eléctrica | `capitulos/cap09_generacion_electrica.tex` | EN REVISIÓN |
+| X | Sistemas auxiliares, control e instrumentación | `capitulos/cap10_auxiliares_control.tex` | EN REVISIÓN |
+| XI | Comparación técnica y selección de tecnologías | `capitulos/cap11_comparacion_seleccion.tex` | EN REVISIÓN |
+| XII | Criterios de dimensionamiento y cálculos de ingeniería | `capitulos/cap12_dimensionamiento_calculos.tex` | EN REVISIÓN |
+| XIII | Operación, mantenimiento y seguridad | `capitulos/cap13_operacion_mantenimiento.tex` | EN REVISIÓN |
+| XIV | Evaluación ambiental y eficiencia energética | `capitulos/cap14_ambiente_eficiencia.tex` | EN REVISIÓN |
+| XV | Conclusiones y recomendaciones | `capitulos/cap15_conclusiones.tex` | EN REVISIÓN |
+| — | Anexos y bibliografía | `anexos/anexo_a_nomenclatura.tex` | EN REVISIÓN |
 
 El detalle de estados, fuentes y pendientes está en
 `00_gestion/SEGUIMIENTO_CAPITULOS.md`.

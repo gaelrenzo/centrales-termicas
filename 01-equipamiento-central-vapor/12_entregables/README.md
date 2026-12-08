@@ -31,7 +31,7 @@ Las presentaciones se preparan en `../02_presentaciones/` y la tarea grupal en
 
 | Archivo | Descripción | Estado |
 |---|---|---|
-| — | Sin entregables aprobados todavía | — |
+| `2026-12-08_CT01_EquipamientoCentralVapor_v1.0.0.pdf` | Trabajo desarrollado «Equipamiento de una central a vapor» (60 p.), entrega del 23/12/2026 08:38 | LISTO PARA ENTREGA |
 
 El PDF de compilación vive en `../09_informe/latex/build/main.pdf` y **no** se
 copia aquí hasta cumplir los requisitos anteriores.

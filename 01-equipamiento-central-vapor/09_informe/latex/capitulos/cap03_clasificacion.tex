@@ -1,32 +1,85 @@
 % =====================================================================
 % Capítulo 03 — Clasificación y configuraciones tecnológicas
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Clasificación y configuraciones tecnológicas}
 \label{cap:03}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+Las centrales a vapor admiten varias clasificaciones complementarias. La
+tabla~\ref{tab:clasificacion} las resume; las secciones siguientes explican
+las implicaciones de cada una para el equipamiento.
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\begin{table}[H]
+  \centering\small
+  \caption{Criterios de clasificación de centrales a vapor}
+  \label{tab:clasificacion}
+  \begin{tabularx}{\textwidth}{@{}p{3.3cm}X@{}}
+    \toprule
+    \textbf{Criterio} & \textbf{Categorías} \\
+    \midrule
+    Fuente de calor & Combustión (carbón, gas, líquidos, biomasa, residuos);
+      nuclear; geotérmica; solar de concentración; recuperación de calor (HRSG) \\
+    Presión del vapor & Subcrítica (domo y circulación natural o asistida);
+      supercrítica y ultrasupercrítica (un solo paso, sin domo) \\
+    Ciclo & Simple; con recalentamiento (uno o dos); regenerativo
+      (calentadores abiertos y cerrados); combinaciones \\
+    Uso del vapor de escape & Condensación (solo electricidad);
+      contrapresión o extracción (cogeneración) \\
+    Refrigeración & Circuito abierto (mar, río, lago); circuito cerrado con
+      torre húmeda; condensación seca por aire \\
+    Régimen de operación & Base, intermedia (seguimiento de carga), punta \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-\section{Alcance previsto}
+\section{Según la fuente de calor}
+En las centrales de combustión, el tipo de combustible define el hogar, los
+quemadores, el manejo de cenizas y el tratamiento de gases
+(capítulo~\ref{cap:04}). En las centrales nucleares y geotérmicas no existe
+combustión: el vapor se produce en un generador de vapor o se extrae del
+yacimiento, y suele ser saturado o poco sobrecalentado, lo que obliga a
+turbinas diseñadas para vapor húmedo. Las calderas de recuperación de calor
+(HRSG) aprovechan los gases de escape de una turbina de gas y constituyen la
+parte de vapor de un ciclo combinado \citep{darrow2014chp}.
+
+\section{Según la presión del vapor}
+Por debajo del punto crítico del agua (\qty{22{,}064}{MPa}) la evaporación
+ocurre a temperatura constante y se necesita un domo que separe el vapor del
+agua; la circulación puede ser natural, por diferencia de densidades entre
+tubos descendentes y ascendentes, o asistida por bombas
+\citep{spirax2026tubos}. Por encima del punto crítico no hay cambio de fase
+definido: la caldera es de un solo paso (\emph{once-through}), sin domo, y el
+caudal lo impone la bomba de alimentación. Las presiones supercríticas
+permiten mayores rendimientos a costa de aceros más exigentes y de un
+tratamiento de agua más estricto.
+
+\section{Según el ciclo}
+El recalentamiento se justifica en unidades medianas y grandes, en las que el
+aumento de rendimiento y la reducción de humedad compensan la complejidad de
+un segundo paso por la caldera. La regeneración se usa prácticamente en todas
+las centrales de condensación: desde un solo desaireador en unidades pequeñas
+hasta siete u ocho calentadores en unidades grandes. En la
+figura~\ref{fig:comparacion_ciclos} (capítulo~\ref{cap:12}) se cuantifica el
+efecto de ambas mejoras sobre el caso de estudio.
+
+\section{Según el uso del vapor de escape}
 \begin{itemize}
-  \item Criterios de clasificación: presión, temperatura, disposición, servicio y combustible.
-  \item Configuraciones típicas de centrales de vapor y su campo de aplicación.
-  \item Ventajas y limitaciones de cada configuración.
-  \item Casos documentados que ilustren cada tipo (con fuente).
+  \item \textbf{Turbina de condensación}: el vapor se expande hasta el vacío
+        del condensador; maximiza la electricidad producida.
+  \item \textbf{Turbina de contrapresión}: el vapor sale a la presión requerida
+        por un proceso industrial; el calor de escape se aprovecha y el
+        rendimiento global de la cogeneración es alto, pero la potencia
+        eléctrica depende de la demanda de vapor.
+  \item \textbf{Turbina de extracción--condensación}: combina ambas; parte del
+        vapor se extrae a presión intermedia para el proceso
+        \citep{darrow2014chp}.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Definir la taxonomía que se usará en todo el expediente.
-  \item Registrar fuentes para cada configuración descrita.
-  \item Vincular las configuraciones con los rangos de potencia del capítulo XI.
-\end{itemize}
+\section{Según el sistema de refrigeración}
+El circuito abierto ofrece el condensador más frío y el menor consumo de
+agua neta, pero requiere una fuente abundante y genera descarga térmica. El
+circuito cerrado con torre húmeda reduce la captación, pero consume agua por
+evaporación. La condensación seca (aerocondensador) prácticamente no consume
+agua, a cambio de una presión de condensación más alta y, por tanto, menor
+rendimiento, especialmente en climas cálidos. La elección para el caso de
+estudio se discute en los capítulos~\ref{cap:07} y~\ref{cap:11}.

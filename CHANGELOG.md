@@ -4,6 +4,17 @@ Todos los cambios relevantes del proyecto se registran aquí.
 Formato basado en *Keep a Changelog*; versionado semántico adaptado a un
 proyecto documental.
 
+## 2026-12-08
+
+- **Trabajo 01:** expediente desarrollado v1.0.0. Capítulos I–XV redactados,
+  memoria de cálculo CALC-01 a CALC-15 reproducible
+  (`05_calculos/modelo/modelo_central.py`, IAPWS-IF97 con CoolProp), figuras
+  FIG-01 a FIG-15, bibliografía activada (17 fuentes) y PDF en
+  `12_entregables/2026-12-08_CT01_EquipamientoCentralVapor_v1.0.0.pdf`.
+  Caso de estudio: 50 MW netos a gas natural, 12,5 MPa/540 °C con
+  recalentamiento y regeneración.
+- **Trabajo 07:** diapositivas y guion de la sustentación del trabajo grupal.
+
 ## [Unreleased]
 
 ### Añadido

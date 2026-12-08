@@ -1,0 +1,13 @@
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+  \node[eq,minimum width=1.7cm] (a) {Gasoducto};
+  \node[eq,right=of a,minimum width=1.7cm] (b) {Estación de\\regulación\\y medición};
+  \node[eq,right=of b,minimum width=1.7cm] (c) {Filtro y\\separador};
+  \node[eq,right=of c,minimum width=1.7cm] (d) {Válvulas de\\cierre (doble\\bloqueo)};
+  \node[eq,right=of d,minimum width=1.7cm] (e) {Válvula de\\control de\\caudal};
+  \node[eq,below=0.8cm of e,minimum width=1.7cm] (f) {Quemadores\\EQ-03};
+  \node[eq,left=of f,minimum width=1.7cm] (g) {Ventilador de\\tiro forzado};
+  \node[eq,left=of g,minimum width=1.7cm] (h) {Precalentador\\de aire};
+  \draw[gas] (a)--(b); \draw[gas] (b)--(c); \draw[gas] (c)--(d); \draw[gas] (d)--(e); \draw[gas] (e)--(f);
+  \draw[gas] (h)--(g); \draw[gas] (g)--(f);
+  \node[font=\scriptsize,below=0.15cm of h,align=center]{aire ambiente};
+\end{tikzpicture}

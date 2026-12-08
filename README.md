@@ -32,7 +32,7 @@ reutilizar los recursos comunes del repositorio.
 | `04-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
 | `05-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
 | `06-articulo-cientifico-dos-columnas/` | Artículo científico a dos columnas (trabajo grupal) | PENDIENTE — carpeta vacía |
-| `07-sustentacion-trabajo-grupal/` | Sustentación del trabajo grupal | PENDIENTE — carpeta vacía |
+| `07-sustentacion-trabajo-grupal/` | Sustentación del trabajo grupal | LISTO PARA ENSAYO — diapositivas y guion |
 
 Los títulos de los trabajos 02 a 05 no se inventan: sus carpetas quedan
 preparadas y se renombrarán cuando el alcance académico sea definido y

@@ -10,7 +10,7 @@
 | Duración | Por confirmar |
 | Sección / Grupo | Grupo A / Grupo 7 |
 | Integrantes | Mamani Galindo Renzo Gabriel; Ramos Yapo Aquiles Taylor; Siguayro Coila Dilmar Humberto; Mayta Lampa Steven Alex |
-| Estado | PENDIENTE |
+| Estado | LISTA (v1.0, 2026-12-08) — `ENT-02_Presentacion_grupal_Equipamiento_Centrales_Vapor.pptx` y `.pdf`; guion en las notas del orador |
 
 > Integrantes y datos del grupo: `../../00_gestion/informacion_academica.md`.
 | Versión | 0.1 |
