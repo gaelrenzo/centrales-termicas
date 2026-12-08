@@ -48,9 +48,14 @@ emisión y su menor rendimiento de caldera.
     Pérdidas de la caldera (gases, radiación, otras) & \VQperdcal \\
     Calor cedido en el condensador & \VQcond \\
     Pérdidas mecánicas, del generador y del transformador & \VPgenperd\ + \VPtrafo \\
-    Consumo propio (bombas y auxiliares) & \VPbombas\ + \VPaux \\
+    Otros auxiliares eléctricos & \VPaux \\
+    Pérdidas en motores de bombas\textsuperscript{a} & \VPmotperd \\
     \textbf{Potencia neta a la red} & \textbf{\VPneta} \\
     \bottomrule
+    \multicolumn{2}{@{}p{0.8\textwidth}@{}}{\footnotesize \textsuperscript{a} El trabajo
+    de eje de las bombas (\VPbombas\ MW eléctricos) vuelve al agua como entalpía y
+    reduce el calor que aporta la caldera; solo las pérdidas de sus motores salen
+    del sistema. Las filas suman la energía del combustible.}
   \end{tabular}
 \end{table}
 

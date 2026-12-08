@@ -277,6 +277,10 @@ M("rechazopct", Q_cond / G["Q_comb"] * 100, 1)
 M("Pbrutaperd", (1 - H["eta_gen"]) * m * C["wt"] / 1e3 / H["eta_gen"] * H["eta_gen"], 2)
 M("Wtmec", m * C["wt"] / 1e3)
 M("Pgenperd", m * C["wt"] / 1e3 * (1 - H["eta_gen"]))
+P_motperd = G["P_bombas"] - m * C["wb"] / 1e3          # pérdidas en motores de bombas
+M("Pmotperd", P_motperd, 3)
+cierre = G["Q_perd_cal"] + Q_cond + m * C["wt"] / 1e3 * (1 - H["eta_gen"]) + G["P_trafo"] + G["P_aux"] + P_motperd + H["P_neta_MW"]
+assert abs(cierre - G["Q_comb"]) < 1e-6, (cierre, G["Q_comb"])
 for k, v in var.items():
     nm = {"ideal": "I", "real": "R", "rh": "RH", "caso": "C"}[k]
     M(f"eta{nm}", v["eta"] * 100); M(f"wn{nm}", v["wt"] - v["wb"], 1); M(f"qin{nm}", v["qin"], 1)

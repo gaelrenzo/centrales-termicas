@@ -10,7 +10,7 @@
 | Modalidad | Por confirmar |
 | Duración | Por confirmar |
 | Responsable | MAMANI GALINDO RENZO GABRIEL |
-| Estado | PENDIENTE |
+| Estado | LISTA (v1.0, 2026-12-08) — `ENT-01_Presentacion_individual_Equipamiento_Central_Vapor.pptx` y `.pdf`; guion en las notas del orador |
 | Versión | 0.1 |
 | Última actualización | 2026-11-24 |
 
