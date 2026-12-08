@@ -1,0 +1,29 @@
+estado,descripcion,p_MPa,T_K,h_kJkg,s_kJkgK,v_m3kg,x,fase,m_kgs,h_publicado,s_publicado
+1,Salida de condensado (pozo caliente),0.0474,319.15,192.65,0.6517,0.00101033,,Líq. comp.,92.195,192.65,0.652
+2,Descarga de la bomba de condensado (CEP),1.965,320.15,198.49,0.664,0.00100991,,Líq. comp.,92.195,198.5,0.664
+3,Salida del calentador LPH1,1.965,343.15,294.6,0.9538,0.00102187,,Líq. comp.,92.195,294.6,0.954
+4,Salida del calentador LPH2,1.965,378.15,441.58,1.3617,0.00104648,,Líq. comp.,92.195,441.58,1.362
+5,Salida del desaireador (DE),0.489,424.15,636.57,1.8521,0.00109162,0.0,Líq. sat.,114.72,636.57,1.852
+6,Descarga de la bomba de alimentación (BFP),15.988,428.15,663.31,1.8753,0.00108578,,Líq. comp.,114.72,663.31,1.875
+7,Salida del calentador HPH1,15.988,463.15,814.59,2.2148,0.00112846,,Líq. comp.,114.72,814.59,2.215
+8,Salida del calentador HPH2,15.988,508.15,1016.2,2.6301,0.00120098,,Líq. comp.,114.72,1016.2,2.63
+9,Entrada al economizador,15.302,508.15,1016.04,2.6314,0.00120187,,Líq. comp.,111.94,1016.04,2.631
+10,Salida del economizador,14.909,526.65,1102.65,2.7997,0.00124095,,Líq. comp.,111.94,1102.65,2.825
+11,Vapor saturado del domo,14.909,614.82,2613.45,5.3165,0.0104394,1.0,Vap. sat.,111.94,2613.45,5.317
+12,Salida del sobrecalentador,13.635,804.15,3414.01,6.5181,0.024654,,Vap. sobrec.,114.72,3414.3,6.518
+13,Entrada a la turbina de alta (HPT),12.948,802.65,3417.74,6.5444,0.0260367,,Vap. sobrec.,114.72,3417.74,6.544
+14,Escape de la HPT,3.239,688.65,3263.01,6.9355,0.0942127,,Vap. sobrec.,114.72,3263.0,6.935
+15,Vapor frío al recalentador,3.239,688.65,3263.01,6.9355,0.0942127,,Vap. sobrec.,104.369,,
+16,Salida del recalentador / entrada MPT,3.239,810.65,3539.08,7.3046,0.113129,,Vap. sobrec.,104.369,3539.07,7.305
+17,Entrada a la turbina de media (MPT),3.239,810.65,3539.08,7.3046,0.113129,,Vap. sobrec.,104.369,,
+19,Escape de la LPT al condensador,0.0114,321.54,2436.88,7.6315,12.1454,0.9365,Mezcla,82.885,2436.88,7.632
+20,Agua al atemperador (DS),15.988,508.15,1016.2,2.6301,0.00120098,,Líq. comp.,2.78,,
+I,Extracción I (LPT) a LPH1,0.0474,353.14,2643.0,7.6111,3.40626,1.0,Vap. sat.,3.551,2642.99,7.611
+II,Extracción II (LPT) a LPH2,0.131,437.65,2803.36,7.5533,1.52736,,Vap. sobrec.,5.758,2803.37,7.554
+III,Extracción III (MPT) al desaireador,0.592,592.65,3102.79,7.45,0.456172,,Vap. sobrec.,6.018,3102.8,7.45
+IV,Extracción IV (MPT) a HPH1,1.376,695.15,3305.79,7.3821,0.22943,,Vap. sobrec.,6.156,3305.79,7.382
+V,Extracción V (escape HPT) a HPH2,3.239,688.65,3263.01,6.9355,0.0942127,,Vap. sobrec.,10.351,,
+A,Drenaje de HPH2 hacia HPH1,3.239,511.3,1028.7,2.685,0.00122554,0.0,Líq. sat.,10.351,1028.73,2.685
+B,Drenaje de HPH1 hacia el desaireador,1.376,467.39,826.52,2.2762,0.0011477,0.0,Líq. sat.,16.507,826.55,2.276
+C,Drenaje de LPH2 hacia LPH1,0.131,380.48,450.08,1.3892,0.00104935,0.0,Líq. sat.,5.758,449.84,1.389
+D,Drenaje de LPH1 al condensador,0.0474,353.14,334.92,1.0753,0.00102904,0.0,Líq. sat.,9.31,334.9,1.075

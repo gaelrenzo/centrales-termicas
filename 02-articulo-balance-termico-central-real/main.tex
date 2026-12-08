@@ -1,0 +1,311 @@
+\documentclass[conference,a4paper,11pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\spanishplainpercent
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,calc}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\graphicspath{{figuras/}}
+\input{datos/valores.tex}
+\newcommand{\V}[1]{\csname val#1\endcsname}
+\newcommand{\kj}{\,\mathrm{kJ\,kg^{-1}}}
+\newcommand{\mw}{\,\mathrm{MW}}
+\newcommand{\ks}{\,\mathrm{kg\,s^{-1}}}
+\makeatletter\newcommand{\filas}[1]{\@@input #1 }\makeatother
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\hypersetup{pdftitle={Balance térmico y eficiencia de una central a vapor real: la central termoeléctrica Igarapé},
+ pdfauthor={Aquiles Taylor Ramos Yapo; Renzo Gabriel Mamani Galindo; Dilmar Humberto Siguayro Coila; Steven Alex Mayta Lampa}}
+
+\begin{document}
+\title{Balance térmico y eficiencia de una central a vapor real: análisis de la central termoeléctrica Igarapé (120~MW) con datos de operación}
+\author{\IEEEauthorblockN{Aquiles Taylor Ramos Yapo, Renzo Gabriel Mamani Galindo,\\
+Dilmar Humberto Siguayro Coila y Steven Alex Mayta Lampa}
+\IEEEauthorblockA{Escuela Profesional de Ingeniería Mecánica Eléctrica\\
+Universidad Nacional del Altiplano, Puno, Perú}}
+\maketitle
+
+\begin{abstract}
+Se evalúa la eficiencia térmica de una central a vapor en operación: la central termoeléctrica Igarapé (Minas Gerais, Brasil), de 120~MW brutos, que quema fueloil y opera un ciclo Rankine con sobrecalentamiento, recalentamiento y cinco calentadores regenerativos. El objetivo es reconstruir su balance de masa y energía a partir de las presiones, temperaturas y caudales de operación publicados por Fraga et al. (2018). Las propiedades de los 28 estados se recalcularon con IAPWS-IF97 mediante CoolProp; los caudales de las cinco extracciones se obtuvieron con balances de energía en los calentadores, y se aplicaron balances a las bombas, el caldero, las turbinas y el condensador. La turbina entrega \V{WT}~MW, las bombas consumen \V{WB}~MW y la potencia neta es \V{Wnet}~MW. El caldero transfiere \V{QB}~MW al agua y el condensador rechaza \V{QC}~MW, por lo que la eficiencia térmica del ciclo es \V{etath}\,\%. Con \V{Qf}~MW de combustible (PCI), la eficiencia del caldero es \V{etaB}\,\% y la global \V{etapl}\,\%, equivalente a un consumo específico de \V{HR}~kJ/kWh. Estos valores difieren menos de 0,2\,\% de los publicados y el balance global cierra con residuo nulo. Un modelo reducido calibrado indica que la presión del condensador es la variable de operación más influyente. Se concluye que la planta tiene un rendimiento comparable al de centrales de su generación, y que las mayores oportunidades de mejora están en el vacío del condensador y en la turbina de alta presión.
+\end{abstract}
+\begin{IEEEkeywords}
+ciclo Rankine regenerativo, balance térmico, eficiencia térmica, IAPWS-IF97, central termoeléctrica, fueloil.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Las centrales a vapor siguen siendo una fuente importante de electricidad y de respaldo en sistemas dominados por la hidroelectricidad, como el brasileño o el peruano. En ellas cada punto de eficiencia equivale a combustible, costo y emisiones: una central de 120~MW que mejora su rendimiento global de 36 a 37\,\% ahorra cerca de 3\,\% de combustible a igual potencia. Por ello la evaluación periódica del balance térmico, con datos de operación y no solo de diseño, es una herramienta básica de la ingeniería de centrales \cite{elwakil,cengel}.
+
+El ciclo Rankine ideal describe el principio de funcionamiento, pero una planta real incluye recalentamiento, varias extracciones de vapor, calentadores cerrados y abiertos, atemperación, caídas de presión e irreversibilidades en turbinas y bombas. Calcular su eficiencia exige identificar todos los estados, cerrar los balances de masa de las extracciones y separar con cuidado las fronteras: ciclo agua--vapor, caldero y planta completa.
+
+Este trabajo toma como caso real la central termoeléctrica Igarapé, operada por CEMIG en Juatuba (Minas Gerais), cuyos datos de operación diaria fueron publicados por Fraga et al.\ \cite{fraga2018}. El objetivo es calcular la eficiencia térmica de su ciclo, mostrando la procedencia de cada propiedad, los balances de masa y energía de cada componente y el diagrama $T$-$s$; luego se comparan los resultados con la fuente y con otras centrales, y se discute la influencia de la presión del caldero, la temperatura de entrada a la turbina y la presión del condensador.
+
+\section{Metodología}
+\subsection{Descripción de la planta y del ciclo}
+La central entró en servicio en 1978 con 125~MW y, tras modificaciones en 1999, alcanzó 131~MW; se analiza un punto de operación de 120~MW brutos con fueloil 1A \cite{fraga2018}. La Fig.~\ref{fig:pfd} resume el circuito. El condensado (1) se presuriza en la bomba de extracción CEP (2) y se calienta en LPH1 y LPH2 con las extracciones I y II de la turbina de baja (LPT). En el desaireador DE, que es un calentador abierto, se mezcla con la extracción III de la turbina de media (MPT) y con el drenaje B. La bomba de alimentación BFP eleva la presión hasta 15,988~MPa (6) y el agua atraviesa HPH1 y HPH2, calentados por las extracciones IV (MPT) y V (escape de la HPT). Una fracción del agua (20) se deriva al atemperador DS, y el resto (9) recorre economizador, paredes de agua y domo, de donde sale vapor saturado (11) hacia el sobrecalentador. El vapor vivo (12--13) se expande en la HPT; el vapor frío (15) se recalienta (16--17) y se expande en la MPT y la LPT hasta el condensador (19). Los drenajes de los calentadores cerrados se conducen en cascada: A$\to$HPH1, B$\to$DE, C$\to$LPH1 y D$\to$condensador.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>={Stealth[length=1.6mm]},
+ eq/.style={draw,fill=blue!6,minimum width=8mm,minimum height=5mm,inner sep=1pt,align=center},
+ vap/.style={->,red!70!black,line width=.5pt},
+ agua/.style={->,blue!70!black,line width=.5pt},
+ ext/.style={->,orange!80!black,line width=.4pt,densely dashed},
+ n/.style={font=\tiny,fill=white,inner sep=.5pt}]
+\node[eq,minimum height=12mm,minimum width=11mm,fill=red!8] (cal) at (0,2.2) {Caldero\\ECO--SH\\RH};
+\node[eq] (hpt) at (2.0,2.75) {HPT};
+\node[eq,minimum width=14mm] (mpt) at (3.6,2.75) {MPT};
+\node[eq,minimum width=14mm] (lpt) at (5.6,2.75) {LPT};
+\node[eq,fill=cyan!10] (con) at (7.15,1.65) {COND};
+\node[eq] (cep) at (7.15,0.25) {CEP};
+\node[eq] (l1) at (5.9,0.25) {LPH1};
+\node[eq] (l2) at (4.8,0.25) {LPH2};
+\node[eq,fill=green!8] (de) at (3.6,0.25) {DE};
+\node[eq] (bfp) at (2.55,0.25) {BFP};
+\node[eq] (h1) at (1.55,0.25) {HPH1};
+\node[eq] (h2) at (0.45,0.25) {HPH2};
+\draw[vap] (cal.east|-hpt) -- node[n,above]{13} (hpt);
+\draw[vap] (hpt.south) |- node[n,pos=.7,below]{15} ($(cal.east)+(0,-.15)$);
+\draw[vap] ($(cal.east)+(0,.05)$) -- ++(.35,0) |- (3.1,2.2) node[n,below,pos=.85]{17} -- (mpt.south west);
+\draw[vap] (mpt) -- node[n,above]{18} (lpt);
+\draw[vap] (lpt.east) -| node[n,pos=.7,right]{19} (con.north);
+\draw[agua] (con) -- node[n,right]{1} (cep);
+\draw[agua] (cep) -- node[n,above]{2} (l1);
+\draw[agua] (l1) -- node[n,above]{3} (l2);
+\draw[agua] (l2) -- node[n,above]{4} (de);
+\draw[agua] (de) -- node[n,above]{5} (bfp);
+\draw[agua] (bfp) -- node[n,above]{6} (h1);
+\draw[agua] (h1) -- node[n,above]{7} (h2);
+\draw[agua] (h2.west) -- ++(-.35,0) node[n,left]{8} |- node[n,pos=.75,above]{9} ($(cal.west)+(0,-.3)$);
+\draw[ext] (hpt.south) ++(.15,0) -- ++(0,-.9) -| node[n,pos=.2,above]{V} (h2.north);
+\draw[ext] (mpt.south) ++(-.3,0) -- ++(0,-1.15) -| node[n,pos=.2,above]{IV} (h1.north);
+\draw[ext] (mpt.south) ++(.3,0) -- node[n,right]{III} (de.north-|3.9,0);
+\draw[ext] (lpt.south) ++(-.4,0) -- ++(0,-1.0) -| node[n,pos=.2,above]{II} (l2.north);
+\draw[ext] (lpt.south) ++(.4,0) -- ++(0,-1.25) -| node[n,pos=.2,above]{I} (l1.north);
+\draw[agua,densely dotted] (l1.south) -- ++(0,-.3) -| node[n,pos=.25,below]{D} (con.south west);
+\end{tikzpicture}
+\caption{Diagrama simplificado de la central Igarapé (adaptado de \cite{fraga2018}). Vapor en rojo, agua en azul y extracciones en naranja; se omiten el atemperador (20) y los drenajes A--C.}
+\label{fig:pfd}
+\end{figure}
+
+\subsection{Datos de entrada e hipótesis}
+Los datos reales son los de las tablas 1, 2, 4 y 5 de \cite{fraga2018}: presión y temperatura de cada corriente, caudal de agua de alimentación $\dot m_5=114{,}72\ks$, caudal al atemperador $\dot m_{20}=2{,}78\ks$, presiones de las cinco extracciones y datos del combustible ($\dot m_f=7{,}917\ks$, PCI $=40\,166{,}4\kj$). El vapor llega a la turbina a 12,948~MPa y 802,65~K (529,5~$^\circ$C), se recalienta a 3,239~MPa y 810,65~K, y el condensador opera a 11,4~kPa. Se adoptan las hipótesis de la fuente: régimen permanente; energías cinética y potencial despreciables; calentadores, turbinas y bombas adiabáticos; calentamiento isobárico en SH, RH y calentadores; extracción I y salidas de calentadores (A--D) y del desaireador (5) como saturadas; y servicios auxiliares de vapor despreciados.
+
+\subsection{Cálculo de propiedades}
+Todas las propiedades se recalcularon con la formulación industrial IAPWS-IF97 \cite{iapws}, implementada en el backend \texttt{IF97::Water} de CoolProp \V{cp} \cite{coolprop_paper}, desde un guion de Python incluido con el trabajo. Según la información disponible, cada estado se fija de una de cuatro maneras:
+\begin{enumerate}
+\item \emph{Líquido comprimido o vapor sobrecalentado} (1--4, 6--10, 12--14, 16, II--IV): con $(p,T)$ medidos se evalúan $h(p,T)$, $s(p,T)$ y $v(p,T)$ en la región 1 o 2 de IF97. Por ejemplo, para el estado 13 ($p=12{,}948$~MPa, $T=802{,}65$~K) se obtiene $h_{13}=\V{htrece}\kj$ y $s_{13}=6{,}544\,\mathrm{kJ\,kg^{-1}K^{-1}}$.
+\item \emph{Saturado} (5, 11, I, A--D): se fija la presión y el título, $x=0$ o $x=1$, y se obtiene $T_{\rm sat}(p)$ con las demás propiedades. Así, el vapor del domo (11) a 14,909~MPa está a $T_{\rm sat}=\V{Tsat}$~K.
+\item \emph{Mezcla húmeda} (19): a 11,4~kPa, $p$ y $T$ no son independientes; se adopta la entalpía reportada, $h_{19}=2436{,}88\kj$, y el título resulta de
+\begin{equation}
+x_{19}=\frac{h_{19}-h_f(p_{19})}{h_{fg}(p_{19})}=\V{xXIX}.\label{eq:titulo}
+\end{equation}
+Luego $s_{19}=s_f+x_{19}s_{fg}$ y $v_{19}=v_f+x_{19}v_{fg}$.
+\item \emph{Estados repetidos}: 15, 20 y V tienen las propiedades de 14, 8 y 14, respectivamente, y 17 las de 16.
+\end{enumerate}
+Para las eficiencias isentrópicas se calcula además el estado ideal $h_s=h(p_{\rm sal},s_{\rm ent})$ por inversión de $s(p,T)$ o, en la zona húmeda, con el título $x_s=(s-s_f)/s_{fg}$.
+
+\subsection{Balances de masa y energía}
+Para cada volumen de control en régimen permanente,
+\begin{equation}
+\sum\dot m_{\rm e}=\sum\dot m_{\rm s},\quad
+\dot Q-\dot W=\sum\dot m_{\rm s}h_{\rm s}-\sum\dot m_{\rm e}h_{\rm e}.\label{eq:bal}
+\end{equation}
+\emph{Calentadores.} Con $\dot Q=\dot W=0$, los balances de HPH2, HPH1, DE, LPH2 y LPH1, resueltos en ese orden, dan los caudales de extracción \cite{fraga2018}:
+\begin{align}
+\dot m_V&=\frac{\dot m_7(h_8-h_7)}{h_V-h_A},\label{eq:mV}\\
+\dot m_{IV}&=\frac{\dot m_6(h_7-h_6)-\dot m_V(h_A-h_B)}{h_{IV}-h_B},\\
+\dot m_{III}&=\frac{\dot m_5(h_5-h_4)-(\dot m_V+\dot m_{IV})(h_B-h_4)}{h_{III}-h_4},\\
+\dot m_{II}&=\frac{\dot m_3(h_4-h_3)}{h_{II}-h_C},\\
+\dot m_{I}&=\frac{\dot m_2(h_3-h_2)-\dot m_{II}(h_C-h_D)}{h_{I}-h_D},\label{eq:mI}
+\end{align}
+con $\dot m_1=\dot m_5-\dot m_{III}-\dot m_V-\dot m_{IV}$ (balance de masa del desaireador), $\dot m_{15}=\dot m_{14}-\dot m_V$ y $\dot m_{19}=\dot m_{15}-\dot m_{IV}-\dot m_{III}-\dot m_{II}-\dot m_I$.
+
+\emph{Bombas.} Adiabáticas: $\dot W_{\rm CEP}=\dot m_1(h_2-h_1)$ y $\dot W_{\rm BFP}=\dot m_5(h_6-h_5)$.
+
+\emph{Caldero.} El calor transferido al agua incluye el circuito principal y el recalentador:
+\begin{equation}
+\dot Q_B=\dot m_8(h_{12}-h_8)+\dot m_{15}(h_{16}-h_{15}).\label{eq:QB}
+\end{equation}
+Al tomar $\dot m_8$ se incluye la corriente atemperada, que se mezcla con el vapor sobrecalentado antes del estado 12.
+
+\emph{Turbinas.} Como no se midió el estado 18, la MPT y la LPT se tratan como un solo volumen de control:
+\begin{align}
+\dot W_{\rm HPT}&=\dot m_{13}(h_{13}-h_{14}),\\
+\dot W_{\rm M+L}&=\dot m_{17}h_{17}-\sum_{j=I}^{IV}\dot m_jh_j-\dot m_{19}h_{19}.
+\end{align}
+\emph{Condensador.} Recibe el escape y el drenaje D:
+\begin{equation}
+\dot Q_C=\dot m_{19}(h_{19}-h_1)+\dot m_D(h_D-h_1).\label{eq:QC}
+\end{equation}
+\emph{Indicadores.} Con $\dot W_{\rm net}=\dot W_T-\dot W_{\rm CEP}-\dot W_{\rm BFP}$ se definen
+\begin{equation}
+\eta_{\rm ciclo}=\frac{\dot W_{\rm net}}{\dot Q_B},\quad
+\eta_B=\frac{\dot Q_B}{\dot m_f\,\mathrm{PCI}},\quad
+\eta_{\rm global}=\frac{\dot W_{\rm net}}{\dot m_f\,\mathrm{PCI}},\label{eq:eta}
+\end{equation}
+el consumo específico de calor $\mathrm{HR}=3600/\eta_{\rm global}$ (kJ/kWh) y la eficiencia de Carnot $1-T_C/T_H$ entre el río (290,15~K) y la salida del sobrecalentador (804,15~K). En \cite{fraga2018}, la eficiencia llamada \emph{del ciclo} usa el combustible como denominador; aquí corresponde a $\eta_{\rm global}$ y se distingue de $\eta_{\rm ciclo}$, que se refiere al calor recibido por el agua. El cierre se verifica con $\dot Q_B+\dot W_B-\dot W_T-\dot Q_C-\dot Q_{12\to13}=0$.
+
+\subsection{Modelo reducido para el análisis de sensibilidad}
+La planta real no permite variar libremente sus condiciones. Para estudiar tendencias se construye un ciclo equivalente con recalentamiento a 3,239~MPa y un calentador abierto a 0,489~MPa. Sus eficiencias isentrópicas son las calculadas para la HPT y para el conjunto MPT+LPT, con 80\,\% en las bombas. En las condiciones de la planta este modelo da $\eta=\V{redeta}$\,\%. Se barren por separado la presión del caldero (10--18~MPa), la temperatura de vapor vivo y recalentado (480--560~$^\circ$C) y la presión del condensador (5--20~kPa).
+
+\section{Resultados}
+\subsection{Cuadro de propiedades}
+La Tabla~\ref{tab:estados} presenta los 28 estados con presión, temperatura, entalpía, entropía, volumen específico, título y caudal. Frente a los valores publicados, calculados con otra implementación de IF97, la mayor diferencia en entalpía es \V{devh}~kJ/kg. En entropía las diferencias son de una milésima, salvo en el estado 10: allí la fuente reporta 2,825 y se obtienen 2,800~kJ/(kg\,K), con la misma entalpía, lo que sugiere un error de transcripción en la fuente.
+
+\begin{table*}[t]
+\caption{Propiedades de los estados de la central Igarapé (IAPWS-IF97, CoolProp \V{cp}) y caudales calculados}
+\label{tab:estados}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrr@{\hspace{10pt}}lrrrrrrr}
+\toprule
+Est. & $p$ & $T$ & $h$ & $s$ & $v$ & $x$ & $\dot m$ & Est. & $p$ & $T$ & $h$ & $s$ & $v$ & $x$ & $\dot m$\\
+ & MPa & K & kJ/kg & kJ/(kg\,K) & m$^3$/kg & -- & kg/s & & MPa & K & kJ/kg & kJ/(kg\,K) & m$^3$/kg & -- & kg/s\\
+\midrule
+\filas{datos/tabla_estados_doble.tex}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{.96\textwidth}{\scriptsize Líquido comprimido: 1--4, 6--10 y 20; vapor sobrecalentado: 12--17 y II--V; saturados: 5, 11, I y A--D; mezcla húmeda: 19. El título solo se indica para estados saturados o húmedos. Estado 18 (entrada a la LPT): no medido; su caudal es $\dot m_{18}=\V{mXVIII}\ks$.}
+\end{table*}
+
+\subsection{Caudales de extracción y calentadores}
+Las ecuaciones \eqref{eq:mV}--\eqref{eq:mI} dan $\dot m_V=\V{mV}$, $\dot m_{IV}=\V{mIV}$, $\dot m_{III}=\V{mIII}$, $\dot m_{II}=\V{mII}$ y $\dot m_I=\V{mI}\ks$; el condensado vale $\dot m_1=\V{mUno}\ks$ y el escape a condensador $\dot m_{19}=\V{mXIX}\ks$. Cuatro extracciones coinciden con la fuente al centésimo. La extracción I es la excepción: la fuente reporta 2,89~kg/s, pero la ecuación \eqref{eq:mI}, evaluada con las entalpías de la propia fuente, da 3,55~kg/s. Por ello se conserva el valor que cierra el balance de LPH1, lo que reduce $\dot m_{19}$ en 0,67~kg/s. La Tabla~\ref{tab:calentadores} confirma que en cada calentador el calor ganado por el agua iguala al cedido por el vapor y los drenajes.
+
+\begin{table}[t]
+\caption{Balance de energía de los calentadores (MW)}
+\label{tab:calentadores}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Equipo & Gana el agua & Cede el vapor & $|$Residuo$|$\\
+\midrule
+\filas{datos/tabla_calentadores.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Balances por componente y eficiencia}
+La Tabla~\ref{tab:balance} reúne los balances de bombas, caldero, turbinas y condensador. Por kilogramo de agua de alimentación, la turbina produce $w_T=\V{wT}\kj$, las bombas consumen $w_B=\V{wB}\kj$ y el trabajo neto es $w_{\rm net}=\V{wnet}\kj$; el caldero aporta $q_{\rm in}=\V{qin}\kj$ y el condensador extrae $q_{\rm out}=\V{qout}\kj$. La relación de trabajo de retroceso es apenas \V{bwr}\,\%, típica de los ciclos de vapor.
+
+\begin{table}[t]
+\caption{Balances de energía por componente}
+\label{tab:balance}
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Componente & Magnitud & MW\\
+\midrule
+CEP (1$\to$2) & $\dot W_{\rm CEP}=\dot m_1(h_2-h_1)$ & \V{WCEP}\\
+BFP (5$\to$6) & $\dot W_{\rm BFP}=\dot m_5(h_6-h_5)$ & \V{WBFP}\\
+Economizador & $\dot m_9(h_{10}-h_9)$ & \V{Qeco}\\
+Evaporador & $\dot m_{11}(h_{11}-h_{10})$ & \V{Qevap}\\
+Sobrecal.\ + DS & $\dot m_{12}h_{12}-\dot m_{11}h_{11}-\dot m_{20}h_{20}$ & \V{Qsh}\\
+Recalentador & $\dot m_{15}(h_{16}-h_{15})$ & \V{Qrh}\\
+Caldero (total) & $\dot Q_B$, ec.~\eqref{eq:QB} & \V{QB}\\
+HPT & $\dot W_{\rm HPT}$ & \V{WHPT}\\
+MPT + LPT & $\dot W_{\rm M+L}$ & \V{WMLPT}\\
+Turbinas & $\dot W_T$ & \V{WT}\\
+Condensador & $\dot Q_C$, ec.~\eqref{eq:QC} & \V{QC}\\
+\midrule
+Potencia neta & $\dot W_{\rm net}=\dot W_T-\dot W_B$ & \V{Wnet}\\
+Combustible & $\dot m_f\,\mathrm{PCI}$ & \V{Qf}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La eficiencia térmica del ciclo es
+\begin{equation}
+\eta_{\rm ciclo}=\frac{\dot W_{\rm net}}{\dot Q_B}=\frac{\V{Wnet}}{\V{QB}}=\V{etath}\,\%,
+\end{equation}
+mientras que $\eta_B=\V{etaB}\,\%$, $\eta_{\rm global}=\V{etapl}\,\%$ y $\mathrm{HR}=\V{HR}$~kJ/kWh. La potencia de turbinas y la neta difieren \V{devWT}\,\% de las publicadas (120,73 y 117,12~MW), y la eficiencia global coincide con el 36,8\,\% de la fuente. El balance global cierra con un residuo de \V{resid}~MW; el término $\dot Q_{12\to13}=\V{Qtub}$~MW es negativo porque la fuente informa $h_{13}>h_{12}$, una inconsistencia menor de medición ya que la tubería no puede aportar calor. La eficiencia de Carnot entre los mismos focos es \V{carnot}\,\%, por lo que la planta alcanza aproximadamente el 60\,\% del límite reversible.
+
+\subsection{\texorpdfstring{Diagrama $T$-$s$}{Diagrama T-s} y destino de la energía}
+La Fig.~\ref{fig:ts} ubica los estados en el diagrama $T$-$s$ con la campana de saturación y las isobaras de trabajo. Se distinguen el calentamiento regenerativo del agua (2--8), la evaporación a 14,9~MPa (10--11), el sobrecalentamiento (11--12), la expansión en la HPT (13--14), el recalentamiento (14--16) y la expansión hasta la zona húmeda (16--19). La pendiente de 13--14 hacia mayor entropía delata la baja eficiencia de la HPT. La Fig.~\ref{fig:energia} muestra el destino de la energía del combustible: \V{netpct}\,\% se convierte en potencia neta, \V{condpctf}\,\% se rechaza en el condensador y \V{perdpct}\,\% se pierde en el caldero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ts_igarape}
+\caption{Diagrama $T$-$s$ de la central Igarapé con los estados numerados, la campana de saturación y las isobaras de caldero, recalentamiento y condensador (continuas) y de las extracciones (discontinuas).}
+\label{fig:ts}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{energia_igarape}
+\caption{Destino de la energía química del combustible (MW y porcentaje).}
+\label{fig:energia}
+\end{figure}
+
+\section{Discusión}
+\subsection{Interpretación y comparación}
+Una eficiencia global de \V{etapl}\,\% es alta para una central subcrítica a fueloil de 120~MW y casi 40 años de servicio. La Tabla~\ref{tab:literatura} la compara con plantas de la literatura. Igarapé se ubica cerca de Lennox (aceite, 512~MW) y Nanticoke (carbón, 500~MW), y por encima de la planta jordana de fueloil pesado analizada por Aljundi y de la planta de carbón de 32~MW de Regulagadda et al. Solo la central supercrítica de 660~MW de Adibhatla y Kaushik supera claramente su rendimiento, gracias a presiones y temperaturas de vapor mayores. El orden de magnitud concuerda con el rango de 33 a 40\,\% que los textos asignan a las centrales subcríticas con recalentamiento y regeneración \cite{elwakil,cengel}.
+
+\begin{table}[t]
+\caption{Eficiencia global de centrales a vapor reportadas}
+\label{tab:literatura}
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+Central & Combustible & MW & $\eta$ (\%)\\
+\midrule
+Lakeview \cite{rosen2003} & Carbón & 307 & 35,5\\
+Lennox \cite{rosen2003} & Fueloil & 512 & 37,0\\
+Nanticoke \cite{rosen2003} & Carbón & 500 & 37,4\\
+Jordania \cite{aljundi2009} & Fueloil pesado & 396 & 26,0\\
+Canadá \cite{regulagadda2010} & Carbón & 32 & 27,5\\
+India \cite{adibhatla2014} & Carbón (SC) & 660 & 38,9\\
+\textbf{Igarapé (este trabajo)} & \textbf{Fueloil} & \textbf{117} & \textbf{\V{etapl}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El condensador recibe \V{condpctB}\,\% del calor entregado al ciclo. Esta es la mayor salida de energía, pero en gran parte es inevitable: se trata de calor a 48~$^\circ$C, con muy poca capacidad de producir trabajo. En cambio, la pérdida del caldero (\V{perdpct}\,\% del combustible) es pequeña en términos energéticos, aunque el análisis exergético de la fuente atribuye al caldero la mayor destrucción de exergía \cite{fraga2018}. Ambas lecturas se complementan: el balance de energía indica a dónde va la energía y el de exergía, dónde se degrada.
+
+\subsection{Eficiencia de turbinas y bombas}
+Las eficiencias isentrópicas implícitas en los datos aparecen en la Tabla~\ref{tab:etas}. Las secciones de la MPT y la LPT presentan valores de 82 a 89\,\%, coherentes con turbinas de su tamaño. El tramo final I--19 da 97\,\% porque $h_{19}$ proviene de una interpolación de la fuente y no de una medición. La HPT, en cambio, rinde solo \V{eHPT}\,\%: si la turbina tuviera 85\,\%, el vapor saldría cerca de 335~$^\circ$C en lugar de los 415~$^\circ$C registrados. Esto puede indicar deterioro de álabes y sellos de la etapa de alta, o una temperatura de escape medida aguas abajo de una mezcla con fugas de sellos o de una toma no representativa. En ambos casos conviene verificarlo en planta, porque la HPT es el componente con mayor margen de mejora del ciclo. La CEP (\V{eCEP}\,\%) usa una temperatura de descarga estimada por los autores, y su eficiencia no debe interpretarse como dato.
+
+\begin{table}[t]
+\caption{Eficiencias isentrópicas implícitas en los datos}
+\label{tab:etas}
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Tramo & $\eta_s$ (\%)\\
+\midrule
+\filas{datos/tabla_turbinas.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Influencia de las condiciones de operación}
+La Fig.~\ref{fig:sens} resume el modelo reducido. \emph{Presión del caldero:} al pasar de 10 a 18~MPa, la eficiencia sube de \V{senspba} a \V{senspbb}\,\% porque aumenta la temperatura media de aporte de calor. Gracias al recalentamiento, el título de escape no cambia (\V{senspbxa}); sin él, la mayor presión humedecería el escape. \emph{Temperatura de entrada a la turbina:} de 480 a 560~$^\circ$C, $\eta$ pasa de \V{sensTa} a \V{sensTb}\,\% y el título de escape mejora de \V{sensTxa} a \V{sensTxb}, pero el límite lo fija la resistencia a la fluencia de los aceros del sobrecalentador. \emph{Presión del condensador:} es la variable más sensible, ya que entre 5 y 20~kPa la eficiencia cae de \V{senspca} a \V{senspcb}\,\%. Igarapé opera a 11,4~kPa (48~$^\circ$C de saturación), un vacío relativamente pobre condicionado por la temperatura del agua de río. Mejorar la limpieza de tubos y la extracción de no condensables para bajar a 8~kPa elevaría el rendimiento alrededor de un punto, sin modificar el caldero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sensibilidad_igarape}
+\caption{Influencia de la presión del caldero, la temperatura de vapor y la presión del condensador en la eficiencia del ciclo (modelo reducido calibrado; la línea punteada marca la operación real).}
+\label{fig:sens}
+\end{figure}
+
+\subsection{Limitaciones}
+Los resultados dependen de un único punto de operación publicado; no se dispone de incertidumbres de medición. Las temperaturas de las extracciones II--IV, del estado 2 y la entalpía 19 fueron interpoladas o estimadas por la fuente. El modelo reducido reproduce tendencias, no el comportamiento fuera de diseño de los equipos.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Con datos reales de operación y propiedades IAPWS-IF97, la central Igarapé produce \V{WT}~MW en turbinas y \V{Wnet}~MW netos, con un calor de entrada de \V{QB}~MW y un rechazo de \V{QC}~MW en el condensador.
+\item La eficiencia térmica del ciclo es \V{etath}\,\% y, con una eficiencia de caldero de \V{etaB}\,\%, la global es \V{etapl}\,\% (\V{HR}~kJ/kWh). Estas cifras reproducen los valores publicados con diferencias menores a 0,2\,\% y se comparan favorablemente con centrales subcríticas de su generación.
+\item Los balances revelaron dos inconsistencias en la fuente, el caudal de la extracción I y la entropía del estado 10, así como una eficiencia de la HPT anormalmente baja (\V{eHPT}\,\%) que merece verificación en planta.
+\item La presión del condensador es la variable de operación más influyente; luego siguen la temperatura de vapor y la presión del caldero.
+\end{enumerate}
+
+{\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+}
+\end{document}

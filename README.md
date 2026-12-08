@@ -27,8 +27,8 @@ reutilizar los recursos comunes del repositorio.
 | Carpeta | Trabajo | Estado |
 |---|---|---|
 | `01-equipamiento-central-vapor/` | Equipamiento de una central a vapor | EN DESARROLLO — 4 entregas hasta el 24/12/2026 |
-| `02-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
-| `03-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
+| `02-articulo-balance-termico-central-real/` | Artículo grupal: balance térmico de la C.T. Igarapé (entrega 9 dic. 20:00) | LISTO |
+| `03-articulo-equipamiento-central-vapor/` | Artículo grupal: equipamiento de central a vapor (entrega 9 dic. 21:00) | EN CURSO |
 | `04-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
 | `05-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
 | `06-articulo-cientifico-dos-columnas/` | Artículo científico a dos columnas (trabajo grupal) | PENDIENTE — carpeta vacía |
@@ -50,8 +50,8 @@ centrales-termicas/
 ├── recursos-compartidos/      Normas, libros, tablas, plantillas, referencias
 ├── material/                  Tesis y fuentes sobre centrales geotérmicas
 ├── 01-equipamiento-central-vapor/
-├── 02-trabajo-pendiente/
-├── 03-trabajo-pendiente/
+├── 02-articulo-balance-termico-central-real/
+├── 03-articulo-equipamiento-central-vapor/
 ├── 04-trabajo-pendiente/
 ├── 05-trabajo-pendiente/
 ├── 06-articulo-cientifico-dos-columnas/

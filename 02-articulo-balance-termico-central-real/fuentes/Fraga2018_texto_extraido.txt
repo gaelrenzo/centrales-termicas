@@ -1,0 +1,599 @@
+      Brazilian Journal                                                                                                   ISSN 0104-6632
+        of Chemical                                                                                                       Printed in Brazil
+                                                                                                                     www.abeq.org.br/bjche
+        Engineering
+Vol. 35, No. 04, pp. 1395 - 1403, October - December, 2018
+dx.doi.org/10.1590/0104-6632.20180354s20170425
+
+
+
+
+     ANALYSIS OF A BRAZILIAN THERMAL PLANT
+         OPERATION APPLYING ENERGETIC
+           AND EXERGETIC BALANCES
+                            M. M. C. Fraga1, B. L. de O. Campos1*, M. S. Lisboa2,
+                           T. B. de Almeida2, A. O. S. da Costa1 and V. de F. C. Lins1
+                 1
+                     Universidade Federal de Minas Gerais - Chemical Engineering, Av. Pres. Antônio Carlos 6627, Pampulha,
+                                                   Belo Horizonte, MG, 31270-901, Brazil.
+                                          2
+                                            CEMIG Geração e Transmissão S.A., Juatuba, MG, Brazil.
+
+                             (Submitted: August 9, 2017 ; Revised: December 9, 2017 ; Accepted: January 3, 2018)
+
+        Abstract - When the level of water reservoirs from Brazilian hydroelectric stations is low, additional thermal
+        plants are turned on to complement the power of the national electric system. The fuels used in these plants are
+        generally natural gas, fuel oil and coal. The objective of this work is to analyze energetically and exergetically a
+        fuel oil thermal plant in operation in Brazil. Real industrial data were used in this analysis. The calculated total
+        work of the turbine is 120.73 MW, which is close to the real value of 120 MW. The cycle energetic efficiency is
+        36.8% and the exergetic efficiency is 34.4%. The highest exergy destruction was found to be in the boiler (177.11
+        MW), followed by the high pressure turbine (13.37 MW), due to larger irreversibilities in the processes of these
+        equipment. The exergetic analysis functioned as a complement to the energetic analysis, pointing out where the
+        greatest irreversibilities and improvement potential are: in the boiler.
+        Keywords: Electrical power generation; Efficiency; Exergy destruction.
+
+
+
+                        INTRODUCTION                                      from hydroelectric stations is low, as a consequence of
+                                                                          the seasonal rainfall regime (Borba et al., 2012). The
+    In Brazil, there is an interconnected system of                       “Operador Nacional do Sistema Elétrico” (ONS) is a
+electrical energy generation and distribution, which                      private non-profit Brazilian entity that is responsible
+has a continental dimension and an installed capacity of                  for coordinating and controlling the operation of the
+151.89 GW (MME, 2017). This system, called “Sistema                       SIN electricity generation and transmission facilities
+Interligado Nacional” (SIN), is responsible for about                     under supervision and regulation of the National
+98% of national electrical energy consumption. The                        Electric Energy Agency (ANEEL) of Brazil. The ONS
+basis of the Brazilian energetic matrix is hydroelectric                  has the responsibility to dispatch regional thermal
+energy, which generates about 64.6% of the electrical                     plant units. The dispatch of thermal power plants is
+energy of the country (MME, 2017). The other main                         determined by operational costs and according to
+sources of electrical energy are: thermal energy                          the system demands (Rego, 2013). The main fuel of
+(28.5%), wind (6.9%) and solar energy (less than                          Brazilian thermal plants is biomass (9.4% of the whole
+0.1%). Because of economic reasons, Brazilian nuclear                     installed capacity), followed by natural gas (8.5%), oil
+power plants operate uninterruptedly, as well as some                     (6.8%) and coal (2.4%) (MME, 2017).
+of the other thermal power plants. On the other hand,                        Many studies included energetic and exergetic
+some thermal plants are turned on to complement the                       analyses of systems (Araújo et al., 2007; Pambudi et al.,
+power of the system when the level of water reservoirs                    2014; Rego, 2013; Sordi et al., 2009; Utlu et al., 2006).
+
+* Corresponding author: brunolacerdaoc@gmail.com
+1396                                                 M. M. C. Fraga et al.
+
+In some cases, it is specifically applied to thermal               125 MW. In 1999, after some modifications, its capacity
+power plants (Adibhatla and Kaushik, 2014; Aminov                  was increased to 131 MW. The energy source of the
+et al., 2013; Aljundi, 2009; Kamate and Gangavati,                 plant is fuel oil 1A. The power delivered from the plant
+2009; Kaushik et al, 2015; Regulagadda et al., 2010;               to the electrical system varies according to the demand
+Rosen and Dincer, 2003). Regulagadda et al. (2010)                 of ONS. In this work, operational conditions that result
+emphasize the limitations of an energetic analysis of the          in a gross power output of 120 MW are considered.
+thermodynamic cycle, since it does not consider system                 The process of electrical energy generation in this
+irreversibilities, environmental conditions and the                plant consists of a Rankine cycle, and a simplified
+degradation of energy quality. Therefore, an exergetic             flow diagram of the plant is shown in Fig. 1. The water
+analysis may be applied to minimize the limitations of             stream extracted from the condenser (1) enters the
+the energy balance (Regulagadda et al., 2010).                     condensate extraction pump (CEP) to be pressurized.
+    The objective of this work is to analyze                       It then passes through low pressure heaters (LPH1
+energetically and exergetically a fuel oil thermal                 and LPH2), where it receives heat from the vapor
+power plant in operation, which is located in the state            extractions (I) and (II), which come from the low
+of Minas Gerais, Brazil. Real industrial data are used             pressure turbine (LPT). The partially heated water
+in this analysis. The operating conditions used in this            stream (4) enters the deaerator (DE), which operates
+work were reported directly from plant operators and               counter currently to remove dissolved oxygen. In this
+represent actual adopted values in daily operations.               equipment, there is also addition of the vapor extraction
+                                                                   (III), which comes from the medium pressure turbine
+                                                                   (MPT), and addition of the liquid extraction (B),
+             SYSTEM DESCRIPTION                                    which comes from the high pressure heater (HPH1).
+                                                                   Water stream (5) moves to the boiler feed pump
+   The Igarapé Thermal Power Plant was built in 1978               (BFP), where it is once again pressurized, and passes
+and its operation started with an installed capacity of            through the high pressure heaters (HPH1 and HPH 2).
+
+
+
+
+Figure 1. Process flow diagram: BFP – Boiler Feed Pump; CEP – Condensate Extraction Pump; DE – Deaerator;
+DS – Desuperheater; ECO – Economizer; HPH – High Pressure Heater; HPT - High Pressure Turbine; LPH – Low
+Pressure Heater; LPT – Low Pressure Turbine; MPT – Medium Pressure Turbine; RH – Reheater; SH – Superheater;
+WWT – Water Wall Tubes.
+
+                                           Brazilian Journal of Chemical Engineering
+                           Analysis of a Brazilian Thermal Plant Operation Applying Energetic and Exergetic Balances                             1397
+
+Heat received in these equipments is from extractions                          ·    Heat loss in the heaters is neglected;
+(IV) and (V), which come from the medium pressure                              ·    The operation in SH, RH, HPH1, HPH2,
+(MPT) and high pressure turbines (HPT) respectively.                       LPH1, and LPH2 is isobaric;
+The following stream (8) is split into stream (9) and                          ·    The turbines and the pumps operate
+the desuperheater (DS) stream (20). The latter bypasses                    adiabatically;
+the boiler to control its output temperature. Stream                           ·    The temperature of stream (2) was estimated
+(9) enters the boiler and is heated in various sections.                   at 320.15 K;
+After passing through the economizer (ECO), the water                          ·    Extraction (I) is saturated vapor;
+stream enters the drum. It recirculates through the                            ·    The streams leaving the heater (A-D) and
+water wall tubes (WWT), and saturated vapor leaves                         leaving the deaerator (stream 5) are saturated liquids;
+the drum. Vapor stream (11) enters the superheater                             ·    The fuel oil is an incompressible fluid and has
+(SH) and is then mixed with stream (20). Stream (13)                       a constant heat capacity;
+enters the HPT and does work. The output vapor stream                          ·    The reference temperature is 298.15K;
+(14) is split into stream (15) and into extraction (V).                        Table 2 presents real pressure data of the extractions
+Stream (15) returns to the boiler and passes through the                   (I-V).
+reheater (RH). Stream (17) enters the MPT and does                             The temperatures of the extractions (II), (III), (IV),
+work. Three streams leave the MPT: extraction (IV),                        and stream (19) were calculated with interpolations.
+extraction (III), and stream (18); the latter enters the                   Temperature, pressure, and entropy data from the
+LPT and does work. The LPT has three output streams:                       vapor table were used, as well as thermodynamic
+extraction (II), extraction (I), and stream (19). The                      properties of extraction (I) and stream (17). The mass
+latter flows into the condenser, where it is cooled at low                 flow rates of streams (1-4; 6-19) were calculated in
+pressure, closing the water cycle.                                         mass balances. The mass flow rates of extractions (I-
+                                                                           V) were calculated in energy balances and are shown
+                                                                           in Equations (1a-1e).
+       CALCULATION METHODOLOGY
+                                                                                      m 7 ⋅ ( h8 − h7 )
+                                                                            m V =                                                               (1a)
+   Table 1 shows real data of the streams 1 to 19                                       ( hV − hA )
+provided by plant operators. Enthalpy and entropy
+from each stream were obtained using public software
+from Zittau/Goerlitz University (Zittau’s Fluid                                      m 6 ⋅ ( h7 − h6 ) − m V ⋅ ( hA − hB ) 
+                                                                            m IV =                                                             (1b)
+Property Calculator, 2017).                                                                        ( hIV − hB )
+   Some considerations were made for the calculations:
+   ·    The process is in the steady-state;
+   ·    Kinetic and potential energy variations are                                   m 5 ⋅ ( h5 − h4 ) − ( m V + m IV ) ⋅ ( hB − h4 ) 
+neglected;                                                                  m III =                                                            (1c)
+   ·    The auxiliary vapor system used to heat the                                                       ( hIII − h4 )
+fuel oil tubes and the vacuum system ejectors are
+neglected;                                                                            m 3 ⋅ ( h4 − h3 )
+                                                                            m II =                                                              (1d)
+Table 1. Real data from plant operation.                                                ( hII − hC )
+                    T                  P                m·
+       i
+                   (K)              (MPa)             (kg·s-1)
+                                                                                    m 2 ⋅ ( h3 − h2 ) − m II ⋅ ( hC − hD ) 
+       1          319.15            0.0474               -                  m I =                                                              (1e)
+       2            -                1.965               -                                         ( hI − hD )
+       3          343.15               -                 -
+       4          378.15               -                 -                                             .
+       5          424.15             0.494            114.72                   Work rate (W) and specific work (w) of turbines
+       6          428.15            15.988               -                 and pumps are calculated from the energy balance, as
+       7          463.15               -                 -                 shown in Equations (2) and (3), respectively, where n
+       8          508.15               -                 -
+       9            -               15.302               -
+                                                                           is the number of output streams. As there are no data
+      10          526.65               -                 -
+      11            -               14.909               -                 Table 2. Real pressure data from turbine extractions.
+      12          804.15            13.635               -                                 Extraction                                  P (MPa)
+      13          802.65            12.948               -                                      I                                       0.0474
+      14          688.65             3.329               -                                     II                                       0.131
+      16          810.65               -                 -                                     III                                      0.592
+      19            -               0.0114               -                                    IV                                        1.376
+      20            -                  -               2.78                                    V                                        3.239
+
+                    Brazilian Journal of Chemical Engineering, Vol. 35, No. 04, pp. 1395 - 1403, October - December, 2018
+    1398                                                                       M. M. C. Fraga et al.
+
+    from stream (18), the work of the MPT and LPT are                                         We =WT − W BFP − WCEP                                     (12)
+    calculated together.
+               n                                                                                                We
+   W ∑  m out ,i ⋅ ( hin − hout ,i )  − Q L
+   =                                                                             (2)          η En =                                                       (13)
+              i =1                                                                                      ( m ⋅ LHV )
+                                                                                                            f
+
+                                                                                                                                     .
+       W                                                                                       The net power output (We) was also calculated from
+    w=                                                                           (3)         a global energy balance, which resulted in Equation
+       m in
+                                                                                             (14).
+                                                                           .
+       The total work rate of the turbines (WT) is calculated                                   Q − Q
+    in Equation (4). The energetic efficiencies of the
+                                                                                              W=e  B    C                                                  (14)
+    turbines (ηT,En) and the pumps (ηB,En) are obtained from
+    Equations (5) and (6) respectively.                                                         Carnot efficiency
+                                                                                                             .    (ηCarnot) is calculated in Equation
+                                                                                             (15), where (Wrev) is the reversible work rate. The
+=WT WMPT / LPT + W HPT                                                        (4)         temperature in the boiler (TB) was considered to be
+                                                                                             804.15 K, which is the temperature of the stream
+                                                                                             leaving the superheater (SH) (stream 12). The
+                            W                                                               temperature in the condenser (TC) was considered to
+    ηT ,En =                                                                     (5)
+                     (W + Q )    L
+                                                                                             be 290.15 K, the temperature of water from the river
+                                                                                             that cools the condenser.
+
+
+    η P ,En   =
+                (W − Q )         L
+                                                                                              ηCarnot
+                                                                                                =
+                                                                                                            Wrev
+                                                                                                             =
+                                                                                                                      (TB − TC )
+                                                                                                                                                           (15)
+                                                                                 (6)                         Q B
+                            W                                                                                           TH
+                                                                     .
+       The heat rate output in the condenser (QC) and the                                       The exergy of the streams, shown in Equation (16),
+    specific heat output in the condenser (qc) are calculated                                was calculated considering the reference state T0 =
+    in Equations (7) and (8) respectively.                                                   298.15 K and P0 = 0.101325 MPa. Exergy represents
+                                                                                             the maximum capacity of a stream to do reversible
+    Q C = m 19 ⋅ ( h19 − h1 ) + ( m I + m II ) ⋅ ( hD − h1 )                 (7)         work without heat transfer (Regulagadda et al. 2010).
+
+                                                                                              ex = h − T0 ⋅ s − ( h0 − T0 ⋅ s0 )                           (16)
+         Q
+     qC = C                                                                      (8)
+         m 1
+                                                                                                 The exergy balance, shown in Equation (17),
+                                                            .                                associates
+                                                                                                    . the variation. of exergy (Ex) with heat transfer
+       The heat rate input in the boiler (QB) and the specific                               rate (Q), work rate (W), exergy
+    heat input in the boiler (qB) are shown in Equations (9)                                                                . input, exergy output,
+                                                                                             and exergy destruction rate (Id). Exergy destruction is
+    and (10) respectively.                                                                   associated with generation of irreversibility. Equation
+                                                                                             (18) shows the calculation of exergy destruction
+    Q B =m 8 ⋅ ( h12 − h8 ) + m 15 ⋅ ( h16 − h15 )                            (9)         for a steady-state process. Equation (19) shows the
+                                                                                             calculation for an adiabatic process, as considered in
+                      Q B                                                                   the turbines and pumps.
+     qB =                                                                      (10)
+               ( m 12 + m 15 )
+                                                                                              dEx   1 − T0  
+                                                                                                              − W + ∑ ( m ⋅ ex ) − ∑ ( m ⋅ ex ) − I d
+                                                                                                  =Q ⋅                                                   (17)
+       The energetic efficiency of the boiler (ηB,En) was
+                                                                                               dt       T          in              out
+
+    calculated based on the lower heating value (LHV) of
+    the fuel, as shown in Equation (11).                                                                  1 − T0  
+                                                                                              Id = Q ⋅          − W + ∑ ( m ⋅ ex ) − ∑ ( m ⋅ ex )    (18)
+                                                                                                          T 
+                            Q B
+                                                                                                                          in              out
+
+    η B ,En =                                                                  (11)
+                     ( m ⋅ LHV )
+                        f
+                                                                                              Id=     ∑ ( m ⋅ ex ) − ∑ ( m ⋅ ex ) − W                  (19)
+                                                     .                                                 in               out
+
+        The net power output (We) and the energetic                                                                                         .
+    efficiency of the cycle (ηEn) were calculated according                                     The reversible work rate (Wrev), which occurs in
+    to Equations (12) and (13).                                                              the absence of exergy destruction, is calculated in
+
+                                                                   Brazilian Journal of Chemical Engineering
+                                              Analysis of a Brazilian Thermal Plant Operation Applying Energetic and Exergetic Balances                                           1399
+
+Equation (20). Since there are irreversibilities in the                                       Table 3. Fuel oil composition.
+process, which lead to exergy destruction, the exergetic                                                      Components                                  Mass fraction
+efficiencies of the turbines (ηT,Ex) and the pumps (ηP,Ex)                                                      Carbon                                      0.8493
+are calculated in Equations (21) and (22), respectively.                                                       Hydrogen                                     0.1029
+The exergy efficiency of the boiler (ηB,Ex) is defined as                                                       Sulfur                                      0.0412
+                                                                                                               Nitrogen                                     0.0033
+the exergy added to the system divided by the exergy                                                            Oxygen                                      0.0033
+of the fuel, as shown in Equation (23).
+                                                                                              Table 4. Fuel oil, air and flue gas data.
+Wrev ,max=     ∑ ( m ⋅ ex ) − ∑ ( m ⋅ ex )
+                in                  out
+                                                                                (20)
+                                                                                                 Substance                        Property                               Value
+                                                                                                  Fuel oil                Lower heating value (LHV)                 40166.4 kJ·kg-1
+                                                                                                                               Mass flow rate                         7.917 kg·s-1
+            W                                                                                                               Input temperature                         413.15 K
+ηT ,Ex =                                                                       (21)                                            Heat capacity                       2.303kJ·kg-1.K-1
+            Wrev                                                                                        Air                  Input temperature                         313.15 K
+                                                                                                                               Oxygen excess                              30%
+                                                                                                    Flue gas                 Output temperature                        426.15 K
+           W
+η P ,Ex = rev                                                                  (22)
+          W
+                                                                                                 Considering that air is a mixture of nitrogen (N2)
+                                                                                              and oxygen (O2), and that the fuel is completely
+             m 8 ⋅ ( ex12 − ex8 ) + ( m 15 ) ⋅ ( ex16 − ex15 )                           converted into carbon dioxide (CO2), water (H2O) and
+η B ,Ex =                                                                      (23)          sulfur trioxide (SO3):
+                                   ( m ⋅ ex )
+                                          f       f
+
+
+                                                                                               Id ,B   = m f ⋅ ex f + m O 2in ⋅ exO 2in + m N 2in ⋅ exN 2in +
+    The exergy of the fuel (exf) is the sum of thermo-                                                  + m 8 ⋅ ( ex8 − ex12 ) + m 15 ⋅ ( ex15 − ex16 ) −
+mechanical (extm) and chemical exergy (exchem)                                                                                                                                       (29)
+                                                                                                        − m CO 2out ⋅ exCO 2out − m H 2Oout ⋅ exH 2Oout − m SO 3out ⋅ exSO 3out +
+(Equation 24). The thermo-mechanical exergy (extm)
+is calculated in Equation (25) and the chemical exergy                                                  + m O 2out ⋅ exO 2out + m N 2out ⋅ exN 2out
+is calculated in Equations (26) and (27), where zi is
+the mass fraction of the component i in the mixture.                                              The mass flow rate of each air and flue gas component
+Chemical exergy is based on fuel composition and                                              is calculated in a molar balance. The specific heat of
+lower heating value (LHV) (Szargut et al., 1988).                                             each component is a function of temperature, and
+Tables 3 and 4 present fuel oil, air and flue gas data.                                       Equation (30) (Smith et al., 2008) is used to estimate
+                                                                                              them, where A, B and D are parameters.
+=
+ex f exchem + extm                                                              (24)
+                                                                                               c p (T ) = A + B ⋅ T + D ⋅ T −2                                                    (30)
+                                        T 
+ extm = c p ⋅ (T − T0 ) − T0 ⋅ c p ⋅ ln                                       (25)             In order to calculate the exergy of each air and flue
+                                         T0                                                 gas component, Equation (16) is further developed.
+
+ exquim= β ⋅ PCI                                                                (26)                    T                    T
+
+                                                                                                        ∫c p dT − T0 ⋅ ∫T ⋅ c p dT
+                                                                                                                         −1
+                                                                                              =
+                                                                                              ex                                                                                  (31)
+                                                                                                        To                   To
+
+                           z              z 
+ β     = 1.401 + 0.1728 ⋅  H  + 0.0432 ⋅  O  +
+                            zC             zC 
+                                                                                (27)                              {
+                                                                                               ex = R ⋅ A ⋅ T − T0 ⋅ (1 + ln (T / T0 ) )  +
+                  z                 z 
+       + 0.2169 ⋅  S  ⋅ 1 − 2.0628 ⋅ H                                                              + B ⋅ T 2 / 2 − T ⋅ T0 + T02 / 2  +                                   (32)
+                   zC               zC 
+                                                                                                        + D ⋅  2 ⋅ T0 / T 2 − 1 / T − 1 / T0        }
+   In order
+         . to calculate the exergy destruction in the
+boiler (Id,B), a control volume in the whole boiler is                                          The exergetic efficiency of the cycle is the net
+chosen. For .a steady state process (dEx/dt = 0), no                                          power output divided by the fuel exergy, as shown in
+  . done (W = 0), and no heat loss to the environment
+work                                                                                          Equation (33).
+(Q = 0), Equation (17) is turned into:
+                                                                                                              We
+                                                                                               nEx =                                                                              (33)
+ Id ,B=   ∑ ( m ⋅ ex ) − ∑ ( m ⋅ ex )
+           in                out
+                                                                                (28)
+                                                                                                         ( m ⋅ ex )
+                                                                                                              f       f
+
+
+
+                              Brazilian Journal of Chemical Engineering, Vol. 35, No. 04, pp. 1395 - 1403, October - December, 2018
+1400                                                M. M. C. Fraga et al.
+
+             RESULTS AND DISCUSSION
+
+    The properties of all streams are organized in Table
+5. Fig. 2 shows a diagram of temperature as a function
+of entropy for all streams. The dotted lines in Fig. 2
+emphasize the main cycle and the dashed lines link the
+vapor extractions to their corresponding condensed
+streams. Thermodynamic principles of the Rankine
+cycle may be seen in Fig. 2, like superheating and
+reheating.
+    Table 6 shows calculated data of work, efficiency,
+and exergy destruction of the turbines and the pumps.
+MPT and LPT showed the best results in both energy
+and exergy efficiencies. The best results of these
+turbines in relation to the HPT can be explained by               Figure 2. Temperature vs entropy diagram of the
+a better ratio of specific volume and blade size of the           Rankine water-steam cycle.
+former, leading to a more adequate residence time and
+a less irreversible operation.                                    associated with flue gas temperature and heat loss
+    The irreversibilities in pumps are generally seen in          to the environment through equipment walls. The
+the increase of temperature during compression. Since             exergy efficiency is 46.9%, which is substantially
+the temperature of CEP was estimated, it may be the               lower than the energy efficiency. This difference is
+reason why it was less efficient than BFP.                        due to the fact that the exergy efficiency is not only
+    Table 7 shows fuel exergy parameters and Table                affected by flue gas temperature leaving the boiler
+8 shows boiler heat input, efficiencies and exergy                and heat loss through equipment walls, but specially
+destruction rate. The energetic efficiency of the                 by irreversibilities in fuel oil combustion and in heat
+boiler was 95.6%, which means that the conversion                 transfer. The irreversibilities
+                                                                                              .    are emphasized in the
+of chemical energy into internal energy of the steam              exergy destruction rate (Id) of the boiler, which was
+is considerable. The loss of energy in the boiler is              the highest exergy destruction rate in all equipment.
+Table 5. Stream properties.
+         i      T (K)            P(MPa)             m(kg·s-1)           s (kJ·kg-1·K-1)   h (kJ·kg-1)     ex (kJ·kg-1)
+        1       319.15           0.0474               92.20                  0.652          192.65            2.90
+        2       320.15            1.965               92.20                  0.664          198.50            5.10
+        3       343.15            1.965               92.20                  0.954          294.60           14.77
+        4       378.15            1.965               92.20                  1.362          441.58           40.16
+        5       424.15            0.489              114.72                  1.852          636.57           88.93
+        6       428.15           15.988              114.72                  1.875          663.31           108.76
+        7       463.15           15.988              114.72                  2.215          814.59           158.79
+        8       508.15           15.988              114.72                  2.630         1016.20           236.59
+        9       508.15           15.302              111.94                  2.631         1016.04           236.04
+       10       526.65           14.909              111.94                  2.825         1102.65           272.47
+       11       614.81           14.909              111.94                  5.317         2613.45          1032.70
+       12       804.15           13.635              114.72                  6.518         3414.30          1475.50
+       13       802.65           12.948              114.72                  6.544         3417.74          1471.10
+       14       688.65            3.239              114.72                  6.935         3263.00          1199.80
+       15       688.65            3.239              104.37                  6.935         3263.00          1199.80
+       16       810.65            3.239              104.37                  7.305         3539.07          1365.80
+       17       810.65            3.239              104.37                  7.305         3539.07          1365.80
+       18         -                 -                 92.20                    -               -                -
+       19       321.5            0.0114               83.55                  7.632         2436.88           165.84
+       20       508.15           15.988               2.78                   2.630         1016.20           236.59
+         I      353.14            0.047               2.89                   7.611         2642.99           378.27
+        II      437.65            0.131               5.76                   7.554         2803.37           555.63
+       III      592.65            0.592               6.02                   7.450         3102.80           886.06
+       IV       695.15            1.376               6.16                   7.382         3305.79          1109.40
+       V        688.65            3.239               10.35                  6.935         3263.00          1199.80
+       A        511.31            3.239               10.35                  2.685         1028.73           232.75
+        B       467.40            1.376               16.51                  2.276          826.55           152.44
+        C       380.43            0.131               5.76                   1.389          449.84           40.41
+       D        353.14            0.047               8.64                   1.075          334.90           18.87
+
+                                          Brazilian Journal of Chemical Engineering
+                          Analysis of a Brazilian Thermal Plant Operation Applying Energetic and Exergetic Balances             1401
+
+Table 6. Work, efficiency and exergy destruction of turbines and pumps.
+
+
+
+
+Table 7. Fuel exergy parameters.
+         Correction factor (β)                    1.069
+       Chemical exergy (exchem)              42941.75 kJ·kg-1
+    Thermo-mechanical exergy (extm)           40.85 kJ·kg-1
+           Fuel exergy (exf)                 42982.60 kJ·kg-1
+
+Table 8. Boiler efficiency parameters.
+
+
+
+
+The second highest exergy destruction rate was in the
+HPT and the third was in the MPT/LPT. The pumps
+showed the least exergy destruction rate.
+    Table 9 shows general cycle parameters. The gross
+power output is 120.73 MW, which is close to the real
+                                                                          Figure 3. Energy flows in the ppower plant.
+value of 120 MW, and to the value obtained by global
+balance (Equation 16) of 116.43 MW, showing that
+the energetic analysis is consistent. The calculated
+net power output is 117.12 MW. The cycle energetic
+efficiency of 36.8% is significantly lower than the
+Carnot efficiency (63.9%), which indicates that there
+are several irreversibilities in the cycle, as was seen
+for each equipment. The cycle exergetic efficiency
+was 34.4%.
+    Figures 3 and 4 show the energy and exergy flows
+in the power plant, respectively. The energetic analysis
+shows that the heat rejected in the condenser is the
+greatest loss of energy (58.1%) in the plant, which
+may suggest that it is the main source of efficiency
+decrease in the cycle. However, the exergetic analysis
+shows that the destruction of exergy in the boiler is the                 Figure 4. Exergy flows in the power plant.
+main source of exergy loss in the cycle (52.1%), which
+is much greater than in the turbines (6.6%) and the                                  exergy input
+condenser (less than 5%). Therefore, efforts to make                       SI =                                                 (34)
+                                                                                  exergy destruction
+the power plant more efficient should be directed into
+decreasing the exergy destruction in the boiler.                                                                            .
+    The Sustainability Index (SI) is also a measurement                      The Improvement Potential Rate (IP) evaluates
+of the plant efficiency. It was calculated in Equation (34)               how much room for improvement the cycle has. Is was
+(Regulagadda et al., 2010) and the result is SI = 1.64.                   calculated. in Equation (35) (Van Gool, 1992). and the
+                                                                          result is IP = 133.26 MW. According to the IP value,
+Table 9. Cycle parameters.                                                the power plant might be improved to approximately
+                                                                          double its actual capacity.
+
+                                                                            .
+                                                                           IP =(1 − η Ex ) ⋅ Id                                (35)
+
+                                                                             Table 10 shows data reported in the literature
+                                                                          for different power plants. The present work shows
+
+                    Brazilian Journal of Chemical Engineering, Vol. 35, No. 04, pp. 1395 - 1403, October - December, 2018
+1402                                                     M. M. C. Fraga et al.
+
+Table 10. Cycle parameters from the literature.
+                                                                                  Net power          Energy             Exergy
+                       Authors                                   Fuel
+                                                                                 output (MW)     efficiency (%)     efficiency (%)
+ Ontario Power Generation – Lakeview (1969), apud
+                                                                 Coal                307              35.5              33.2
+ Rosen and Dincer (2003)
+ Ontario Power Generation - Lennox (1970), apud Rosen
+                                                                  Oil                512              37.0              34.8
+ and Dincer (2003)
+ Ontario Power Generation – Bruce B (1990), apud Rosen
+                                                               Uranium               842              31.0              31.0
+ and Dincer (2003)
+ Ontario Power Generation - Nanticoke, apud Rosen and
+                                                                 Coal                500              37.4              35.8
+ Dincer (2003)
+ Aljundi (2009)                                             Heavy fuel oil           396              26                 25
+ Regulagadda et al. (2010)                                      Coal                  32             27.5               23.17
+ Adibhatla and Kaushik (2014)                                   Coal                 660             38.94              35.56
+
+significant energetic and exergetic efficiency when                                        NOMENCLATURE
+compared with other works. Its efficiencies are close
+to the ones reported by Adibhatla and Kaushik (2014),                   Cp       heat capacity (kJ kg-1·K-1)
+which are the highest efficiencies listed in Table 10.                  ex       specific exergy (kJ·kg-1)
+                                                                        h.       specific enthalpy (kJ·kg-1)
+                                                                        m
+                                                                        .        mass flow rate (kg·s-1)
+                   CONCLUSIONS                                          Id       exergy destruction rate (MW)
+                                                                        P.       pressure (MPa)
+    The analysis of the power plant had adequate                        Q.       heat transfer rate (MW)
+considerations and allowed a consistent analysis of the                 q        specific heat transfer (kJ·kg-1)
+cycle. The gross power output is 120.73 MW, which is                    s        specific entropy (kJ·kg-1·K-1)
+close to the real value of 120 MW. The cycle energetic                  T.       temperature (K)
+efficiency is 36.8%, which is significantly lower than                  W        work rate (MW)
+the Carnot efficiency of 63.9%, due to the former                       w        specific work (kJ·kg-1)
+irreversibilities, but its efficiency is considerable                   z        fuel mass fraction
+for a 39 year old plant and when compared with the
+efficiency reported by other authors. The medium                        Greek
+pressure turbine (MPT) and the lower pressure                           η     efficiency
+turbine (LPT) showed the best efficiencies of
+the cycle. The boiler showed the greatest exergy                        Subscript
+                                                                        0      reference properties
+destruction rate, while the high pressure turbine
+                                                                        a      air
+(HPT) and the condenser extraction pump (CEP) had
+                                                                        B      boiler
+the lowest exergy efficiency. The exergy analysis
+                                                                        C      condenser
+complemented the energy analysis and it had great                       chem chemical
+importance in analyzing the irreversibilities of the                    e      net output
+process. If the exergetic analysis was not used, the                    En     energetic
+boiler would present 95.6% of efficiency and all its                    Ex     exergetic
+exergy destruction of 177.11 MW would be neglected.                     f      fuel
+Therefore, the boiler would not be considered the                       fg     flue gas
+main source of irreversibilities in the cycle. The low                  g      gross output
+efficiency in the high pressure turbine (HPT) and                       in     input value
+condenser extraction pump (CEP) would also be                           L      loss
+neglected if no exergy analysis was proposed.                           out    output value
+                                                                        P      pump
+                                                                        rev    reversible
+              ACKNOWLEDGMENTS                                           s      isoentropic
+                                                                        T      turbine
+   The authors are grateful for the scholarships                        tm     termo-mechanical
+granted by the Conselho Nacional de Desenvolvimento
+Científico e Tecnológico (CNPq) and the financial                       Abbreviations
+support granted by Fundação de Amparo à Pesquisa do                     BFP boiler feed pump
+Estado de Minas Gerais (FAPEMIG) (Edital 01/2016                        CEP condensate extraction pump
+– Demanda Universal – TEC – APQ-00914-16).                              DE    deaerator
+
+                                             Brazilian Journal of Chemical Engineering
+                          Analysis of a Brazilian Thermal Plant Operation Applying Energetic and Exergetic Balances           1403
+
+ECO     economizer                                                        Ministério de Minas e Energia (MME) – Brazilian
+HPH     high pressure heater                                                 Electrical System Monitoring – 2017. pp.15
+HPT     high pressure turbine                                                Available         at:       http://www.mme.gov.br/
+LHV     lower heating value (kJ·kg-1)                                        documents/10584/4475726/Boletim+de+Mon
+LPH     low pressure heater                                                  itoramento+do+Sistema+El%C3%A9trico+-
+LPT     low pressure turbine                                                 +Janeiro-2017.pdf/18c00330-e3d9-4534-a9f1-
+MPT     medium pressure turbine                                              73af3e989604 Acess: Aug. 2017.
+RH      reheater                                                          Pambudi, N.A., Itoi, R., Jalilinasrabady, S., and
+SH      superheater
+                                                                             Jaelani, K., Exergy analysis and optimization
+WWT     water wall tubes
+                                                                             of Dieng single-Flash geothermal power plant.
+                                                                             Energy Conversion and Management, 78, 405–411
+                    REFERENCES                                               (2014). Available at: http://dx.doi.org/10.1016/j.
+                                                                             enconman.2013.10.073
+Adibhatla, S., and Kaushik, S.C., Energy and exergy                       Rego, E.E., Reserve price: Lessons learned from
+   analysis of a super critical thermal power plant                          Brazilian electricity procurement auctions. Energy
+   at various load conditions under constant and                             Policy, 60, 217–223 (2013). Available at: http://
+   pure sliding pressure operation. Applied Thermal                          dx.doi.org/10.1016/j.enpol.2013.05.007.
+   Engineering, 73(1), 49–63 (2014). Available at: http://                Regulagadda, P., Dincer, I. and Naterer, G.F.,
+   dx.doi.org/10.1016/j.applthermaleng.2014.07.030.                          Exergy analysis of a thermal power plant with
+Aljundi, I.H., Energy and exergy analysis of a steam                         measured boiler and turbine losses. Applied
+   power plant in Jordan.Applied Thermal Engineering,                        Thermal       Engineering,      30(8–9),    970–976
+   29(2–3), 324–328 (2009).. Available at: http://                           (2010). Available at: http://dx.doi.org/10.1016/j.
+   dx.doi.org/10.1016/j.applthermaleng.2008.02.029.                          applthermaleng.2010.01.008.
+Aminov, Z., Nakagoshi, N., Xuan, T.D., Higashi,                           Rosen, M.A. and Dincer, I., Exergoeconomic analysis
+   O., and Alikulov, K., Evaluation of the energy
+                                                                             of power plants operating on various fuels. Applied
+   efficiency of combined cycle gas turbine. Case
+                                                                             Thermal Engineering, 23(6), 643–658 (2003).
+   study of Tashkent thermal power plant, Uzbekistan.
+   Applied Thermal Engineering, 103, 501–509                              Sordi, A., Silva, E.P., Milanez, L.F., Lobkov, D.D.,
+   (2016). Available at: http://dx.doi.org/10.1016/j.                        and Souza, S.N.M., Hydrogen from biomass gas
+   applthermaleng.2016.03.158                                                steam reforming for low temperature fuel cell:
+Araújo,A.C.B., Vasconcelos, L.G.S., Fossy, M.F., and Brito,                  energy and exergy analysis. Brazilian Journal of
+   R.P., Exergetic and economic analysis of an industrial                    Chemical Engineering, 26(1), 159-169 (2009).
+   distillation column. Brazilian Journal of Chemical                        Available at: http://dx.doi.org/10.1590/S0104-
+   Engineering, 24(3), 461-469 (2007). Available at:                         66322009000100015
+   http://dx.doi.org/10.1590/S0104-66322007000300015                      Utlu, Z., Sogut, Z., Hepbasli, A., and Oktay, Z., Energy
+Borba, B.S.M.C., Lucena, A.F.P., Rathmann, R., Costa,                        and exergy analyses of a raw mill in a cement
+   I.V.L., Nogueira, L.P.P., Rochedo, P.R.R., Branco,                        production. Applied Thermal Engineering, 26(17–
+   D.A.C., Júnior, M.F.H., Szklo, A., and Schaeffer, R.,                     18), 2479–2489 (2006). Available at: https://doi.
+   Energy-related climate change mitigation in Brazil:                       org/10.1016/j.applthermaleng.2005.11.016
+   Potential, abatement costs and associated policies.                    Szargut J., Morris., D.R. and Steward, F.R., Exergy
+   Energy Policy, 49, 430–441 (2012). Available at:                          Analysis of Thermal, Chemical and Metallurgical
+   https://doi.org/10.1016/j.enpol.2012.06.040                               Process. Hemisphere Publishing Corporation, New
+Kamate, S.C. and Gangavati, P.B., Exergy analysis
+                                                                             York, 332p. (1988)
+   of cogeneration power plants in sugar industries.
+   Applied Thermal Engineering, 29(5–6), 1187–1194                        Zittau’s Fluid Property Calculator. Zittau/Goerlitz
+   (2009). Available at: http://dx.doi.org/10.1016/j.                        University of Applied Sciences, Faculty of
+   applthermaleng.2008.06.016.                                               Mechanical Engineering. Acess: April 2017.
+Kaushik, S.C., Manikandan, S. and Hans, R., Energy and                       Available at: https://web1.hszg.de/thermo_fpc/
+   exergy analysis of thermoelectric heat pump system.                       index.php
+   International Journal of Heat and Mass Transfer,                       Van Gool, W., Exergy analysis of industrial processes.
+   86, 843–852 (2015). Available at: http://dx.doi.                          Energy 17(8), 791-803 (1992). Available at: https://
+   org/10.1016/j.ijheatmasstransfer.2015.03.069.                             doi.org/10.1016/0360-5442(92)90123-H
+
+
+
+
+                    Brazilian Journal of Chemical Engineering, Vol. 35, No. 04, pp. 1395 - 1403, October - December, 2018
+
