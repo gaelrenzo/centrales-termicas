@@ -1,39 +1,89 @@
 % =====================================================================
 %  Base bibliográfica del expediente — Trabajo 01
-%
-%  POLÍTICA DE CONTENIDO
-%  1. Solo se agregan entradas VERIFICADAS o CONSULTADAS (ver
-%     BIBLIOGRAFIA_GENERAL.md).
-%  2. Los datos se transcriben literalmente del documento.
-%  3. No se agregan DOI, ISBN, páginas ni años por deducción.
-%  4. El campo note incluye el código SRC-NNN y la fecha de verificación.
-%  5. Las entradas se agregan al cerrar la investigación de cada capítulo.
-%
-%  La base está vacía a propósito en la fase de infraestructura.
-%  Al agregar la primera entrada, verificar que la cita exista en el texto.
+%  Las entradas SRC-001 a SRC-016 proceden del registro verificado del
+%  trabajo grupal (06-articulo-cientifico-dos-columnas/fuentes/), consultadas
+%  el 11 nov. 2026. SRC-017 (IPCC) se cita por sus valores por defecto; su
+%  consulta en línea no fue posible en esta revisión (ver nota).
 % =====================================================================
-
-% ---------------------------------------------------------------------
-%  Plantilla de entrada (copiar y completar solo con datos confirmados)
-% ---------------------------------------------------------------------
-% @book{autorAnioclave,
-%   author    = {Apellido, Nombre and Apellido, Nombre},
-%   title     = {Título exacto de la obra},
-%   edition   = {N},
-%   publisher = {Editorial},
-%   address   = {Ciudad},
-%   year      = {AAAA},
-%   isbn      = {---},
-%   note      = {SRC-NNN; verificado el AAAA-MM-DD}
-% }
-%
-% @techreport{organismoAnioinforme,
-%   author      = {{Organismo}},
-%   title       = {Título exacto del informe},
-%   institution = {Organismo},
-%   type        = {Informe técnico},
-%   number      = {---},
-%   year        = {AAAA},
-%   url         = {---},
-%   note        = {SRC-NNN; consultado el AAAA-MM-DD}
-% }
+@manual{iapws2012if97,
+ author={{International Association for the Properties of Water and Steam}},
+ title={Revised Release on the {IAPWS} Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam},
+ year={2012}, note={R7-97(2012). SRC-001; consultado el 2026-11-11},
+ url={https://iapws.org/technical-guidance/release/IF97-Rev}}
+@manual{coolprop2026if97,
+ author={{CoolProp}}, title={{IF97} Steam/Water Properties}, year={2026},
+ note={Documentación del backend IF97. SRC-002; consultado el 2026-11-11},
+ url={https://coolprop.org/fluid_properties/IF97.html}}
+@article{bell2014coolprop,
+ author={Bell, Ian H. and Wronski, Jorrit and Quoilin, Sylvain and Lemort, Vincent},
+ title={Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library {CoolProp}},
+ journal={Industrial \& Engineering Chemistry Research},
+ volume={53}, number={6}, pages={2498--2508}, year={2014}, doi={10.1021/ie4033999},
+ note={SRC-003}}
+@book{babcock2015steam,
+ author={{The Babcock \& Wilcox Company}}, editor={Tomei, Gregory L.},
+ title={Steam: Its Generation and Use}, edition={42},
+ publisher={The Babcock \& Wilcox Company}, address={Charlotte, NC}, year={2015},
+ note={Consulta limitada a la muestra pública. SRC-004},
+ url={https://www.babcock.com/assets/PDF-Downloads/Steam-42-Sample.pdf}}
+@manual{spirax2026tubos,
+ author={{Spirax Sarco}}, title={Water Tube Boilers}, year={2026},
+ note={SRC-005; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/water-tube-boilers}}
+@manual{spirax2026eficiencia,
+ author={{Spirax Sarco}}, title={Boiler Efficiency and Combustion}, year={2026},
+ note={SRC-006; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/boiler-efficiency-and-combustion}}
+@manual{spirax2026agua,
+ author={{Spirax Sarco}}, title={Water for the Boiler}, year={2026},
+ note={SRC-007; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/water-for-the-boiler}}
+@manual{spirax2026nivel,
+ author={{Spirax Sarco}}, title={Methods of Detecting Water Level in Steam Boilers}, year={2026},
+ note={SRC-008; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/methods-of-detecting-water-level-in-steam-boilers}}
+@manual{spirax2026control,
+ author={{Spirax Sarco}}, title={Automatic Level Control Systems}, year={2026},
+ note={SRC-009; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/automatic-level-control-systems}}
+@manual{spirax2026purga,
+ author={{Spirax Sarco}}, title={Controlling {TDS} in the Boiler Water}, year={2026},
+ note={SRC-010; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/controlling-tds-in-the-boiler-water}}
+@manual{spirax2026capacidad,
+ author={{Spirax Sarco}}, title={Boiler Ratings}, year={2026},
+ note={SRC-011; consultado el 2026-11-11},
+ url={https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/boiler-ratings}}
+@techreport{darrow2014chp,
+ author={Darrow, Ken and Tidball, Rick and Wang, James and Hampson, Anne},
+ title={Catalog of {CHP} Technologies, Section 4: Technology Characterization -- Steam Turbines},
+ institution={U.S. Environmental Protection Agency}, year={2014},
+ note={SRC-012; consultado el 2026-11-11},
+ url={https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1010CJX.TXT}}
+@manual{carmichael2005rankine,
+ author={Carmichael, Doug}, title={Rankine Cycle},
+ organization={Massachusetts Institute of Technology}, year={2005},
+ note={2.611 Marine Power and Propulsion, MIT OpenCourseWare. SRC-013},
+ url={https://ocw.mit.edu/courses/2-611-marine-power-and-propulsion-fall-2006/resources/09rankine/}}
+@manual{carmichael2005parametros,
+ author={Carmichael, Doug}, title={Rankine Cycle vs. Pressure and Temperature},
+ organization={Massachusetts Institute of Technology}, year={2005},
+ note={2.611 Marine Power and Propulsion, MIT OpenCourseWare. SRC-014},
+ url={https://ocw.mit.edu/courses/2-611-marine-power-and-propulsion-fall-2006/resources/10rankine_v_p_t/}}
+@manual{asme2025bpvc,
+ author={{American Society of Mechanical Engineers}},
+ title={{BPVC.I-2025}: Rules for Construction of Power Boilers}, year={2025},
+ note={Ficha editorial y alcance general; no se consultó el código completo. SRC-015},
+ url={https://www.asme.org/codes-standards/find-codes-standards/bpvc-i-bpvc-section-i-rules-construction-power-boilers}}
+@manual{congreso2011ley29783,
+ author={{Congreso de la República del Perú}},
+ title={Ley N.\textsuperscript{o} 29783, Ley de Seguridad y Salud en el Trabajo}, year={2011},
+ note={Publicada el 20 de agosto de 2011. SRC-016},
+ url={https://www.leyes.congreso.gob.pe/DetLeyNume_1p.aspx?xNorma=6&xNumero=29783&xTipoNorma=0}}
+@incollection{ipcc2006energia,
+ author={{Intergovernmental Panel on Climate Change}},
+ title={Volume 2: Energy, Chapter 1: Introduction},
+ booktitle={2006 {IPCC} Guidelines for National Greenhouse Gas Inventories},
+ publisher={IGES}, address={Hayama, Japón}, year={2006},
+ note={Valores por defecto de poder calorífico neto y factor de emisión de CO$_2$. SRC-017; pendiente de cotejo en línea (sitio no accesible en esta revisión)},
+ url={https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html}}

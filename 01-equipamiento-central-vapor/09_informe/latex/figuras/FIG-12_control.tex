@@ -1,0 +1,16 @@
+\begin{tikzpicture}[node distance=0.7cm and 1.1cm]
+  \node[eq] (domo) {Domo de vapor};
+  \node[eq,above left=0.6cm and 0.4cm of domo,minimum width=1.4cm] (LT) {LT\\nivel};
+  \node[eq,above right=0.6cm and 0.4cm of domo,minimum width=1.4cm] (FTv) {FT\\vapor};
+  \node[eq,below=of domo,minimum width=1.4cm] (FTa) {FT\\agua};
+  \node[eq,right=2.2cm of domo,minimum width=2cm] (LC) {LIC\\(nivel)};
+  \node[eq,right=of LC,minimum width=2cm] (FC) {FIC\\(caudal agua)};
+  \node[eq,below=of FC] (V) {Válvula de agua\\de alimentación};
+  \draw[-{Stealth},thick] (LT) -| (LC.north west);
+  \draw[-{Stealth},thick] (FTv) -| node[pos=0.3,above,font=\scriptsize]{prealimentación} (LC.north);
+  \draw[-{Stealth},thick] (LC) -- node[above,font=\scriptsize]{consigna} (FC);
+  \draw[-{Stealth},thick] (FTa) -| (FC.south west);
+  \draw[-{Stealth},thick] (FC) -- (V);
+  \draw[agua] (V.west) -- ++(-0.5,0) |- (FTa.east);
+  \draw[agua] (FTa) -- (domo);
+\end{tikzpicture}

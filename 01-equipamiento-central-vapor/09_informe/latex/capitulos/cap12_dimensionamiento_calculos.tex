@@ -1,32 +1,205 @@
 % =====================================================================
 % Capítulo 12 — Criterios de dimensionamiento y cálculos de ingeniería
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Criterios de dimensionamiento y cálculos de ingeniería}
 \label{cap:12}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
-
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
-
-\section{Alcance previsto}
+\section{Bases de cálculo}
 \begin{itemize}
-  \item Balances de masa y energía del ciclo.
-  \item Cálculos de potencia, consumos y eficiencias.
-  \item Balance del condensador y caudal de refrigeración.
-  \item Rendimiento global y consumo específico de la central.
+  \item Régimen estacionario a plena carga; sin pérdidas de presión en caldera,
+        recalentador, calentadores ni tuberías; sin pérdidas de calor fuera de
+        la caldera; variaciones de energía cinética y potencial despreciables.
+  \item Propiedades del agua: IAPWS-IF97 \citep{iapws2012if97} con CoolProp
+        \Vcoolprop\ \citep{bell2014coolprop}.
+  \item Turbina: $\eta_t=\Vetat$ por tramo; bombas: $\eta_b=\Vetab$.
+  \item Calentador AP con diferencia terminal nula y drenaje saturado
+        estrangulado al desaireador; desaireador y condensador con salida de
+        líquido saturado.
+  \item Todas las cifras se generan con
+        \nolinkurl{05_calculos/modelo/modelo_central.py}.
 \end{itemize}
+Los datos del caso están en la tabla~\ref{tab:caso} y el diagrama de proceso
+con la numeración de estados en la figura~\ref{fig:pfd}.
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Desarrollar la memoria completa CALC-01 a CALC-15.
-  \item Verificar dimensionalmente cada resultado.
-  \item Integrar los resultados en tablas resumen del capítulo.
-\end{itemize}
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figuras/FIG-02_pfd_caso.tex}}
+  \caption{FIG-02 — Diagrama de flujo de proceso del caso de estudio con la
+  numeración de estados. Línea continua: vapor; discontinua: agua.
+  Fuente: elaboración propia.}
+  \label{fig:pfd}
+\end{figure}
+
+\section{Estados termodinámicos (CALC-03/04)}
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Estados del ciclo del caso de estudio}
+  \label{tab:estados}
+  \begin{tabular}{@{}rlrrrrr@{}}
+    \toprule
+    \textbf{N.\textsuperscript{o}} & \textbf{Punto} & $\boldsymbol p$ &
+    $\boldsymbol T$ [\unit{\degreeCelsius}] & $\boldsymbol h$ [\unit{kJ/kg}] &
+    $\boldsymbol s$ [\unit{kJ/(kg.K)}] & $\boldsymbol x$ \\
+    \midrule
+    \filas{datos/tabla_estados.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Procedimiento: los estados 1, 3 y 11 se fijan por presión y título; 6 y 8 por
+presión y temperatura; 5 por presión y temperatura de saturación de la
+extracción; las salidas de bombas y turbinas (2, 4, 7, 9, 10) se obtienen con
+la entalpía isoentrópica a la presión de salida y el rendimiento
+isoentrópico (ecuación~\ref{eq:isoentropico}); el 12 por estrangulamiento
+($h_{12}=h_{11}$). Las figuras~\ref{fig:ts_caso} y~\ref{fig:ph_caso} muestran
+el ciclo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{FIG-05_ts_caso.pdf}
+  \caption{FIG-05 — Diagrama $T$-$s$ del caso de estudio. Las líneas rojas
+  unen los estados extremos de expansiones y compresiones reales y no
+  representan la trayectoria real del proceso. Fuente: elaboración propia.}
+  \label{fig:ts_caso}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{FIG-06_ph_caso.pdf}
+  \caption{FIG-06 — Diagrama $p$-$h$ del caso de estudio.
+  Fuente: elaboración propia.}
+  \label{fig:ph_caso}
+\end{figure}
+
+\section{Balance de masa (CALC-01)}
+Por kilogramo de vapor vivo, las fracciones extraídas resultan
+$y_1=\Vyuno$ (calentador AP) e $y_2=\Vydos$ (desaireador); llega al
+condensador la fracción $1-y_1-y_2=\Vycond$. Con el caudal de vapor vivo de
+\qty{\Vm}{kg/s}, el condensador recibe \qty{\Vmvapcond}{kg/s}. La purga
+continua supuesta de \qty{\Vpurgafrac}{\percent} implica una reposición de
+\qty{\Vpurga}{kg/s} (\qty{\Vpurgath}{t/h}), excluida del ciclo cerrado
+calculado.
+
+\section{Balance de energía y rendimiento del ciclo (CALC-02, CALC-07)}
+\begin{align}
+  w_t &= (h_6-h_7) + (1-y_1)(h_8-h_9) + (1-y_1-y_2)(h_9-h_{10}) = \qty{\Vwt}{kJ/kg}, \\
+  w_b &= (1-y_1-y_2)(h_2-h_1) + (h_4-h_3) = \Vwbc + \Vwba = \qty{\Vwb}{kJ/kg}, \\
+  q_{\text{in}} &= (h_6-h_5) + (1-y_1)(h_8-h_7) = \qty{\Vqin}{kJ/kg}, \\
+  q_{\text{out}} &= (1-y_1-y_2)(h_{10}-h_1) = \qty{\Vqout}{kJ/kg}, \\
+  \eta_{\text{ciclo}} &= \frac{w_t-w_b}{q_{\text{in}}} = \frac{\Vwn}{\Vqin} = \qty{\VetaC}{\percent}.
+\end{align}
+\textbf{Verificación}: $q_{\text{in}} - q_{\text{out}} - (w_t - w_b)$ cierra
+con un residuo de $\Vresiduo\times10^{-9}$~kJ/kg, error de redondeo numérico.
+
+\section{Comparación de configuraciones (CALC-03 a CALC-06)}
+\label{sec:comparacion_ciclos}
+\begin{table}[H]
+  \centering\small
+  \caption{Efecto de las mejoras del ciclo a iguales condiciones extremas}
+  \label{tab:variantes}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Configuración} & $\boldsymbol{w_n}$ [\unit{kJ/kg}] & $\boldsymbol{q_{\text{in}}}$ [\unit{kJ/kg}] & $\boldsymbol{\eta}$ [\unit{\percent}] & $\boldsymbol{x}$ escape \\
+    \midrule
+    Rankine ideal simple (CALC-03) & \VwnI & \VqinI & \VetaI & \VxI \\
+    Rankine real simple (CALC-04) & \VwnR & \VqinR & \VetaR & \VxR \\
+    Real con recalentamiento (CALC-05) & \VwnRH & \VqinRH & \VetaRH & \VxRH \\
+    Real con recalentamiento y regeneración (CALC-06, caso) & \VwnC & \VqinC & \VetaC & \VxC \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{FIG-13_comparacion_ciclos.pdf}
+  \caption{FIG-13 — Rendimiento térmico según la configuración del ciclo.
+  Fuente: elaboración propia.}
+  \label{fig:comparacion_ciclos}
+\end{figure}
+
+Las irreversibilidades reducen el rendimiento ideal de \qty{\VetaI}{\percent}
+a \qty{\VetaR}{\percent}; el recalentamiento lo eleva a \qty{\VetaRH}{\percent}
+y seca el vapor de escape; la regeneración lo lleva a \qty{\VetaC}{\percent}.
+La regeneración reduce el trabajo por kilogramo de vapor vivo, pero reduce
+todavía más el calor que debe aportar la caldera.
+
+\section{Potencias y caudal de vapor (CALC-08, CALC-09, CALC-10)}
+El caudal de vapor vivo se obtiene de la potencia neta exigida:
+\begin{equation}
+  P_{\text{neta}} = \dot m \Big[ w_t\,\eta_{\text{gen}}\,(1-f_{\text{aux}}) - \frac{w_b}{\eta_{\text{mot}}} \Big]\eta_{\text{trafo}}
+  \;\Rightarrow\; \dot m = \qty{\Vm}{kg/s} = \qty{\Vmth}{t/h}.
+\end{equation}
+La turbina desarrolla \qty{\VWtmec}{MW} internos y el generador entrega
+\qty{\VPbruta}{MW} brutos; las bombas consumen \qty{\VPbombas}{MW} y los demás
+auxiliares \qty{\VPaux}{MW} (tabla~\ref{tab:balance_electrico}).
+El consumo específico de vapor es
+$\dot m / P_{\text{neta}} = \Vmth / \VPneta$~t/MWh.
+
+\section{Caldera y combustible (CALC-13, CALC-14)}
+\begin{align}
+  \dot Q_{\text{in}} &= \dot m\,q_{\text{in}} = \qty{\VQin}{MW}, \\
+  \dot Q_{\text{comb}} &= \dot Q_{\text{in}} / \eta_{\text{cal}} = \qty{\VQcomb}{MW}, \\
+  \dot m_f &= \dot Q_{\text{comb}} / \text{PCI} = \qty{\Vmf}{kg/s} = \qty{\Vmfth}{t/h}.
+\end{align}
+Con el factor de emisión por defecto del gas natural
+(\qty{\VEFgas}{kg/TJ}), la emisión de \ccomb\ de combustión es de
+\qty{\VCOtph}{t/h}.
+
+\section{Condensador y refrigeración (CALC-11, CALC-12)}
+\begin{align}
+  \dot Q_{\text{cond}} &= \dot m\,q_{\text{out}} = \qty{\VQcond}{MW}, \\
+  \dot m_{\text{cw}} &= \frac{\dot Q_{\text{cond}}}{c_p\,\Delta T} = \frac{\VQcond \times 10^3}{4{,}18 \times \VdTcw} = \qty{\Vmcw}{kg/s}.
+\end{align}
+El caudal volumétrico de vapor en el escape de la turbina es
+$\dot m (1-y_1-y_2) v_{10} \approx \qty{\VVdiez}{m^3/s}$, magnitud que
+determina el área anular de escape y el número de flujos de la turbina BP.
+
+\section{Rendimiento global (CALC-15)}
+\begin{equation}
+  \eta_{\text{global}} = \frac{P_{\text{neta}}}{\dot Q_{\text{comb}}} = \frac{\VPneta}{\VQcomb} = \qty{\Vetaglobal}{\percent},
+  \qquad HR = \frac{3600}{\eta_{\text{global}}} = \qty{\Vheatrate}{kJ/kWh}.
+\end{equation}
+El valor queda dentro del rango de 33--45\,\% (sobre PCS) que la EPA reporta
+para centrales a vapor de solo electricidad \citep{darrow2014chp}, teniendo en
+cuenta que el valor sobre PCS es algo menor que sobre PCI.
+
+\section{Sensibilidad}
+La figura~\ref{fig:sensibilidad} muestra el rendimiento del ciclo del caso al
+variar la temperatura de vapor vivo (y recalentado constante) y la presión del
+condensador. Entre \qty{480}{\degreeCelsius} y \qty{600}{\degreeCelsius} el
+rendimiento pasa de \qty{\VTsens}{\percent} a \qty{\VTsensMax}{\percent}; al
+pasar de \qty{15}{kPa} a \qty{5}{kPa} en el condensador, de
+\qty{\VpsensMin}{\percent} a \qty{\VpsensMax}{\percent}. Las tendencias
+coinciden con las descritas por \citet{carmichael2005parametros}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{FIG-14_sensibilidad.pdf}
+  \caption{FIG-14 — Sensibilidad del rendimiento del ciclo a la temperatura
+  de vapor vivo y a la presión del condensador. Fuente: elaboración propia.}
+  \label{fig:sensibilidad}
+\end{figure}
+
+\section{Resumen de resultados}
+\begin{table}[H]
+  \centering\small
+  \caption{Resumen de la memoria de cálculo}
+  \label{tab:resumen}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    \textbf{Código} & \textbf{Magnitud} & \textbf{Resultado} \\
+    \midrule
+    CALC-01 & Caudal de vapor vivo & \qty{\Vm}{kg/s} \\
+    CALC-02 & Calor útil en caldera / rechazado & \qty{\VQin}{MW} / \qty{\VQcond}{MW} \\
+    CALC-07 & Rendimiento del ciclo & \qty{\VetaC}{\percent} \\
+    CALC-08 & Potencia interna de turbina / bruta & \qty{\VWtmec}{MW} / \qty{\VPbruta}{MW} \\
+    CALC-10 & Potencia de bombas & \qty{\VPbombas}{MW} \\
+    CALC-11 & Calor del condensador & \qty{\VQcond}{MW} \\
+    CALC-12 & Agua de refrigeración & \qty{\Vmcw}{kg/s} \\
+    CALC-13 & Rendimiento de caldera (hipótesis) & \qty{\Vetacal}{\percent} \\
+    CALC-14 & Consumo de gas natural & \qty{\Vmfth}{t/h} \\
+    CALC-15 & Rendimiento global / consumo específico de calor & \qty{\Vetaglobal}{\percent} / \qty{\Vheatrate}{kJ/kWh} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

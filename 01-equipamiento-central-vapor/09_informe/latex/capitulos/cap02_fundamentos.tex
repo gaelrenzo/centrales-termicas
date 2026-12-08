@@ -1,32 +1,107 @@
 % =====================================================================
-% Capítulo 02 — Fundamentos termodinámicos de las centrales a vapor
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Capítulo 02 — Fundamentos termodinámicos
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Fundamentos termodinámicos de las centrales a vapor}
 \label{cap:02}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Principios de conservación}
+Para un volumen de control en régimen estacionario, con una entrada y una
+salida y despreciando las variaciones de energía cinética y potencial, la
+conservación de la masa y la primera ley se escriben
+\begin{equation}
+  \dot m_i = \dot m_o = \dot m, \qquad
+  \dot Q - \dot W = \dot m\,(h_o - h_i).
+  \label{eq:primera}
+\end{equation}
+La segunda ley impone que en un proceso adiabático $s_o \ge s_i$; el proceso
+reversible ($s_o = s_i$) es la referencia ideal de turbinas y bombas, cuyo
+desempeño real se mide con el \emph{rendimiento isoentrópico}:
+\begin{equation}
+  \eta_t = \frac{h_i - h_o}{h_i - h_{o,s}}, \qquad
+  \eta_b = \frac{h_{o,s} - h_i}{h_o - h_i}.
+  \label{eq:isoentropico}
+\end{equation}
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\section{Propiedades del agua y del vapor}
+El estado del agua queda fijado por dos propiedades independientes. En la
+región bifásica, presión y temperatura no son independientes, por lo que se
+usa el título $x$:
+\begin{equation}
+  h = h_f + x\,(h_g - h_f), \qquad s = s_f + x\,(s_g - s_f).
+\end{equation}
+Las propiedades se obtienen de la formulación IAPWS-IF97, estándar
+industrial para el diseño de centrales \citep{iapws2012if97}.
 
-\section{Alcance previsto}
+\section{El ciclo Rankine ideal}
+El ciclo Rankine simple (figura~\ref{fig:ts_ideal}) consta de cuatro procesos:
+\begin{enumerate}
+  \item[1--2] compresión isoentrópica del líquido en la bomba;
+  \item[2--3] aporte de calor a presión constante en la caldera
+              (precalentamiento, evaporación y sobrecalentamiento);
+  \item[3--4] expansión isoentrópica en la turbina;
+  \item[4--1] cesión de calor a presión constante en el condensador.
+\end{enumerate}
+El rendimiento térmico del ciclo es
+\begin{equation}
+  \eta_{\text{ciclo}} = \frac{w_t - w_b}{q_{\text{in}}}
+   = \frac{(h_3-h_4) - (h_2-h_1)}{h_3 - h_2}.
+  \label{eq:etaciclo}
+\end{equation}
+Con las condiciones extremas del caso de estudio (\qty{\Vpcal}{MPa},
+\qty{\VTcal}{\degreeCelsius}, \qty{\Vpcond}{kPa}) el ciclo ideal alcanza
+\qty{\VetaI}{\percent}, pero el título a la salida de la turbina es
+$x_4=\VxI$. Una humedad tan elevada en las últimas etapas erosiona los
+álabes y reduce su rendimiento, lo que motiva las mejoras descritas más adelante
+\citep{carmichael2005parametros}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{FIG-04_ts_ideal.pdf}
+  \caption{FIG-04 — Diagrama $T$-$s$ del ciclo Rankine ideal simple a
+  \qty{\Vpcal}{MPa}/\qty{\VTcal}{\degreeCelsius}/\qty{\Vpcond}{kPa}.
+  Fuente: elaboración propia con IAPWS-IF97.}
+  \label{fig:ts_ideal}
+\end{figure}
+
+\section{Factores que mejoran el rendimiento}
+El rendimiento de un ciclo puede interpretarse a partir de la temperatura
+media a la que se recibe y se cede el calor: $\eta \approx 1 - \bar T_{\text{out}}/\bar T_{\text{in}}$.
+De ahí resultan las estrategias clásicas \citep{carmichael2005parametros}:
 \begin{itemize}
-  \item Primer y segundo principio aplicados a sistemas abiertos.
-  \item Propiedades del agua y del vapor; título y calidad.
-  \item Ciclo Rankine ideal, real, con recalentamiento y regenerativo.
-  \item Eficiencia térmica, trabajo específico y consumo específico de calor.
+  \item \textbf{Bajar la presión del condensador}: reduce $\bar T_{\text{out}}$;
+        está limitada por la temperatura del medio refrigerante y por el
+        aumento de humedad y de volumen de escape.
+  \item \textbf{Elevar la temperatura de sobrecalentamiento}: aumenta
+        $\bar T_{\text{in}}$ y reduce la humedad; está limitada por la
+        resistencia de los aceros a alta temperatura.
+  \item \textbf{Elevar la presión de la caldera}: aumenta la temperatura de
+        evaporación, pero aumenta la humedad de escape si no se combina con
+        recalentamiento.
+  \item \textbf{Recalentamiento}: el vapor parcialmente expandido vuelve a la
+        caldera y se recalienta; reduce la humedad y añade calor a
+        temperatura alta.
+  \item \textbf{Regeneración}: vapor extraído de la turbina precalienta el
+        agua de alimentación, de modo que la caldera recibe agua más caliente
+        y desaparece la parte de menor temperatura del aporte de calor.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Registrar la fuente de las tablas de propiedades del agua.
-  \item Desarrollar CALC-03 a CALC-07.
-  \item Elaborar FIG-03, FIG-04, FIG-05 y FIG-06.
-\end{itemize}
+\section{Ciclo real}
+En el ciclo real existen irreversibilidades en la turbina y las bombas
+(ecuación~\ref{eq:isoentropico}), pérdidas de presión en caldera y tuberías,
+pérdidas de calor y subenfriamiento del condensado. En este expediente se
+modelan explícitamente las irreversibilidades de turbina y bombas; las
+pérdidas de presión se desprecian y se declaran como limitación.
+
+\section{Rendimientos de la central}
+Deben distinguirse tres fronteras:
+\begin{equation}
+  \eta_{\text{global}} =
+  \underbrace{\frac{\dot Q_{\text{in}}}{\dot m_f\,\text{PCI}}}_{\eta_{\text{caldera}}}
+  \cdot
+  \underbrace{\frac{\dot W_n}{\dot Q_{\text{in}}}}_{\eta_{\text{ciclo}}}
+  \cdot
+  \underbrace{\frac{P_{\text{neta}}}{\dot W_n}}_{\eta_{\text{eléctrico y auxiliares}}}.
+\end{equation}
+El \emph{consumo específico de calor} (\emph{heat rate}) es la inversa del
+rendimiento global expresada en \unit{kJ/kWh}: $HR = 3600/\eta_{\text{global}}$.

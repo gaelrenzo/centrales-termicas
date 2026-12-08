@@ -1,32 +1,85 @@
 % =====================================================================
 % Capítulo 06 — Turbinas de vapor
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Turbinas de vapor}
 \label{cap:06}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
-
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
-
-\section{Alcance previsto}
+\section{Principio de funcionamiento}
+La turbina de vapor convierte la entalpía del vapor en trabajo de eje en dos
+pasos: las toberas o álabes fijos expanden el vapor y lo aceleran; los álabes
+móviles desvían el chorro y reciben la fuerza que produce el par. Una
+\emph{etapa} es el conjunto de una corona fija y una móvil. Según dónde se
+produce la expansión:
 \begin{itemize}
-  \item Etapas de acción y reacción; triángulos de velocidad y expansión.
-  \item Turbinas de alta, media y baja presión; disposición y acoplamiento.
-  \item Extracciones, recalentamiento y condensación.
-  \item Materiales, protecciones, vibraciones y mantenimiento.
+  \item \textbf{Etapa de acción (impulso)}: la caída de presión ocurre solo en
+        las toberas; en los álabes móviles la presión es constante.
+  \item \textbf{Etapa de reacción}: la caída de presión se reparte entre
+        álabes fijos y móviles; con grado de reacción \qty{50}{\percent} se
+        reparte por igual.
+\end{itemize}
+Las turbinas de central combinan una primera etapa de acción (etapa de
+regulación, que admite vapor por arcos parciales) con etapas de acción o
+reacción en el resto.
+
+\section{Disposición en cuerpos}
+Debido a la gran variación del volumen específico del vapor ---en el caso de
+estudio pasa de \qty{\Vvsix}{m^3/kg} a la entrada a \qty{\Vvdiez}{m^3/kg} en
+el escape--- la turbina se divide en cuerpos:
+\begin{itemize}
+  \item \textbf{Alta presión (AP, EQ-07)}: recibe el vapor vivo; álabes cortos,
+        carcasa gruesa.
+  \item \textbf{Media presión (MP, EQ-08)}: recibe el vapor recalentado.
+  \item \textbf{Baja presión (BP, EQ-09)}: álabes largos, generalmente de doble
+        flujo; trabaja en vapor húmedo y descarga al condensador.
+\end{itemize}
+En unidades de \qtyrange{30}{100}{MW} es habitual reunir los cuerpos MP y BP
+en una sola carcasa; así se considera en el caso de estudio
+(figura~\ref{fig:pfd}).
+
+\section{Extracciones}
+Las turbinas de centrales regenerativas tienen tomas intermedias por las que
+se extrae vapor hacia los calentadores de agua de alimentación. En el caso de
+estudio hay dos: el escape de AP (\qty{\Vprh}{MPa}), que alimenta el
+calentador cerrado de alta presión, y una extracción del cuerpo MP/BP a
+\qty{\Vpda}{MPa}, que alimenta el desaireador. Las fracciones extraídas por
+kilogramo de vapor vivo son $y_1=\Vyuno$ e $y_2=\Vydos$.
+
+\section{Potencia y consumo de vapor}
+La potencia interna de la turbina es
+\begin{equation}
+  \dot W_t = \dot m\big[(h_6-h_7) + (1-y_1)(h_8-h_9) + (1-y_1-y_2)(h_9-h_{10})\big],
+\end{equation}
+que en el caso de estudio vale \qty{\VWtmec}{MW} para un caudal de vapor vivo
+de \qty{\Vm}{kg/s}. El \emph{consumo específico de vapor} (CALC-09) relaciona
+caudal y potencia; se desarrolla en el capítulo~\ref{cap:12}.
+
+\section{Elementos constructivos y auxiliares}
+\begin{itemize}
+  \item \textbf{Rotor}: forjado o de discos; su diseño evita velocidades
+        críticas cercanas a la de operación (\qty{3600}{rpm} para \qty{60}{Hz}
+        con generador bipolar).
+  \item \textbf{Cojinetes} radiales y de empuje, lubricados por un sistema de
+        aceite con bombas principal, auxiliar y de emergencia.
+  \item \textbf{Sellos de laberinto} y sistema de vapor de sellos, que impiden
+        la fuga de vapor en los extremos de AP y la entrada de aire en BP.
+  \item \textbf{Válvulas de parada y de regulación}: las primeras cierran en
+        menos de un segundo ante un disparo; las segundas regulan el caudal
+        según la orden del regulador de velocidad--carga.
+  \item \textbf{Virador}: gira lentamente el rotor durante el enfriamiento y
+        antes del arranque para evitar deformaciones térmicas.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Desarrollar las fichas EQ-07 a EQ-09.
-  \item Desarrollar CALC-08 y CALC-09.
-  \item Elaborar FIG-08 (turbina con extracciones).
-\end{itemize}
+\section{Pérdidas y rendimiento}
+Las principales pérdidas internas son las de perfil y secundarias en los
+álabes, las fugas por holguras, la humedad en las últimas etapas y la energía
+cinética de salida. Se agrupan en el rendimiento isoentrópico, que en este
+expediente se adopta como \hipotesis{$\eta_t=\Vetat$ en todos los cuerpos}.
+El título en el escape del caso de estudio es $x_{10}=\VxC$, valor aceptable
+gracias al recalentamiento.
+
+\section{Criterios de selección}
+Potencia y condiciones de vapor; número de cuerpos y de flujos de escape;
+número y presión de extracciones; tipo de escape (condensación,
+contrapresión); velocidad y frecuencia de la red; y código de ensayo de
+prestaciones (ASME PTC~6).

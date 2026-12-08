@@ -1,32 +1,83 @@
 % =====================================================================
 % Capítulo 08 — Tratamiento y alimentación de agua
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Tratamiento y alimentación de agua}
 \label{cap:08}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Tren de agua de alimentación}
+El tren de agua de alimentación lleva el condensado desde el pozo caliente
+hasta la caldera, elevando su presión y su temperatura. En el caso de estudio
+(figura~\ref{fig:pfd}) consta de: bomba de condensado (EQ-12), desaireador
+(EQ-13), bomba de alimentación (EQ-11) y calentador cerrado de alta presión
+(EQ-14).
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\subsection{Bomba de condensado}
+Bomba centrífuga vertical de varias etapas que aspira del pozo caliente, en
+condiciones próximas a la saturación; por ello se instala con gran
+sumergencia para disponer de NPSH suficiente. En el caso eleva la presión de
+\qty{\Vpcond}{kPa} a \qty{\Vpda}{MPa}.
 
-\section{Alcance previsto}
+\subsection{Desaireador}
+Calentador de mezcla (abierto) en el que el condensado se pone en contacto
+con vapor de extracción y alcanza la saturación; a esa temperatura la
+solubilidad de los gases es mínima y el oxígeno y el \ccomb\ disueltos se
+evacuan por el venteo. Además actúa como tanque de almacenamiento de agua de
+alimentación y se instala en altura para dar NPSH a la bomba de
+alimentación. En el caso opera a \qty{\Vpda}{MPa} y recibe una fracción
+$y_2=\Vydos$ del vapor vivo.
+
+\subsection{Bomba de alimentación}
+Es la bomba de mayor potencia de la central: eleva la presión hasta la de la
+caldera más las pérdidas del circuito. Suele ser multietapa de cámara
+partida o de barril, accionada por motor eléctrico de velocidad variable o
+por turbina auxiliar. En el caso consume \qty{\Vwba}{kJ} por kilogramo de
+vapor vivo; el conjunto de bombas demanda \qty{\VPbombas}{MW} eléctricos.
+
+\subsection{Calentadores regenerativos}
+Los calentadores cerrados (EQ-14) son intercambiadores de carcasa y tubos: el
+agua circula por los tubos a la presión de la bomba de alimentación y el
+vapor de extracción condensa en la carcasa. Constan de zona de
+desrecalentamiento, de condensación y de subenfriamiento de drenajes. Los
+drenajes se envían en cascada al calentador de menor presión o al
+desaireador. En el caso, el calentador de AP eleva el agua hasta
+\qty{\VTcinco}{\degreeCelsius} con vapor del escape de AP
+(\hipotesis{diferencia terminal de temperatura nula}), y su drenaje se
+descarga al desaireador.
+
+El balance de energía del calentador cerrado y del desaireador determina las
+fracciones extraídas:
+\begin{align}
+  y_1\,(h_7 - h_{11}) &= h_5 - h_4, \\
+  y_2\,h_9 + y_1\,h_{12} + (1-y_1-y_2)\,h_2 &= h_3.
+\end{align}
+
+\section{Calidad del agua}
+El agua de una caldera acuotubular debe cumplir límites estrictos de dureza,
+sílice, oxígeno, pH y conductividad. Las impurezas producen
+\citep{spirax2026agua}:
 \begin{itemize}
-  \item Calidad de agua requerida según presión de operación.
-  \item Pretratamiento, desmineralización y control químico.
-  \item Desaireación y calentamiento regenerativo.
-  \item Bombas de alimentación y de condensado; fenómenos de cavitación.
+  \item \textbf{incrustaciones}: depósitos de sales de calcio, magnesio y
+        sílice que aíslan el tubo y elevan su temperatura de metal hasta la
+        rotura por sobrecalentamiento;
+  \item \textbf{corrosión}: por oxígeno disuelto (picaduras), por pH
+        inadecuado y por ataque cáustico bajo depósitos;
+  \item \textbf{espuma y arrastre}: sólidos que pasan con el vapor y se
+        depositan en el sobrecalentador y en los álabes de la turbina.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Desarrollar las fichas EQ-11 a EQ-14.
-  \item Desarrollar CALC-10 (potencia de bombas).
-  \item Elaborar FIG-09 (circuito de agua y vapor).
-\end{itemize}
+\section{Tratamiento}
+\begin{enumerate}
+  \item \textbf{Tratamiento externo} del agua de reposición: filtración,
+        ósmosis inversa y desmineralización por intercambio iónico.
+  \item \textbf{Desgasificación} térmica en el desaireador, complementada con
+        secuestrantes de oxígeno.
+  \item \textbf{Acondicionamiento químico}: control de pH con aminas o
+        fosfatos según el régimen de química adoptado.
+  \item \textbf{Purgas}: la purga continua del domo controla los sólidos
+        disueltos totales (TDS) midiendo la conductividad; la purga de fondo
+        retira lodos \citep{spirax2026purga}. Con una purga continua del
+        \hipotesis{\qty{\Vpurgafrac}{\percent} del vapor generado}, el caso
+        requiere reponer unos \qty{\Vpurgath}{t/h} de agua desmineralizada,
+        además de las pérdidas por venteos y fugas.
+\end{enumerate}

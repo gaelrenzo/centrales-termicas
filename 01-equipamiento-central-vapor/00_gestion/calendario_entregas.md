@@ -21,6 +21,7 @@
 
 | ID | Actividad | Tipo | Fecha | Hora límite | Estado | Condición |
 |---|---|---|---|---|---|---|
+| ENT-00 | **TRABAJO DESARROLLADO** — Equipamiento de una central a vapor (documento escrito) | Individual | 2026-12-23 | 08:38 a. m. | LISTO | Enunciado vacío en el aula; se entrega el expediente v1.0.0 de `12_entregables/` |
 | ENT-01 | **TRABAJO 2** — Presentación de trabajo de equipamiento de una central a vapor | Individual | 2026-12-23 | 08:44 a. m. | PENDIENTE | Requiere capítulos I–III, V–VI y FIG-01/02/03/07 |
 | ENT-02 | **TRABAJO 3** — Presentación de trabajo grupal de equipamiento de centrales a vapor | Grupal | 2026-12-23 | 09:13 a. m. | PENDIENTE | Integrantes registrados; rúbrica por confirmar; 29 min después de ENT-01 |
 | ENT-03 | **TRABAJO 4** — Presentación final de trabajo grupal (equipamiento de una central a vapor) | Grupal | 2026-12-23 | 05:36 p. m. | PENDIENTE | Integrantes registrados; rúbrica por confirmar |

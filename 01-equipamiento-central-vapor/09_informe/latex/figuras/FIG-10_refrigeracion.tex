@@ -1,0 +1,15 @@
+\begin{tikzpicture}[node distance=0.8cm and 1.6cm]
+  \node[eq] (cond) {Condensador\\EQ-10};
+  \node[eq,right=of cond,minimum height=1.6cm] (torre) {Torre de\\enfriamiento\\EQ-15};
+  \node[eq,below=of cond] (bomba) {Bomba de agua\\de circulación};
+  \node[eq,above=of torre] (evap) {Evaporación +\\arrastre (a la atmósfera)};
+  \node[eq,below=of torre] (rep) {Agua de\\reposición};
+  \node[eq,right=of torre] (purga) {Purga de\\la torre};
+  \draw[agua] (cond.north) -- ++(0,0.4) -| node[pos=0.25,above,font=\scriptsize]{agua caliente ($T+\Delta T$)} (torre.north west);
+  \draw[agua] (torre.south west) |- node[pos=0.75,below,font=\scriptsize]{agua fría} (bomba.east);
+  \draw[agua] (bomba) -- (cond);
+  \draw[gas] (torre) -- (evap);
+  \draw[agua] (rep) -- (torre);
+  \draw[agua] (torre) -- (purga);
+  \draw[vap] ($(cond.west)+(-1.2,0)$) node[left,font=\scriptsize]{vapor de escape} -- (cond.west);
+\end{tikzpicture}

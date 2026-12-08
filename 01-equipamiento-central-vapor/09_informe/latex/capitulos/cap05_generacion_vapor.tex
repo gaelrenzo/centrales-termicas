@@ -1,32 +1,135 @@
 % =====================================================================
 % Capítulo 05 — Equipamiento de generación de vapor
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Equipamiento de generación de vapor}
 \label{cap:05}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Función del generador de vapor}
+El generador de vapor o caldera transfiere al agua de alimentación el calor
+liberado por la combustión, entregando vapor a la presión, temperatura y
+caudal que requiere la turbina. En el caso de estudio recibe agua a
+\qty{\VTcinco}{\degreeCelsius} y \qty{\Vpcal}{MPa}, entrega
+\qty{\Vmth}{t/h} de vapor a \qty{\VTcal}{\degreeCelsius} y recalienta el
+vapor que regresa de la turbina de alta presión. Su potencia térmica útil es
+de \qty{\VQin}{MW} (capítulo~\ref{cap:12}).
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\section{Calderas pirotubulares y acuotubulares}
+En la caldera \textbf{pirotubular} (EQ-02) los gases circulan por el interior
+de tubos sumergidos en agua contenida en una envolvente cilíndrica. Es
+compacta y de construcción sencilla, pero el gran diámetro de la envolvente
+limita la presión y la capacidad; se emplea en servicios industriales y no en
+centrales de generación eléctrica.
 
-\section{Alcance previsto}
+En la caldera \textbf{acuotubular} (EQ-01) el agua y la mezcla agua--vapor
+circulan por el interior de tubos de pequeño diámetro y los gases por el
+exterior. El pequeño diámetro permite presiones altas con espesores
+moderados, y la disposición de los tubos en paredes y haces permite grandes
+superficies de calentamiento; es el tipo usado en centrales
+\citep{spirax2026tubos,babcock2015steam}. La tabla~\ref{tab:piro_acuo}
+resume las diferencias.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Comparación funcional entre calderas pirotubulares y acuotubulares}
+  \label{tab:piro_acuo}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}XX@{}}
+    \toprule
+    \textbf{Aspecto} & \textbf{Pirotubular} & \textbf{Acuotubular} \\
+    \midrule
+    Fluido en los tubos & Gases de combustión & Agua / mezcla agua--vapor \\
+    Presión y capacidad & Bajas a medias & Medias a supercríticas \\
+    Agua almacenada & Grande (más inercia) & Menor (respuesta más rápida) \\
+    Vapor sobrecalentado & Limitado & Habitual, con recalentamiento \\
+    Exigencia de agua & Moderada & Alta (química estricta) \\
+    Aplicación & Industria, calefacción & Centrales, gran industria \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Componentes de la caldera acuotubular}
+La figura~\ref{fig:caldera} muestra un esquema de caldera acuotubular de domo
+con circulación natural; sus componentes son:
 \begin{itemize}
-  \item Calderas acuotubulares y pirotubulares: principio, construcción y aplicación.
-  \item Quemadores, economizadores, sobrecalentadores y recalentadores.
-  \item Transferencia de calor en horno, paredes de agua y bancos convectivos.
-  \item Eficiencia de caldera y pérdidas; criterios de selección y mantenimiento.
+  \item \textbf{Hogar y paredes de agua}: cámara de combustión revestida de
+        tubos membrana por los que asciende la mezcla agua--vapor; reciben el
+        calor principalmente por radiación.
+  \item \textbf{Domo superior}: separa el vapor saturado del agua mediante
+        separadores ciclónicos y secadores; aloja la toma de purga continua y
+        las conexiones de nivel.
+  \item \textbf{Tubos descendentes y ascendentes}: forman el circuito de
+        circulación natural, impulsado por la diferencia de densidad entre el
+        agua de los descendentes y la mezcla de los ascendentes.
+  \item \textbf{Sobrecalentador} (EQ-05): haces de tubos donde el vapor
+        saturado alcanza la temperatura de diseño; suele dividirse en etapas
+        radiantes y convectivas con atemperación intermedia por inyección de
+        agua para controlar la temperatura.
+  \item \textbf{Recalentador} (EQ-06): recalienta el vapor que regresa de la
+        turbina de alta presión.
+  \item \textbf{Economizador} (EQ-04): precalienta el agua de alimentación con
+        los gases de menor temperatura.
+  \item \textbf{Precalentador de aire}: último recuperador antes de la
+        chimenea.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{FIG-07_caldera_acuotubular.pdf}
+  \caption{FIG-07 — Esquema de caldera acuotubular con recorridos de agua,
+  vapor, gases y aire. Fuente: adaptado del trabajo grupal del curso
+  (artículo «Calderos acuotubulares en centrales termoeléctricas»).}
+  \label{fig:caldera}
+\end{figure}
+
+\section{Transferencia de calor}
+En el hogar domina la radiación de la llama y de los gases a muy alta
+temperatura; en los haces posteriores (sobrecalentador convectivo,
+recalentador, economizador) domina la convección forzada de los gases. La
+ordenación de las superficies sigue la temperatura decreciente de los gases y
+busca que el metal de cada superficie quede refrigerado por un fluido
+adecuado: el agua en evaporación tiene el mayor coeficiente de transferencia,
+mientras que el vapor sobrecalentado refrigera peor y por eso los
+sobrecalentadores se fabrican con aceros aleados.
+
+Para el caso de estudio, el calor útil por unidad de masa de vapor vivo se
+reparte entre el calentamiento en la caldera (economizador, evaporador y
+sobrecalentador, $h_6-h_5$) y el recalentamiento ($h_8-h_7$, solo para la
+fracción $1-y_1$ que no se extrae al calentador AP). Ambos se calculan en el
+capítulo~\ref{cap:12}.
+
+\section{Rendimiento de la caldera}
+El rendimiento puede determinarse por dos métodos \citep{spirax2026eficiencia}:
 \begin{itemize}
-  \item Desarrollar las fichas EQ-01 a EQ-06.
-  \item Desarrollar CALC-13 (eficiencia de caldera).
-  \item Elaborar FIG-07 (esquema de caldera acuotubular).
+  \item \textbf{Directo (entrada--salida)}: $\eta_{\text{cal}} = \dot Q_{\text{útil}} / (\dot m_f\,\text{PCI})$.
+        Requiere medir caudales de combustible y de vapor con precisión.
+  \item \textbf{Indirecto (pérdidas)}: $\eta_{\text{cal}} = 1 - \sum L_i$, donde
+        las pérdidas $L_i$ son: gases secos de chimenea, humedad del
+        combustible y del hidrógeno, inquemados, radiación y convección de las
+        paredes, y purgas. Es el método preferido en ensayos porque identifica
+        dónde se pierde la energía; el código de ensayo de referencia es ASME
+        PTC~4.
 \end{itemize}
+Para el caso de estudio se adopta \hipotesis{rendimiento de caldera de
+\qty{\Vetacal}{\percent} sobre PCI}, valor de orden típico para calderas de
+gas con economizador y precalentador de aire; la pérdida agregada resultante
+es de \qty{\VQperdcal}{MW}.
+
+\section{Capacidad de la caldera}
+La capacidad se expresa como caudal de vapor (\unit{t/h}) a las condiciones de
+salida, o como potencia térmica (\unit{MW}). En la práctica industrial también
+se usan la «evaporación equivalente desde y a \qty{100}{\degreeCelsius}» y el
+caballo de caldera (BHP), equivalente aproximadamente a
+\qty{15{,}65}{kg/h} de evaporación o \qty{9{,}81}{kW} \citep{spirax2026capacidad}.
+La caldera del caso tiene una capacidad de \qty{\Vmth}{t/h} y
+\qty{\VQin}{MW} térmicos útiles.
+
+\section{Criterios de selección}
+\begin{enumerate}
+  \item Presión y temperatura del vapor exigidas por el ciclo.
+  \item Caudal de vapor y rango de carga (mínimo técnico).
+  \item Combustible: define hogar, quemadores y superficies (las de carbón y
+        biomasa son mayores por el ensuciamiento por cenizas).
+  \item Circulación natural (domo) o un solo paso, según la presión.
+  \item Código de construcción: en centrales, ASME BPVC Sección~I u
+        equivalente \citep{asme2025bpvc}.
+\end{enumerate}

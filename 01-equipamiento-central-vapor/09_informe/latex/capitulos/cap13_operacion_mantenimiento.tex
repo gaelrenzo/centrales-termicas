@@ -1,32 +1,84 @@
 % =====================================================================
 % Capítulo 13 — Operación, mantenimiento y seguridad
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Operación, mantenimiento y seguridad}
 \label{cap:13}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Operación}
+\subsection{Arranque}
+El arranque se clasifica en frío, tibio o caliente según la temperatura del
+metal de la turbina. La secuencia general es:
+\begin{enumerate}
+  \item Verificación de sistemas auxiliares: agua desmineralizada, aire de
+        instrumentos, aceite de lubricación, virador en servicio.
+  \item Llenado de la caldera y establecimiento del nivel del domo.
+  \item Arranque de ventiladores y purga del hogar con el caudal de aire
+        mínimo exigido por la lógica de seguridad.
+  \item Encendido de quemadores y elevación gradual de presión y temperatura,
+        limitando la velocidad de calentamiento del domo y de los colectores
+        de pared gruesa para evitar tensiones térmicas.
+  \item Establecimiento del vacío en el condensador y del vapor de sellos.
+  \item Rodaje de la turbina por escalones de velocidad, con control de
+        vibraciones, dilataciones y expansión diferencial.
+  \item Sincronización con la red y toma de carga.
+\end{enumerate}
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\subsection{Operación normal y parada}
+En operación normal se vigilan presión y temperatura del vapor, nivel del
+domo, exceso de aire, vacío, conductividad del agua y vibración de la
+turbina. La parada programada reduce la carga gradualmente, desconecta el
+generador, dispara la turbina, apaga los quemadores tras la purga y deja el
+virador en servicio hasta el enfriamiento del rotor.
 
-\section{Alcance previsto}
+\section{Mantenimiento}
+\begin{table}[H]
+  \centering\small
+  \caption{Actividades de mantenimiento por equipo}
+  \label{tab:mantenimiento}
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
+    \toprule
+    \textbf{Equipo} & \textbf{Actividades principales} \\
+    \midrule
+    Caldera & Inspección visual y por ultrasonido de espesores de tubos;
+      limpieza de superficies de gases; prueba de válvulas de seguridad;
+      control de depósitos internos; inspección de quemadores y refractarios \\
+    Turbina & Análisis de vibraciones y de aceite; inspección boroscópica;
+      revisión general periódica (álabes, sellos, cojinetes, válvulas) \\
+    Condensador & Limpieza de tubos; ensayos de corrientes inducidas;
+      detección de entradas de aire y de fugas de agua de refrigeración \\
+    Bombas & Vibración, temperatura de cojinetes, sellos mecánicos, alineamiento \\
+    Generador & Resistencia de aislamiento e índice de polarización;
+      descargas parciales; inspección de escobillas o excitatriz \\
+    Transformador & Análisis de gases disueltos en aceite; termografía;
+      pruebas de relación y aislamiento \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Se recomienda una estrategia mixta: mantenimiento preventivo según horas o
+arranques, predictivo basado en tendencias (vibración, termografía, análisis
+de aceite y de agua) y correctivo planificado en las paradas.
+
+\section{Seguridad}
+\subsection{Riesgos principales}
 \begin{itemize}
-  \item Operación normal, arranque, parada y régimen transitorio.
-  \item Mantenimiento preventivo, predictivo y correctivo.
-  \item Riesgos de la planta y medidas de seguridad.
-  \item Requisitos normativos de seguridad y protección contra incendios.
+  \item \textbf{Recipientes y tuberías a presión}: rotura de tubos por
+        sobrecalentamiento o corrosión; fuga de vapor a alta temperatura.
+  \item \textbf{Explosión en el hogar}: acumulación de combustible sin quemar;
+        se previene con la purga previa al encendido y la supervisión de llama.
+  \item \textbf{Gas natural}: fugas e incendio; detección de gas, ventilación y
+        válvulas de doble bloqueo.
+  \item \textbf{Riesgos eléctricos}: arco eléctrico y contacto en celdas y
+        subestación.
+  \item \textbf{Rotación, ruido y superficies calientes} en turbina, bombas y
+        ventiladores.
 \end{itemize}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Registrar las normas de seguridad aplicables.
-  \item Elaborar planes de mantenimiento por equipo.
-  \item Vincular los riesgos con las fichas de equipo.
-\end{itemize}
+\subsection{Marco normativo}
+El diseño y la construcción de las calderas de potencia se rigen por códigos
+como ASME BPVC Sección~I \citep{asme2025bpvc}. En el Perú, la gestión de la
+seguridad y salud de los trabajadores se enmarca en la Ley N.\textsuperscript{o}
+29783 \citep{congreso2011ley29783}, que exige, entre otros aspectos, la
+identificación de peligros y la evaluación de riesgos. Este expediente cita
+estas normas como marco y no constituye una evaluación de cumplimiento.

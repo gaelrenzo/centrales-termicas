@@ -1,32 +1,73 @@
 % =====================================================================
 % Capítulo 07 — Condensación y sistemas de refrigeración
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Condensación y sistemas de refrigeración}
 \label{cap:07}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Función del condensador}
+El condensador (EQ-10) cumple tres funciones: condensa el vapor de escape para
+reutilizarlo como agua de alimentación de alta pureza; crea el vacío que fija
+la presión de escape de la turbina y, con ello, el salto entálpico disponible;
+y desgasifica el condensado, extrayendo aire e incondensables.
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+En el caso de estudio la presión de condensación es de \qty{\Vpcond}{kPa},
+correspondiente a una temperatura de saturación de
+\qty{\VTsatcond}{\degreeCelsius}. El condensador recibe
+\qty{\Vmvapcond}{kg/s} de vapor (la fracción $1-y_1-y_2$ que no se extrae) y
+debe evacuar \qty{\VQcond}{MW}, es decir, el \qty{\Vrechazopct}{\percent} de
+la energía del combustible: es la mayor pérdida de la central.
 
-\section{Alcance previsto}
+\section{Condensador de superficie}
+Es un intercambiador de carcasa y tubos: el agua de refrigeración circula por
+los tubos (uno o dos pasos) y el vapor condensa sobre su superficie exterior.
+Sus elementos son la carcasa con cuello de unión a la turbina, las placas
+tubulares, los tubos (latón, cuproníquel, acero inoxidable o titanio según
+el agua), las cajas de agua, el pozo caliente que recoge el condensado y la
+sección de enfriamiento de aire. El equipo de extracción de aire
+(eyectores de vapor o bombas de vacío de anillo líquido) mantiene el vacío
+retirando los incondensables que entran por las juntas.
+
+El rendimiento del condensador depende del ensuciamiento de los tubos, de la
+temperatura y caudal del agua de refrigeración y de la estanqueidad al aire:
+una entrada de aire reduce el coeficiente de transferencia y eleva la presión
+de escape. El código de ensayo de referencia es ASME PTC~12.2.
+
+\section{Balance del condensador}
+\begin{equation}
+  \dot Q_{\text{cond}} = \dot m\,(1-y_1-y_2)\,(h_{10}-h_1)
+   = \dot m_{\text{cw}}\,c_p\,\Delta T_{\text{cw}}.
+\end{equation}
+Con \hipotesis{$\Delta T_{\text{cw}} = \qty{\VdTcw}{K}$}, el caudal de agua de
+refrigeración resulta \qty{\Vmcw}{kg/s}, unos \qty{\Vmcwth}{m^3/h}
+(capítulo~\ref{cap:12}, CALC-11 y CALC-12).
+
+\section{Sistemas de refrigeración}
 \begin{itemize}
-  \item Condensador de superficie: principio, vacío y transferencia de calor.
-  \item Torres de enfriamiento húmedas y secas; balances de agua y aire.
-  \item Influencia de la temperatura de condensación en la eficiencia del ciclo.
-  \item Criterios de selección según disponibilidad de agua y clima.
+  \item \textbf{Circuito abierto}: el agua se toma de mar, río o lago y se
+        devuelve más caliente. Requiere caudales del orden calculado
+        arriba de forma continua y control de la descarga térmica.
+  \item \textbf{Circuito cerrado con torre húmeda} (EQ-15): el agua caliente
+        se pulveriza en la torre y se enfría por evaporación parcial en
+        contacto con el aire. Se repone el agua evaporada, la arrastrada y la
+        purgada para limitar la concentración de sales.
+  \item \textbf{Condensación seca}: el vapor condensa en un aerocondensador de
+        tubos aleteados enfriado por ventiladores; no consume agua de
+        refrigeración, pero la presión de condensación es mayor.
 \end{itemize}
+Para el caso se adopta \hipotesis{circuito cerrado con torre húmeda}
+(figura~\ref{fig:refrigeracion}), compromiso entre rendimiento y consumo de
+agua para un emplazamiento costero con disponibilidad limitada de agua
+dulce. La evaporación de la torre puede acotarse superiormente suponiendo que
+todo el calor se evacua como calor latente
+($h_{fg}\approx\qty{\Vhfgamb}{kJ/kg}$ a \qty{30}{\degreeCelsius}): unos
+\qty{\Vevapth}{t/h}. El valor real es algo menor porque parte del calor se
+cede como calor sensible al aire.
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Desarrollar las fichas EQ-10 y EQ-15.
-  \item Desarrollar CALC-11 y CALC-12.
-  \item Elaborar FIG-10 (circuito de refrigeración).
-\end{itemize}
+\begin{figure}[H]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\input{figuras/FIG-10_refrigeracion.tex}}
+  \caption{FIG-10 — Circuito de refrigeración cerrado con torre húmeda.
+  Fuente: elaboración propia.}
+  \label{fig:refrigeracion}
+\end{figure}

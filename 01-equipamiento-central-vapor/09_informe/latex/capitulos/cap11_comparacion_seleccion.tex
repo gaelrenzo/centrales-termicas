@@ -1,32 +1,118 @@
 % =====================================================================
 % Capítulo 11 — Comparación técnica y selección de tecnologías
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Comparación técnica y selección de tecnologías}
 \label{cap:11}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+Este capítulo cierra las decisiones que el plan del trabajo mantenía abiertas:
+combustible, potencia, nivel de presión y recalentamiento, tipo de
+condensación y configuración de la turbina.
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
+\section{Comparación cuantitativa de combustibles}
+Para comparar en igualdad de condiciones se aplica el mismo ciclo
+termodinámico (capítulo~\ref{cap:12}) y la misma potencia neta de
+\qty{\VPneta}{MW} a los cuatro combustibles, variando solo su PCI, su factor de
+emisión y el rendimiento de caldera esperable para cada tecnología
+(\hipotesis{90, 87, 88 y \qty{80}{\percent}}, respectivamente). Los resultados
+se muestran en la tabla~\ref{tab:comb_resultados} y en la
+figura~\ref{fig:combustibles}.
 
-\section{Alcance previsto}
-\begin{itemize}
-  \item Criterios y pesos de la matriz de decisión, justificados antes de calificar.
-  \item Comparación de combustibles y configuraciones de ciclo.
-  \item Análisis de sensibilidad frente al cambio de pesos y de precios.
-  \item Selección justificada y declaración de supuestos.
-\end{itemize}
+\begin{table}[H]
+  \centering\small
+  \caption{Comparación de combustibles para la central de \qty{\VPneta}{MW} netos}
+  \label{tab:comb_resultados}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{Combustible} & \textbf{PCI} & $\boldsymbol{\eta_{\text{cal}}}$ &
+    $\boldsymbol{\dot Q_{\text{comb}}}$ & $\boldsymbol{\dot m_f}$ &
+    $\boldsymbol{\eta_{\text{global}}}$ & \textbf{\ccomb} \\
+     & [\unit{MJ/kg}] & [\unit{\percent}] & [\unit{MW}] & [\unit{t/h}] &
+     [\unit{\percent}] & [\unit{kg/MWh}] \\
+    \midrule
+    \filas{datos/tabla_combustibles.tex}
+    \bottomrule
+    \multicolumn{7}{@{}p{0.95\textwidth}@{}}{\footnotesize \textsuperscript{a}
+    Biogénico; se contabiliza aparte si la biomasa es de origen sostenible.}
+  \end{tabular}
+\end{table}
 
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Cerrar la matriz multicriterio con datos verificados.
-  \item Fijar la potencia y la configuración del caso de estudio.
-  \item Registrar la decisión y sus limitaciones en el seguimiento.
-\end{itemize}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{FIG-15_combustibles.pdf}
+  \caption{FIG-15 — Consumo de combustible y emisión específica de \ccomb\
+  para \qty{\VPneta}{MW} netos. Barra rayada: emisión biogénica.
+  Fuente: elaboración propia.}
+  \label{fig:combustibles}
+\end{figure}
+
+\section{Matriz multicriterio}
+La tabla~\ref{tab:matriz} pondera criterios técnicos, económicos y
+ambientales con puntajes de 1 (desfavorable) a 5 (favorable). Los pesos y
+puntajes son \textbf{juicio técnico del autor}, sustentado en los capítulos
+\ref{cap:04} y~\ref{cap:05} y en los resultados anteriores; se presentan de
+forma explícita para que puedan revisarse.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Matriz multicriterio de selección de combustible}
+  \label{tab:matriz}
+  \begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+    \toprule
+    \textbf{Criterio} & \textbf{Peso} & \textbf{Carbón} & \textbf{Gas nat.} & \textbf{Biomasa} & \textbf{Líquidos} \\
+    \midrule
+    Rendimiento global alcanzable & 0,15 & 4 & 5 & 2 & 4 \\
+    Emisiones de \ccomb\ y contaminantes locales & 0,20 & 1 & 4 & 4 & 2 \\
+    Complejidad de equipos (manejo, cenizas, gases) & 0,15 & 1 & 5 & 2 & 3 \\
+    Flexibilidad de carga y arranque & 0,10 & 2 & 5 & 2 & 4 \\
+    Disponibilidad del suministro (contexto peruano) & 0,15 & 2 & 5 & 3 & 3 \\
+    Costo de combustible por energía útil & 0,15 & 3 & 4 & 3 & 1 \\
+    Inversión en sistema de combustión & 0,10 & 2 & 5 & 2 & 4 \\
+    \midrule
+    \textbf{Puntaje ponderado} & 1,00 & \textbf{2,10} & \textbf{4,65} & \textbf{2,70} & \textbf{2,85} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+El gas natural obtiene el mayor puntaje: menor emisión fósil por MWh, sin
+manejo de cenizas ni desulfuración, mayor flexibilidad y equipos más
+sencillos. La biomasa sería la alternativa preferente en un contexto
+agroindustrial con residuos propios; el carbón queda penalizado por
+emisiones y complejidad; los líquidos, por costo.
+
+\begin{cajanota}[title={Observación de ingeniería}]
+Con gas natural disponible, la solución de mayor rendimiento en la práctica
+es el ciclo combinado. La elección de una central a vapor convencional
+responde al objeto académico de este trabajo ---el equipamiento del ciclo
+de vapor--- y se declara como tal; el ciclo de vapor aquí estudiado es,
+además, conceptualmente el mismo que el de la parte de vapor de un ciclo
+combinado.
+\end{cajanota}
+
+\section{Decisiones adoptadas}
+\begin{table}[H]
+  \centering\small
+  \caption{Cierre de decisiones abiertas del plan}
+  \label{tab:decisiones}
+  \begin{tabularx}{\textwidth}{@{}p{3.6cm}p{3.5cm}X@{}}
+    \toprule
+    \textbf{Decisión} & \textbf{Adoptado} & \textbf{Justificación} \\
+    \midrule
+    Combustible & Gas natural & Matriz multicriterio (tabla~\ref{tab:matriz}) \\
+    Potencia & \qty{\VPneta}{MW} netos & Tamaño en el que el recalentamiento y
+      la regeneración son habituales y la turbina MP/BP en una carcasa es
+      viable; escala manejable para un estudio académico \\
+    Presión / temperatura & \qty{\Vpcal}{MPa} / \qty{\VTcal}{\degreeCelsius} &
+      Subcrítica con domo; aceros ferríticos convencionales \\
+    Recalentamiento & Uno, a \qty{\Vprh}{MPa} / \qty{\VTrh}{\degreeCelsius} &
+      Reduce humedad de escape de $1-\VxR$ a $1-\VxC$ y eleva el rendimiento
+      (sección~\ref{sec:comparacion_ciclos}) \\
+    Regeneración & Calentador cerrado AP + desaireador & Mejora de rendimiento
+      con el mínimo de equipos; el desaireador es imprescindible \\
+    Condensación & Húmeda, torre de enfriamiento & Compromiso entre vacío y
+      consumo de agua (capítulo~\ref{cap:07}) \\
+    Turbina & AP + MP/BP, condensación & Coherente con un recalentamiento y
+      dos extracciones \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

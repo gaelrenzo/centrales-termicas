@@ -1,0 +1,27 @@
+\begin{tikzpicture}[node distance=0.9cm and 1.0cm]
+  \node[eq] (comb) {Sistema de\\combustible};
+  \node[eq,right=of comb] (cal) {Generador de vapor\\(caldera)};
+  \node[eq,right=of cal] (tur) {Turbina\\de vapor};
+  \node[eq,right=of tur] (gen) {Generador\\síncrono};
+  \node[eq,below=of gen] (tr) {Transformador\\elevador};
+  \node[eq,below=of tr] (red) {Red\\(SEIN)};
+  \node[eq,below=of tur] (cond) {Condensador};
+  \node[eq,below=of cond] (torre) {Torre de\\enfriamiento};
+  \node[eq,below=of cal] (agua) {Agua de alimentación\\(bombas, calentadores,\\desaireador)};
+  \node[eq,below=of comb] (aire) {Aire de combustión\\(ventiladores)};
+  \node[eq,below=of aire] (chim) {Gases a chimenea};
+  \draw[gas] (comb) -- (cal);
+  \draw[gas] (aire) -- (cal);
+  \draw[gas] (cal.south west) to[out=-120,in=60] (chim.north east);
+  \draw[vap] (cal) -- node[above,font=\scriptsize]{vapor} (tur);
+  \draw[ele] (tur) -- node[above,font=\scriptsize]{eje} (gen);
+  \draw[ele] (gen) -- (tr);
+  \draw[ele] (tr) -- (red);
+  \draw[vap] (tur) -- (cond);
+  \draw[agua] (cond) -- (agua);
+  \draw[agua] (agua) -- (cal);
+  \draw[agua,<->] (cond) -- node[right,font=\scriptsize]{agua de refrigeración} (torre);
+  \node[draw,font=\scriptsize,align=left,anchor=north west] at ($(chim.south west)+(0,-0.3)$)
+   {\tikz\draw[vap](0,0)--(0.6,0); vapor \quad \tikz\draw[agua](0,0)--(0.6,0); agua \quad
+    \tikz\draw[gas](0,0)--(0.6,0); aire / gases / combustible \quad \tikz\draw[ele](0,0)--(0.6,0); energía mecánica / eléctrica};
+\end{tikzpicture}

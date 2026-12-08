@@ -1,32 +1,53 @@
 % =====================================================================
 % Capítulo 15 — Conclusiones y recomendaciones
-% Estado: PENDIENTE
-% Última actualización: 2026-11-24
+% Estado: EN REVISIÓN · Última actualización: 2026-12-08
 % =====================================================================
 \chapter{Conclusiones y recomendaciones}
 \label{cap:15}
 
-\begin{cajaestado}
-\textbf{Estado:} \texttt{PENDIENTE} \quad$|$\quad
-\textbf{Última actualización:} 2026-11-24
+\section{Conclusiones}
+\begin{enumerate}
+  \item Una central a vapor integra cuatro circuitos ---agua--vapor,
+        aire--gases, refrigeración y eléctrico--- cuyos equipos principales
+        son la caldera, la turbina, el condensador, el tren de agua de
+        alimentación, el generador síncrono y el transformador; los sistemas
+        auxiliares y de control son indispensables para su operación segura.
+  \item El rendimiento del ciclo depende de la temperatura media de aporte y
+        de cesión de calor. En el caso de estudio, las irreversibilidades de
+        turbina y bombas reducen el rendimiento ideal de
+        \qty{\VetaI}{\percent} a \qty{\VetaR}{\percent}; el recalentamiento y
+        la regeneración lo elevan a \qty{\VetaC}{\percent} y llevan el título
+        de escape de \VxR\ a \VxC.
+  \item La matriz multicriterio selecciona el gas natural para el caso, por
+        su menor emisión de \ccomb\ por MWh, la sencillez del sistema de
+        combustión y su flexibilidad; la biomasa es la alternativa en un
+        contexto agroindustrial.
+  \item Para \qty{\VPneta}{MW} netos la central requiere \qty{\Vmth}{t/h} de
+        vapor vivo, \qty{\Vmfth}{t/h} de gas natural y
+        \qty{\Vmcw}{kg/s} de agua de refrigeración; su rendimiento global es
+        de \qty{\Vetaglobal}{\percent}, con un consumo específico de calor de
+        \qty{\Vheatrate}{kJ/kWh}.
+  \item El condensador evacua \qty{\VQcond}{MW}, la mayor pérdida de energía
+        de la central; esto explica el interés de la cogeneración y de los
+        ciclos combinados.
+  \item La caldera acuotubular es el generador de vapor adecuado para las
+        condiciones del caso; su operación segura depende de la circulación,
+        el control de nivel, la combustión y la química del agua.
+\end{enumerate}
 
-Esqueleto de planificación. Este capítulo aún no contiene desarrollo técnico ni
-fuentes citadas. Se redactará en la fase correspondiente de
-\texttt{PLAN\_MAESTRO.md} y solo pasará a \texttt{APROBADO} tras completar
-la lista de verificación de \texttt{CONTROL\_CALIDAD.md}.
-\end{cajaestado}
-
-\section{Alcance previsto}
-\begin{itemize}
-  \item Conclusiones derivadas de la comparación y de los cálculos.
-  \item Recomendaciones de configuración y equipamiento.
-  \item Limitaciones del estudio y validez de los supuestos.
-  \item Líneas de trabajo futuro.
-\end{itemize}
-
-\section{Requerimientos de evidencia}
-\begin{itemize}
-  \item Redactar solo cuando los capítulos I a XIV estén aprobados.
-  \item Verificar que cada conclusión tenga respaldo en el texto.
-  \item Evitar conclusiones no sustentadas por los cálculos.
-\end{itemize}
+\section{Recomendaciones}
+\begin{enumerate}
+  \item Reemplazar los valores por defecto del combustible por un análisis
+        cromatográfico del gas de suministro y cotejar los factores del IPCC
+        con la fuente original.
+  \item Incorporar pérdidas de presión en caldera, recalentador y tuberías, y
+        una diferencia terminal realista en el calentador AP, para refinar el
+        rendimiento.
+  \item Evaluar más calentadores regenerativos y un análisis económico para
+        fijar su número óptimo.
+  \item Definir un emplazamiento concreto para precisar la temperatura del
+        agua de refrigeración, la presión de condensación y el consumo de
+        agua.
+  \item Comparar la solución con un ciclo combinado de igual potencia como
+        siguiente etapa del estudio.
+\end{enumerate}
