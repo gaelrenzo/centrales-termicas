@@ -28,7 +28,7 @@ reutilizar los recursos comunes del repositorio.
 |---|---|---|
 | `01-equipamiento-central-vapor/` | Equipamiento de una central a vapor | EN DESARROLLO — 4 entregas hasta el 24/12/2026 |
 | `02-articulo-balance-termico-central-real/` | Artículo grupal: balance térmico de la C.T. Igarapé (entrega 9 dic. 20:00) | LISTO |
-| `03-articulo-equipamiento-central-vapor/` | Artículo grupal: equipamiento de central a vapor (entrega 9 dic. 21:00) | EN CURSO |
+| `03-articulo-equipamiento-central-vapor/` | Artículo grupal: equipamiento de central a vapor (entrega 9 dic. 21:00) | LISTO |
 | `04-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
 | `05-trabajo-pendiente/` | Pendiente de definición | PENDIENTE |
 | `06-articulo-cientifico-dos-columnas/` | Artículo científico a dos columnas (trabajo grupal) | PENDIENTE — carpeta vacía |

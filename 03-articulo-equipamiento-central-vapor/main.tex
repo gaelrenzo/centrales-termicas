@@ -1,0 +1,222 @@
+\documentclass[conference,a4paper,11pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\spanishplainpercent
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,calc}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\graphicspath{{figuras/}}
+\tikzset{
+  eq/.style={draw,thick,rounded corners=2pt,minimum width=2.3cm,minimum height=0.9cm,align=center,font=\footnotesize,fill=white},
+  vap/.style={-{Stealth[length=2.2mm]},very thick},
+  agua/.style={-{Stealth[length=2.2mm]},thick,dashed},
+  gas/.style={-{Stealth[length=2.2mm]},thick,dotted},
+  ele/.style={-{Stealth[length=2.2mm]},thick,double},
+  est/.style={circle,draw,fill=white,inner sep=1pt,font=\scriptsize\bfseries},
+}
+\input{datos/valores.tex}
+\input{datos/valores_equipos.tex}
+\newcommand{\ccomb}{\ensuremath{\mathrm{CO_2}}}
+\makeatletter\newcommand{\filas}[1]{\@@input #1 }\makeatother
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\hypersetup{pdftitle={Equipamiento de una central termoeléctrica a vapor de 50 MW},
+ pdfauthor={Aquiles Taylor Ramos Yapo; Renzo Gabriel Mamani Galindo; Dilmar Humberto Siguayro Coila; Steven Alex Mayta Lampa}}
+
+\begin{document}
+\title{Equipamiento de una central termoeléctrica a vapor de 50~MW: función, selección y dimensionamiento térmico de sus equipos principales}
+\author{\IEEEauthorblockN{Aquiles Taylor Ramos Yapo, Renzo Gabriel Mamani Galindo,\\
+Dilmar Humberto Siguayro Coila y Steven Alex Mayta Lampa}
+\IEEEauthorblockA{Escuela Profesional de Ingeniería Mecánica Eléctrica\\
+Universidad Nacional del Altiplano, Puno, Perú}}
+\maketitle
+
+\begin{abstract}
+Una central termoeléctrica a vapor es un conjunto de equipos acoplados: generador de vapor, turbina, condensador, sistema de agua de alimentación, generador eléctrico y auxiliares. Cada uno se selecciona y dimensiona según los estados del ciclo que le toca servir. Este artículo describe la función, las alternativas y los criterios de selección de esos equipos, y los cuantifica en un caso de estudio: una central de \VPneta~MW netos con ciclo Rankine de recalentamiento y regeneración (\Vpcal~MPa y \VTcal~$^\circ$C, recalentamiento a \Vprh~MPa, condensador a \Vpcond~kPa), con caldera acuotubular a gas natural y refrigeración por torre húmeda. Los estados se calcularon con IAPWS-IF97 mediante CoolProp, y los balances de masa y energía asignaron a cada equipo su carga térmica o potencia. El ciclo alcanza \Vetaciclo\,\% de eficiencia y la central \Vetaglobal\,\% sobre el poder calorífico inferior, con \Vm~kg/s de vapor y \Vmf~kg/s de gas. La caldera transfiere \VQin~MW: \Eevappct\,\% en el evaporador y \Eshrhpct\,\% en sobrecalentador y recalentador. El condensador rechaza \VQcond~MW, que exigen \Vmcwth~t/h de agua de refrigeración. Las bombas consumen apenas \VPbombas~MW. La comparación de combustibles y la sensibilidad a la temperatura de vapor y al vacío del condensador muestran qué equipos condicionan la eficiencia. Se concluye que el dimensionamiento del equipamiento se deriva directamente del balance térmico, y que caldera y condensador determinan el tamaño y el costo de la instalación.
+\end{abstract}
+\begin{IEEEkeywords}
+central termoeléctrica a vapor, caldera acuotubular, turbina de vapor, condensador, ciclo Rankine, selección de equipos.
+\end{IEEEkeywords}
+
+\section{Introducción}
+La central a vapor convierte la energía química de un combustible en electricidad mediante el ciclo Rankine. Su desempeño no depende de un solo componente, sino del acoplamiento entre los equipos que ejecutan cada proceso del ciclo: la caldera aporta calor a presión casi constante, la turbina expande el vapor, el condensador rechaza calor al ambiente y las bombas cierran el circuito \cite{cengel,elwakil}. Alrededor de este núcleo se organizan el sistema de combustible y aire, el tratamiento de agua, la refrigeración, la generación eléctrica y el control.
+
+En la formación del ingeniero mecánico electricista, conocer este equipamiento es la base para operar, mantener o especificar una central. Sin embargo, las descripciones habituales tratan los equipos de forma aislada y sin cifras que relacionen su tamaño con el ciclo. El objetivo de este trabajo es describir la función, la clasificación y los criterios de selección de los equipos principales de una central a vapor, y dimensionarlos térmicamente en un caso de estudio reproducible de 50~MW. Así se conecta cada equipo con el balance de masa y energía que lo justifica.
+
+\section{Metodología}
+\subsection{Caso de estudio}
+Se adopta una central de condensación de \VPneta~MW netos a gas natural, de escala comparable a las unidades térmicas del sistema peruano. El ciclo tiene recalentamiento y dos calentadores: uno cerrado de alta presión, alimentado por el escape de la turbina de AP, y un desaireador abierto alimentado por una extracción de la turbina de media/baja presión (Fig.~\ref{fig:pfd}). Las hipótesis figuran en la Tabla~\ref{tab:hip}. Son valores de diseño representativos y no corresponden a una instalación concreta.
+
+\begin{figure*}[t]
+\centering
+\resizebox{.82\textwidth}{!}{\input{figuras/FIG-02_pfd_caso.tex}}
+\caption{Diagrama de proceso del caso de estudio con la codificación de equipos y la numeración de estados. Línea continua: vapor; discontinua: agua.}
+\label{fig:pfd}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Datos de diseño del caso de estudio}
+\label{tab:hip}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Parámetro & Valor\\
+\midrule
+Potencia neta en bornes de salida & \VPneta~MW\\
+Vapor vivo (salida SH) & \Vpcal~MPa / \VTcal~$^\circ$C\\
+Recalentamiento & \Vprh~MPa / \VTrh~$^\circ$C\\
+Desaireador & \Vpda~MPa\\
+Condensador & \Vpcond~kPa (\VTsatcond~$^\circ$C)\\
+Rend.\ isentrópico de turbina / bombas & \Vetat\ / \Vetab\\
+Rend.\ de caldera (PCI, gas natural) & \Vetacal\,\%\\
+Rend.\ del generador / motores & \Vetagen\ / \Vetamot\\
+Auxiliares / rend.\ del transformador & \Vauxfrac\,\% / \Vetatrafo\\
+Salto térmico del agua de refrigeración & \VdTcw~K\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelo termodinámico}
+Las propiedades del agua se calcularon con IAPWS-IF97 \cite{iapws} mediante CoolProp \Vcoolprop\ \cite{coolprop_paper}. Los estados de salida de turbinas y bombas se obtienen con el rendimiento isentrópico:
+\begin{equation}
+h_{s}=h_e-\eta_t\,(h_e-h_{s,s}),\qquad h_{s}=h_e+\frac{h_{s,s}-h_e}{\eta_b}.\label{eq:iso}
+\end{equation}
+Los balances de los calentadores dan las fracciones de extracción $y_1$ (calentador de AP) e $y_2$ (desaireador). El caudal de vapor $\dot m$ se despeja de la potencia neta, descontando las pérdidas del generador, los motores de las bombas, los auxiliares y el transformador:
+\begin{equation}
+P_{\rm neta}=\dot m\Big[w_t\,\eta_{\rm gen}(1-f_{\rm aux})-\frac{w_b}{\eta_{\rm mot}}\Big]\eta_{\rm trafo}.\label{eq:m}
+\end{equation}
+Por último, la carga de cada equipo resulta de aplicar $\dot Q-\dot W=\sum\dot m h_s-\sum\dot m h_e$ a su volumen de control. El guion de cálculo se publica con el trabajo, y todas las cifras del texto se generan automáticamente desde él.
+
+\subsection{Criterios de selección}
+Para cada equipo se revisaron su función en el ciclo, los tipos disponibles y las variables que fijan su selección: presión, temperatura, caudal, combustible, disponibilidad de agua y costo. Se tomaron como referencias técnicas \cite{babcock,elwakil,darrow,spirax_tubos}.
+
+\section{Equipamiento de la central}
+\subsection{Generador de vapor (EQ-01)}
+Para presiones de 12,5~MPa y caudales de cientos de toneladas por hora se emplea una caldera \emph{acuotubular} (Fig.~\ref{fig:caldera}): el agua circula por tubos y los gases calientes los rodean. Así se obtienen paredes delgadas a alta presión y grandes superficies de intercambio \cite{babcock,spirax_tubos}. La caldera pirotubular, con los gases dentro de los tubos, queda limitada a presiones y capacidades moderadas.
+
+Sus superficies están dispuestas en serie con el agua y en contracorriente con los gases. El \emph{economizador} precalienta el agua de alimentación con los gases de cola. Las \emph{paredes de agua} del hogar evaporan el agua, principalmente por radiación de la llama, y el \emph{domo} separa la mezcla agua--vapor y mantiene la circulación natural. El \emph{sobrecalentador} lleva el vapor saturado a \VTcal~$^\circ$C y el \emph{recalentador} recalienta el escape de la turbina de AP. Un \emph{atemperador} por inyección de agua controla la temperatura final. Completan el conjunto los quemadores de gas con su tren de válvulas, los ventiladores de tiro forzado e inducido, el calentador regenerativo de aire y la chimenea. Por encima de 22,064~MPa, la presión crítica del agua, ya no existe domo y la caldera es de paso único (supercrítica).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.92\columnwidth]{FIG-07_caldera_acuotubular.pdf}
+\caption{Esquema de una caldera acuotubular con domo, hogar de paredes de agua y superficies convectivas.}
+\label{fig:caldera}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Hoja de datos térmica de los equipos principales (caso de \VPneta~MW netos, $\dot m=\Vm$~kg/s)}
+\label{tab:equipos}
+\centering\footnotesize
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+Código & Equipo & Balance aplicado & MW & Observación\\
+\midrule
+\filas{datos/tabla_equipos.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Turbina de vapor (EQ-02/03)}
+La turbina transforma la entalpía del vapor en trabajo de eje en etapas de toberas y álabes. En las etapas de \emph{acción} la caída de presión ocurre en las toberas fijas; en las de \emph{reacción} se reparte entre las partes fija y móvil. En este rango de potencia, las turbinas de condensación suelen tener un cuerpo de AP y otro de media/baja presión en un mismo eje, girando a 3600~rpm para 60~Hz \cite{darrow}. Los equipos asociados son las válvulas de parada y de control, los sellos de laberinto con su condensador de vapor de sellos, el sistema de aceite de lubricación y regulación, el virador y el gobernador de velocidad. Las extracciones no controladas alimentan los calentadores. La humedad de escape debe mantenerse cerca del 10\,\% o menos para limitar la erosión de los álabes finales; el recalentamiento sirve precisamente para eso.
+
+\subsection{Condensador y refrigeración (EQ-10)}
+El condensador de superficie, de carcasa y tubos, condensa el vapor de escape a \Vpcond~kPa. Ese vacío fija la temperatura de rechazo y, con ella, la eficiencia del ciclo. Lo acompañan los eyectores o bombas de vacío, que extraen los gases no condensables, y el pozo caliente. La refrigeración puede ser de ciclo abierto (río, lago o mar), de torre húmeda con recirculación o de condensador enfriado por aire. Este último no consume agua, pero opera a mayor presión de condensación. En el caso se adopta una torre húmeda, opción habitual cuando el agua es limitada.
+
+\subsection{Agua de alimentación y tratamiento (EQ-11 a EQ-14)}
+La bomba de condensado (EQ-12) eleva el condensado hasta el desaireador. Este equipo (EQ-13) es un calentador abierto que elimina el oxígeno y el \ccomb\ disueltos por calentamiento hasta la saturación y sirve además de tanque de reserva. Luego, la bomba de alimentación (EQ-11), multietapa y normalmente duplicada al 100\,\%, impulsa el agua a la presión de la caldera a través del calentador cerrado de AP (EQ-14). El agua de reposición se trata por filtración, ablandamiento o desmineralización (ósmosis inversa e intercambio iónico). El acondicionamiento químico interno y las purgas controlan los sólidos disueltos para evitar incrustaciones, corrosión y arrastre \cite{spirax_agua}.
+
+\subsection{Generación eléctrica y auxiliares (EQ-16)}
+El turbogenerador síncrono de dos polos, refrigerado por aire o hidrógeno, entrega la energía a un transformador elevador y de ahí a la subestación. Cuenta con un sistema de excitación y un regulador de tensión. Los servicios auxiliares incluyen el transformador de auxiliares, los motores de bombas y ventiladores, el aire comprimido, el sistema contra incendios y la estación de regulación y medición de gas.
+
+\subsection{Instrumentación y control}
+Un sistema de control distribuido coordina los lazos principales. El nivel del domo se regula con un control de tres elementos (nivel, caudal de vapor y caudal de agua) \cite{spirax_control}. El control de combustión ajusta la relación aire--combustible según la presión de vapor y el oxígeno en gases. La temperatura del vapor se regula con los atemperadores, y la velocidad y la potencia, con el gobernador de la turbina. Las protecciones independientes (disparo por bajo nivel, detector de llama, válvulas de seguridad y disparo de turbina) se rigen por los códigos aplicables, como ASME BPVC Sección~I \cite{asme}.
+
+\section{Resultados}
+\subsection{Estados y balance del ciclo}
+La Tabla~\ref{tab:estados} y la Fig.~\ref{fig:ts} presentan los doce estados. Las fracciones de extracción son $y_1=\Vyuno$ e $y_2=\Vydos$, de modo que llega al condensador $\Vycond$ del vapor vivo. Por kilogramo de vapor vivo, $w_t=\Vwt$~kJ/kg, $w_b=\Vwb$~kJ/kg y $q_{\rm in}=\Vqin$~kJ/kg, lo que da $\eta_{\rm ciclo}=\Vetaciclo$\,\%. El balance $q_{\rm in}-q_{\rm out}-w_{\rm net}$ cierra con un residuo nulo. La ecuación~\eqref{eq:m} fija $\dot m=\Vm$~kg/s (\Vmth~t/h).
+
+\begin{table}[t]
+\caption{Estados del ciclo del caso de estudio (IAPWS-IF97)}
+\label{tab:estados}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+N.\textsuperscript{o} & Punto & $p$ & $T$ ($^\circ$C) & $h$ (kJ/kg) & $s$ (kJ/kg\,K) & $x$\\
+\midrule
+\filas{datos/tabla_estados.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{FIG-05_ts_caso.pdf}
+\caption{Diagrama $T$-$s$ del caso de estudio. Las líneas rectas unen los estados extremos de expansiones y compresiones reales.}
+\label{fig:ts}
+\end{figure}
+
+\subsection{Carga térmica y potencia de cada equipo}
+La Tabla~\ref{tab:equipos} es el resultado central: asigna a cada equipo su ecuación de balance y su carga. La caldera transfiere \VQin~MW al agua. De ese total, el economizador aporta \EQeco~MW, el evaporador \EQevap~MW (\Eevappct\,\%), el sobrecalentador \EQsh~MW y el recalentador \EQrh~MW. La suma coincide con el calor total, lo que verifica la partición. Con \Vetacal\,\% de rendimiento, la caldera recibe \VQcomb~MW de combustible, es decir, \Vmf~kg/s (\Vmfth~t/h) de gas natural.
+
+
+
+Los cuerpos de turbina entregan \EWHP\ y \EWLP~MW; con las pérdidas mecánicas y eléctricas, el generador produce \VPbruta~MW brutos. Las bombas consumen \VPbombas~MW, menos del 2\,\% de la potencia bruta. La bomba de alimentación concentra casi todo ese consumo porque eleva la presión de 0,5 a 12,5~MPa. El condensador rechaza \VQcond~MW, la mayor carga de la planta y \Vrechazopct\,\% de la energía del combustible. Con un salto de \VdTcw~K, requiere \Vmcw~kg/s (\Vmcwth~t/h) de agua de refrigeración, y la torre evapora como máximo unas \Vevapth~t/h, que deben reponerse. La planta alcanza $\eta_{\rm global}=\Vetaglobal$\,\%, con un consumo específico de \Vheatrate~kJ/kWh y una emisión de \VCOkgMWh~kg de \ccomb\ por MWh.
+
+\subsection{Combustible y condiciones de operación}
+La Tabla~\ref{tab:comb} compara cuatro combustibles para el mismo ciclo. El cambio de combustible modifica sobre todo el rendimiento de la caldera, el caudal másico que debe manejar el sistema de combustible y las emisiones. Con carbón o biomasa aparecen además equipos que el gas no necesita: molinos o trituradoras, alimentadores, manejo de cenizas, filtros de mangas o precipitadores, y desulfuración si hay azufre. La Fig.~\ref{fig:sens} muestra que llevar el vapor vivo de 480 a 600~$^\circ$C sube la eficiencia del ciclo de \VTsens\ a \VTsensMax\,\%, pero exige aceros del sobrecalentador con mayor resistencia a la fluencia. Bajar la presión del condensador de 15 a 5~kPa la eleva de \VpsensMin\ a \VpsensMax\,\%, a cambio de más superficie de condensador y más caudal de refrigeración.
+
+\begin{table}[t]
+\caption{Efecto del combustible en la central (mismo ciclo y potencia)}
+\label{tab:comb}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Combustible & PCI & $\eta_{\rm cal}$ & $\dot Q_{\rm comb}$ & $\dot m_f$ & $\eta_{\rm gl}$ & \ccomb\\
+ & MJ/kg & \% & MW & t/h & \% & kg/MWh\\
+\midrule
+\filas{datos/tabla_combustibles.tex}
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\parbox{.95\columnwidth}{\scriptsize PCI y factores de emisión por defecto de IPCC 2006 \cite{ipcc}. \textsuperscript{a}\ccomb\ biogénico, contabilizado aparte en los inventarios.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{FIG-14_sensibilidad.pdf}
+\caption{Sensibilidad de la eficiencia del ciclo a la temperatura de vapor vivo y a la presión del condensador.}
+\label{fig:sens}
+\end{figure}
+
+\section{Discusión}
+Los resultados muestran que la potencia nominal no basta para especificar el equipamiento: dos centrales de 50~MW con distinto ciclo tendrán calderas, condensadores y bombas de tamaños diferentes. El balance térmico permite pasar de los estados del ciclo a la hoja de datos de cada equipo. Por ejemplo, el evaporador concentra la mayor carga de la caldera y define el tamaño del hogar, mientras que el sobrecalentador y el recalentador trabajan con el metal más caliente y requieren los materiales más caros.
+
+El condensador rechaza más calor del que la caldera entrega como trabajo neto. Su sistema de refrigeración, con miles de toneladas por hora de agua, es por ello el que condiciona el emplazamiento. En zonas con poca agua, como el altiplano o la costa peruana, el aerocondensador puede ser obligatorio, a costa de una presión de condensación mayor y de algunos puntos de eficiencia. La sensibilidad cuantifica esa penalización.
+
+El consumo específico obtenido (\Vheatrate~kJ/kWh) es del mismo orden que el de centrales subcríticas en operación; la central Igarapé de 120~MW, por ejemplo, registra unos 9800~kJ/kWh \cite{fraga2018}. La eficiencia global de \Vetaglobal\,\% se ubica en el rango de 33 a 40\,\% citado para centrales de vapor convencionales \cite{darrow,elwakil}. Las centrales supercríticas y los ciclos combinados alcanzan valores mayores, pero con equipos más complejos.
+
+Entre las limitaciones del caso se cuentan la ausencia de pérdidas de presión y de calor en tuberías, un solo calentador cerrado y valores de diseño representativos sin un fabricante específico. Además, no se dimensionan las áreas de intercambio, que requieren la geometría de cada equipo.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Los equipos principales de una central a vapor (caldera acuotubular, turbina de AP y MP/BP, condensador con torre de refrigeración, bombas, calentadores y desaireador, turbogenerador y auxiliares) cumplen cada uno un proceso del ciclo Rankine, y su selección depende de la presión, la temperatura, el caudal, el combustible y el agua disponible.
+\item Para \VPneta~MW netos con \Vpcal~MPa, \VTcal~$^\circ$C y recalentamiento, el ciclo rinde \Vetaciclo\,\% y la planta \Vetaglobal\,\%, con \Vmth~t/h de vapor y \Vmfth~t/h de gas natural.
+\item La caldera transfiere \VQin~MW, de los cuales cerca de la mitad corresponde al evaporador, y el condensador rechaza \VQcond~MW con \Vmcwth~t/h de agua. Estos dos equipos fijan el tamaño y el costo de la instalación.
+\item El balance térmico es la herramienta que convierte el diseño del ciclo en la hoja de datos de cada equipo y permite evaluar alternativas de combustible y de refrigeración.
+\end{enumerate}
+
+{\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+}
+\end{document}

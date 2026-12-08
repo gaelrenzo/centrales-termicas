@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % equipos
+  \node[eq,minimum width=2.2cm,minimum height=2.6cm] (cal) at (0,3) {Caldera\\EQ-01\\[2pt]\scriptsize econ.\,+\,evap.\\\scriptsize SH\,+\,RH};
+  \node[eq,minimum width=1.6cm] (tap) at (4,4.6) {Turbina\\AP};
+  \node[eq,minimum width=1.9cm] (tbp) at (7.5,4.6) {Turbina\\MP/BP};
+  \node[eq,minimum width=1.4cm] (gen) at (10.4,4.6) {G\\EQ-16};
+  \node[eq] (cond) at (8.1,1.5) {Condensador\\EQ-10};
+  \node[eq,minimum width=1.8cm] (bc) at (8.1,-0.6) {Bomba cond.\\EQ-12};
+  \node[eq] (da) at (4.6,-0.6) {Desaireador\\EQ-13};
+  \node[eq,minimum width=1.8cm] (ba) at (1.0,-0.6) {Bomba alim.\\EQ-11};
+  \node[eq] (cap) at (1.0,0.9) {Calentador AP\\EQ-14};
+  % eje
+  \draw[line width=1.6pt] (tap.east |- 0,4.85) -- (tbp.west |- 0,4.85);
+  \draw[line width=1.6pt] (tbp.east |- 0,4.85) -- (gen.west |- 0,4.85);
+  % vapor
+  \draw[vap] (cal.east |- 0,4.6) -- node[est]{6} (tap.west);
+  \draw[vap] (tap.south) -- (4,3.6) -- node[est]{7} (cal.east |- 0,3.6);
+  \draw[vap] (cal.east |- 0,2.9) -- node[est,pos=0.4]{8} (6.2,2.9) |- (tbp.west |- 0,4.35);
+  \draw[vap] (4,3.6) -- (4,0.9) -- node[est,pos=0.5]{7} (cap.east);
+  \fill (4,3.6) circle (1.6pt);
+  \draw[vap] (7.0,4.15) -- (7.0,0.6) -- node[est,pos=0.4]{9} (4.9,0.6) -- (da.north -| 4.9,0);
+  \draw[vap] (8.1,4.15) -- node[est]{10} (cond.north);
+  % agua
+  \draw[agua] (cond.south) -- node[est,right=1pt]{1} (bc.north);
+  \draw[agua] (bc.west) -- node[est,above=1pt]{2} (da.east);
+  \draw[agua] (da.west) -- node[est,above=1pt]{3} (ba.east);
+  \draw[agua] (ba.north) -- node[est,left=1pt]{4} (cap.south);
+  \draw[agua] (cap.north) -- node[est,left=1pt]{5} (cap.north |- cal.south);
+  \draw[agua] (1.8,0.45) -- (1.8,0.2) -- node[est,pos=0.5]{12} (4.3,0.2) -- (da.north -| 4.3,0);
+  \draw[<->,thick] (cond.east) -- ++(1.2,0) node[right,font=\scriptsize,align=left]{agua de\\refrigeración};
+\end{tikzpicture}

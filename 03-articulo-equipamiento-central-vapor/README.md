@@ -1,36 +1,29 @@
-# Trabajo 03 — Pendiente de definición
+# Trabajo 03: Equipamiento de central a vapor (grupal)
 
 | Dato | Detalle |
 |---|---|
-| Código | CT-03 |
-| Título | **Por definir** |
-| Alcance | **Por definir** |
-| Estado | PENDIENTE |
-| Última actualización | 2026-11-24 |
+| Curso | Centrales Termoeléctricas, EPIME, UNA Puno |
+| Grupo | 7: Aquiles Taylor Ramos Yapo, Renzo Gabriel Mamani Galindo, Dilmar Humberto Siguayro Coila, Steven Alex Mayta Lampa |
+| Entrega | 9 dic. 2026, 21:00. Artículo científico en PDF a dos columnas |
+| Sustentación | 10 dic. 2026 |
+| Caso | Central de 50 MW netos a gas natural (12,5 MPa / 540 °C, recalentamiento, 8 kPa) |
+| Estado | LISTO PARA ENTREGAR |
 
-## Estado
+## Entregables
 
-Carpeta reservada para el trabajo universitario 03. **No se inventa el título ni el
-alcance**: se completarán cuando exista la consigna académica correspondiente.
+| Archivo | Contenido |
+|---|---|
+| `entregables/2026-12-09_Grupo7_Articulo_Equipamiento_Central_Vapor.pdf` | Artículo IEEE a dos columnas, A4, 11 pt (6 páginas) |
+| `Grupo7_Sustentacion_Equipamiento_Central_Vapor.pptx` / `.pdf` | 10 diapositivas con notas del expositor |
+| `guion_sustentacion.md` | Reparto de tiempos y preguntas probables |
 
-## Procedimiento de activación
+## Origen de los datos
 
-1. Registrar en `PLAN_MAESTRO.md` el título, alcance y entregable del trabajo.
-2. Renombrar la carpeta como `03-<titulo-corto>` mediante `git mv`.
-3. Replicar la estructura interna del trabajo 01:
+Los cálculos salen del modelo del trabajo 01 (`01-equipamiento-central-vapor/05_calculos/modelo/modelo_central.py`). `scripts/datos.py` copia sus tablas y figuras y calcula la carga de cada equipo; la Tabla III del artículo es la hoja de datos térmica.
 
+## Reproducir
+
+```bash
+python scripts/compilar.py       # datos.py + pdflatex/bibtex
+python scripts/diapositivas.py
 ```
-00_gestion/  01_investigacion/  02_fundamentos/  03_equipos/
-04_combustibles/  05_calculos/  06_diagramas/  07_normativa/
-08_bibliografia/  09_informe/  10_presentacion/  11_anexos/  12_entregables/
-```
-
-4. Copiar las plantillas de `recursos-compartidos/plantillas/`.
-5. Crear el `README.md` del trabajo con su índice de capítulos.
-6. Registrar el cambio con un commit `docs:`.
-
-## Reglas
-
-- Los recursos compartidos se usan desde `recursos-compartidos/`, sin duplicar.
-- La política de fuentes y de calidad es la misma del proyecto
-  (`BIBLIOGRAFIA_GENERAL.md` y `CONTROL_CALIDAD.md`).
